@@ -1,0 +1,551 @@
+const GITHUB_USER = 'iedurodrigues';
+const GITHUB_REPO = 'comunidadeatman';
+
+let globalRevealObserver;
+let textoAtualParaLeitura = "";
+let executandoAudio = false;
+let audioPausado = false;
+
+let listaFotosGaleria = [];
+let indexFotoAtual = -1;
+
+let estudosCarregados = [];
+let paginaAtualEstudos = 0;
+const ITENS_POR_PAGINA_ESTUDOS = 3;
+
+let profissionaisData = [];
+let paginaAtualProfissionais = 0;
+const ITENS_POR_PAGINA_PROF = 3;
+
+let previsoesCarregadas = [];
+
+async function carregarPrevisoes() {
+    const container = document.getElementById('container-previsoes');
+    const subtitulo = document.getElementById('previsoes-subtitulo');
+    const estilosTema = {
+        amber: { bgIcon: 'bg-amber-50 text-amber-700', btn: 'text-amber-700 hover:text-amber-900 hover:bg-amber-100/70' },
+        emerald: { bgIcon: 'bg-emerald-50 text-emerald-700', btn: 'text-emerald-700 hover:text-emerald-900 hover:bg-emerald-100/70' },
+        purple: { bgIcon: 'bg-purple-50 text-purple-700', btn: 'text-purple-700 hover:text-purple-900 hover:bg-purple-100/70' }
+    };
+
+    try {
+        const res = await fetch(`Dados/previsoes.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error('Arquivo previsoes.json não encontrado');
+        const dados = await res.json();
+        subtitulo.innerHTML = `
+            ${dados.mesTitulo}
+            <br><span class="text-[13px]"><b>Tônica:</b> ${dados.tonica}</span>
+        `;
+
+        previsoesCarregadas = dados.cards || [];
+        container.innerHTML = '';
+        previsoesCarregadas.forEach((card, idx) => {
+            const estilo = estilosTema[card.tema] || estilosTema.amber;
+            const div = document.createElement('div');
+            div.className = "bg-white/75 p-8 rounded-2xl shadow-sm border border-stone-100 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:shadow-lg hover:shadow-[#2D3A27]/20 oculto-scroll";
+            div.innerHTML = `
+                <div>
+                    <div class="w-12 h-12 ${estilo.bgIcon} rounded-full flex items-center justify-center text-xl mb-6">${card.icone}</div>
+                    <h3 class="text-xl font-medium text-stone-800 mb-3">${card.titulo}</h3>
+                    <p class="text-stone-600 leading-relaxed text-sm">
+                        <b>${card.periodo}</b><br>
+                        ${card.resumo}
+                    </p>
+                </div>
+                <button onclick="abrirModalPrevisao(${idx})" class="mt-6 text-left text-sm font-medium ${estilo.btn} bg-transparent px-4 py-2 rounded-full transition-all duration-300 transform hover:translate-x-1 inline-flex items-center gap-1">
+                    Ler mais &rarr;
+                </button>
+            `;
+            container.appendChild(div);
+            if (globalRevealObserver) globalRevealObserver.observe(div);
+        });
+    } catch (error) {
+        console.error("Erro ao carregar previsões:", error);
+        container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Não foi possível carregar as previsões deste mês.</p>';
+    }
+}
+
+function abrirModalPrevisao(index) {
+    const item = previsoesCarregadas[index];
+    if (item) {
+        abrirModal(item.titulo, item.conteudoHtml);
+    }
+}
+
+async function carregarProfissionais() {
+    const container = document.getElementById('container-profissionais');
+    try {
+        const res = await fetch(`Dados/profissionais.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error('Arquivo profissionais.json não encontrado');
+        profissionaisData = await res.json();
+        paginaAtualProfissionais = 0;
+        renderizarProfissionais();
+    } catch (error) {
+        console.error("Erro ao carregar profissionais:", error);
+        container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Não foi possível carregar a lista de profissionais.</p>';
+    }
+}
+
+function renderizarProfissionais() {
+    const container = document.getElementById('container-profissionais');
+    container.innerHTML = '';
+    const inicio = paginaAtualProfissionais * ITENS_POR_PAGINA_PROF;
+    const fim = inicio + ITENS_POR_PAGINA_PROF;
+    const profsParaExibir = profissionaisData.slice(inicio, fim);
+
+    profsParaExibir.forEach((prof, idx) => {
+        const indexReal = inicio + idx;
+        const div = document.createElement('div');
+        div.className = "flex flex-col items-center group fade-in oculto-scroll";
+        div.innerHTML = `
+            <div class="anel-stories w-32 h-32 mb-4 shadow-md cursor-pointer group-hover:scale-105 transition-all duration-300" onclick="abrirModalPerfil(${indexReal})">
+                <div class="anel-stories-inner">
+                    <img src="${prof.foto}" alt="Foto ${prof.nome}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" draggable="false">
+                </div>
+            </div>
+            <h3 class="text-xl font-serif text-[#2D3A27] cursor-pointer hover:underline mt-2" onclick="abrirModalPerfil(${indexReal})">${prof.nome}</h3>
+            <p class="text-xs uppercase tracking-widest text-stone-500 mt-1">${prof.especialidade}</p>
+        `;
+        container.appendChild(div);
+        if (globalRevealObserver) globalRevealObserver.observe(div);
+    });
+
+    const blocoBotao = document.getElementById('bloco-botao-profissionais');
+    const btnAnt = document.getElementById('btn-prof-ant');
+    const btnProx = document.getElementById('btn-prof-prox');
+
+    if (profissionaisData.length > ITENS_POR_PAGINA_PROF) {
+        blocoBotao.classList.remove('hidden');
+        btnAnt.disabled = (paginaAtualProfissionais === 0);
+        btnProx.disabled = (fim >= profissionaisData.length);
+    } else {
+        blocoBotao.classList.add('hidden');
+    }
+}
+
+function mudarPaginaProfissionais(direcao) {
+    const novaPagina = paginaAtualProfissionais + direcao;
+    const totalPaginas = Math.ceil(profissionaisData.length / ITENS_POR_PAGINA_PROF);
+    if (novaPagina >= 0 && novaPagina < totalPaginas) {
+        paginaAtualProfissionais = novaPagina;
+        renderizarProfissionais();
+    }
+}
+
+function abrirModalPerfil(index) {
+    const prof = profissionaisData[index];
+    if (prof) abrirModal(prof.nome, prof.resumo);
+}
+
+async function carregarEstudosDoGitHub() {
+    const path = 'Estudos';
+    const container = document.getElementById('container-estudos');
+
+    try {
+        const urlAPI = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${path}?t=${Date.now()}`;
+        const response = await fetch(urlAPI);
+
+        if (!response.ok) {
+            container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Pasta "Estudos" não localizada no repositório.</p>';
+            return;
+        }
+
+        const arquivos = await response.json();
+        const arquivosJson = arquivos.filter(arq => arq.name.toLowerCase().endsWith('.json'));
+
+        if (arquivosJson.length === 0) {
+            container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Nenhum artigo publicado dentro da pasta ainda.</p>';
+            return;
+        }
+
+        const promises = arquivosJson.map(async (arq) => {
+            try {
+                const res = await fetch(arq.download_url);
+                return res.ok ? await res.json() : null;
+            } catch (e) {
+                console.error("Erro no arquivo " + arq.name, e);
+                return null;
+            }
+        });
+
+        const resultados = await Promise.all(promises);
+        estudosCarregados = resultados.filter(art => art !== null);
+
+        if (estudosCarregados.length === 0) {
+            container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Não foi possível processar a estrutura dos arquivos JSON.</p>';
+            return;
+        }
+
+        paginaAtualEstudos = 0;
+        renderizarEstudos();
+    } catch (error) {
+        console.error("Erro crítico na API do GitHub:", error);
+        container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Erro de conexão ao buscar estudos.</p>';
+    }
+}
+
+function renderizarEstudos() {
+    const container = document.getElementById('container-estudos');
+    container.innerHTML = '';
+    const inicio = paginaAtualEstudos * ITENS_POR_PAGINA_ESTUDOS;
+    const fim = inicio + ITENS_POR_PAGINA_ESTUDOS;
+    const estudosParaExibir = estudosCarregados.slice(inicio, fim);
+
+    estudosParaExibir.forEach((artigo, idx) => {
+        const indexReal = inicio + idx;
+        const tituloArtigo = artigo.titulo || artigo.Title || artigo.Título || "Artigo sem Título";
+        const autorArtigo = artigo.autor || artigo.Autor || "Comunidade Atman";
+        const resumoArtigo = artigo.resumo || artigo.Resumo || "";
+
+        const card = document.createElement('div');
+        card.className = "card-nature p-8 rounded-[2rem] flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:shadow-lg hover:shadow-[#2D3A27]/20 oculto-scroll";
+        card.innerHTML = `
+            <div>
+                <span class="text-xs uppercase tracking-widest text-[#4A3728] opacity-60">Por: ${autorArtigo}</span>
+                <h3 class="text-xl font-medium text-stone-800 mb-3">${tituloArtigo}</h3>
+                <p class="text-stone-600 text-sm leading-relaxed line-clamp-3">${resumoArtigo}</p>
+            </div>
+            <button onclick="abrirModalEstudoPorIndice(${indexReal})" class="mt-6 text-left text-sm font-medium text-[#2D3A27] hover:underline inline-flex items-center gap-1">
+                Continuar lendo &rarr;
+            </button>
+        `;
+        container.appendChild(card);
+        if (globalRevealObserver) globalRevealObserver.observe(card);
+    });
+
+    const blocoBotao = document.getElementById('bloco-botao-estudos');
+    const btnRecentes = document.getElementById('btn-estudos-recentes');
+    const btnAnteriores = document.getElementById('btn-estudos-anteriores');
+
+    if (estudosCarregados.length > ITENS_POR_PAGINA_ESTUDOS) {
+        blocoBotao.classList.remove('hidden');
+        btnRecentes.disabled = (paginaAtualEstudos === 0);
+        btnAnteriores.disabled = (fim >= estudosCarregados.length);
+    } else {
+        blocoBotao.classList.add('hidden');
+    }
+}
+
+function abrirModalEstudoPorIndice(index) {
+    const artigo = estudosCarregados[index];
+    if (!artigo) return;
+    const titulo = artigo.titulo || artigo.Title || artigo.Título || "Artigo sem Título";
+    const conteudo = artigo.conteudo || artigo.Conteudo || "";
+    abrirModal(titulo, conteudo);
+}
+
+function mudarPaginaEstudos(direcao) {
+    const novaPagina = paginaAtualEstudos + direcao;
+    const totalPaginas = Math.ceil(estudosCarregados.length / ITENS_POR_PAGINA_ESTUDOS);
+    if (novaPagina >= 0 && novaPagina < totalPaginas) {
+        paginaAtualEstudos = novaPagina;
+        renderizarEstudos();
+    }
+}
+
+async function loadGallery() {
+    const path = 'Fotos';
+    const galleryContainer = document.getElementById('github-gallery');
+
+    try {
+        const response = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${path}`);
+        const files = await response.json();
+        const imagens = files.filter(file => file.name.match(/\.(jpg|jpeg|png|gif|webp)$/i));
+
+        if (imagens.length === 0) {
+            galleryContainer.innerHTML = '<p class="text-[#4A3728] italic">Nenhuma foto encontrada.</p>';
+            return;
+        }
+
+        listaFotosGaleria = imagens.map(file => file.download_url);
+        galleryContainer.innerHTML = '';
+
+        for (let i = 0; i < 2; i++) {
+            imagens.forEach(file => {
+                const item = document.createElement('div');
+                item.className = 'carousel-item flex-shrink-0 w-[250px]';
+                item.innerHTML = `
+                    <img src="${file.download_url}" 
+                         onclick="abrirModalFoto('${file.download_url}')" 
+                         draggable="false"
+                         loading="lazy"
+                         class="rounded-3xl w-full h-64 object-cover border-4 border-[#FAEDCD] cursor-pointer hover:scale-[1.02] transition-transform duration-300" 
+                         alt="Memória Comunidade Atman">
+                `;
+                galleryContainer.appendChild(item);
+            });
+        }
+    } catch (e) {
+        console.error("Erro na galeria:", e);
+        galleryContainer.innerHTML = '<p>Erro ao carregar memórias...</p>';
+    }
+}
+
+function controlarCarrossel(direcao) {
+    const wrapper = document.getElementById('carousel-wrapper');
+    wrapper.scrollBy({
+        left: 274 * direcao,
+        behavior: 'smooth'
+    });
+}
+
+function abrirModal(titulo, conteudoHtml) {
+    textoAtualParaLeitura = conteudoHtml;
+    executandoAudio = false;
+    document.getElementById('btn-modal-prev').classList.add('hidden');
+    document.getElementById('btn-modal-next').classList.add('hidden');
+    document.getElementById('modal-imagem').classList.add('hidden');
+    document.getElementById('modal-titulo').innerText = titulo;
+    document.getElementById('modal-texto').innerHTML = conteudoHtml;
+    document.getElementById('modal-texto').classList.remove('hidden');
+    document.getElementById('modal-audio-container').classList.remove('hidden');
+    document.getElementById('btn-audio-player').innerHTML = '<span>Ouvir</span>';
+    document.getElementById('modal-previsao').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('modal-texto').scrollTop = 0;
+}
+
+function abrirModalSobre() {
+    abrirModal('Sobre o Atman', `
+        <p class='mb-4'><b>DADOS JURÍDICOS. </b><hr><b>CNPJ:</b> 59.569.266/0001-00. <br><b>CNAE:</b> 94.91-0-00. <br><small>Atividades de organizações religiosas ou filosóficas.</small><br><br></p>
+        <p class='mb-4'><b>SOBRE ESTE RECURSO. </b><hr>Desenvolvemos este canal para facilitar o acesso aos trabalhos que realizamos e ao material que disponibilizamos.</p>
+        <p class='mb-4'>Você pode instalar o aplicativo salvando esta página na tela inicial do seu dispositivo Windows, Android, iOS e macOS.<hr>
+        <b><small>Compilação: 26.0, de 01 de Dezembro de 2026.</small></b>
+    `);
+}
+
+function abrirModalFoto(urlFoto) {
+    textoAtualParaLeitura = "";
+    executandoAudio = false;
+    document.getElementById('modal-texto').classList.add('hidden');
+    document.getElementById('modal-audio-container').classList.add('hidden');
+    document.getElementById('modal-titulo').innerText = 'Memórias';
+    indexFotoAtual = listaFotosGaleria.indexOf(urlFoto);
+
+    const imgModal = document.getElementById('modal-imagem');
+    imgModal.src = urlFoto;
+    imgModal.classList.remove('hidden');
+
+    if (listaFotosGaleria.length > 1) {
+        document.getElementById('btn-modal-prev').classList.remove('hidden');
+        document.getElementById('btn-modal-next').classList.remove('hidden');
+    }
+
+    document.getElementById('modal-previsao').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+}
+
+function navegarFoto(direcao) {
+    if (listaFotosGaleria.length === 0 || indexFotoAtual === -1) return;
+    indexFotoAtual = (indexFotoAtual + direcao + listaFotosGaleria.length) % listaFotosGaleria.length;
+    document.getElementById('modal-imagem').src = listaFotosGaleria[indexFotoAtual];
+}
+
+function fecharModal() {
+    if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+    }
+    executandoAudio = false;
+    audioPausado = false;
+    const btnAudio = document.getElementById('btn-audio-player');
+    if (btnAudio) btnAudio.innerHTML = '<span>Ouvir</span>';
+
+    document.getElementById('modal-imagem').classList.add('hidden');
+    document.getElementById('btn-modal-prev').classList.add('hidden');
+    document.getElementById('btn-modal-next').classList.add('hidden');
+    document.getElementById('modal-previsao').classList.add('hidden');
+    document.body.style.overflow = 'auto';
+    indexFotoAtual = -1;
+}
+
+function controlarAudio() {
+    const btnAudio = document.getElementById('btn-audio-player');
+
+    if (!window.speechSynthesis) {
+        alert("Desculpe, o seu dispositivo não suporta a leitura de texto em voz alta.");
+        return;
+    }
+
+    if (executandoAudio && !audioPausado) {
+        window.speechSynthesis.pause();
+        audioPausado = true;
+        btnAudio.innerHTML = '<span>Retomar</span>';
+        return;
+    }
+
+    if (executandoAudio && audioPausado) {
+        window.speechSynthesis.resume();
+        audioPausado = false;
+        btnAudio.innerHTML = '<span>Pausar</span>';
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+    let textoTratado = textoAtualParaLeitura.replace(/<\/p>/g, '. ').replace(/<br\s*\/?>/g, ' ');
+    const textoPuro = textoTratado.replace(/<[^>]*>/g, '').trim();
+
+    const fala = new SpeechSynthesisUtterance(textoPuro);
+    fala.lang = 'pt-BR';
+    fala.rate = 1.0;
+
+    fala.onend = () => { executandoAudio = false; audioPausado = false; btnAudio.innerHTML = '<span>Ouvir</span>'; };
+    fala.onerror = () => { executandoAudio = false; audioPausado = false; btnAudio.innerHTML = '<span>Ouvir</span>'; };
+
+    window.speechSynthesis.speak(fala);
+    executandoAudio = true;
+    audioPausado = false;
+    btnAudio.innerHTML = '<span>Pausar</span>';
+}
+
+function copyPix() {
+    const pixText = document.getElementById('pix-key').innerText.trim();
+    const btnText = document.getElementById('btn-text');
+    const btn = document.getElementById('btn-copy');
+
+    function showSuccess() {
+        btnText.innerText = 'Copiado';
+        btn.style.backgroundColor = '#FEFAE0';
+        btn.style.color = '#2D3A27';
+        setTimeout(() => {
+            btnText.innerText = 'Copiar Chave';
+            btn.style.backgroundColor = '';
+            btn.style.color = '';
+        }, 2000);
+    }
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(pixText).then(showSuccess).catch(() => fallbackCopy(pixText));
+    } else {
+        fallbackCopy(pixText);
+    }
+
+    function fallbackCopy(text) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        textArea.style.position = "fixed";
+        textArea.style.left = "-9999px";
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+            if (document.execCommand('copy')) showSuccess();
+        } catch (err) {
+            prompt("Pressione Ctrl+C para copiar a chave:", text);
+        }
+        document.body.removeChild(textArea);
+    }
+}
+
+const nomesGratidao = [
+    "🌿 Ana Moraes", "🌿 Bruna Maia", "🌿 Carla Michele",
+    "🌿 Cledineia Maia", "🌿 Elaine Paiva", "🌿 Izaura Costa",
+    "🌿 Rafaela Maia", "🌿 Raíssa Torres", "🌿 Roseneide Cunha"
+];
+let indexGratidao = 0;
+
+function mudarNomeGratidao() {
+    const mural = document.getElementById('mural-fade');
+    if (!mural) return;
+    mural.classList.add('opacity-0', 'translate-y-4');
+    setTimeout(() => {
+        mural.innerText = nomesGratidao[indexGratidao];
+        indexGratidao = (indexGratidao + 1) % nomesGratidao.length;
+        mural.classList.remove('opacity-0', 'translate-y-4');
+    }, 1000);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById('modal-previsao').addEventListener('click', function (e) {
+        if (e.target === this) fecharModal();
+    });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') fecharModal();
+    });
+
+    const menuBtn = document.getElementById('menu-btn');
+    const menuLinks = document.getElementById('menu-links');
+    const links = document.querySelectorAll('.menu-item:not(.submenu-trigger)');
+
+    menuBtn.addEventListener('click', () => {
+        menuBtn.classList.toggle('btn-active');
+        menuLinks.classList.toggle('menu-open');
+    });
+
+    links.forEach(link => {
+        link.addEventListener('click', () => {
+            menuBtn.classList.remove('btn-active');
+            menuLinks.classList.remove('menu-open');
+            document.querySelectorAll('.has-submenu').forEach(el => el.classList.remove('open'));
+        });
+    });
+
+    document.querySelectorAll('.submenu-trigger').forEach(trigger => {
+        trigger.addEventListener('click', (e) => {
+            if (window.innerWidth <= 768) {
+                e.preventDefault();
+                const parent = trigger.closest('.has-submenu');
+                document.querySelectorAll('.has-submenu').forEach(item => {
+                    if (item !== parent) item.classList.remove('open');
+                });
+                parent.classList.toggle('open');
+            }
+        });
+    });
+
+    globalRevealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('revelado-scroll');
+                globalRevealObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.10 });
+
+    document.querySelectorAll('.oculto-scroll').forEach((el) => globalRevealObserver.observe(el));
+    const headerText = document.getElementById("header-text");
+    const secoesTexto = {
+        "inicio": " ",
+        "memorias": "Memórias",
+        "ayahuasca": "Ayahuasca",
+        "previsoes": "Previsões",
+        "estudos": "Estudos",
+        "atividades": "Atividades",
+        "orientacoes": "Orientações",
+        "profissionais": "Profissionais",
+        "contribua": "Contribua",
+        "contato": "Contato"
+    };
+
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                const idSecao = entry.target.id;
+                headerText.style.opacity = "0";
+                setTimeout(() => {
+                    if (secoesTexto[idSecao]) headerText.innerText = secoesTexto[idSecao];
+                    headerText.style.opacity = "1";
+                }, 300);
+            }
+        });
+    }, { root: null, threshold: 0.5 });
+
+    Object.keys(secoesTexto).forEach((id) => {
+        const elemento = document.getElementById(id);
+        if (elemento) sectionObserver.observe(elemento);
+    });
+
+    loadGallery();
+    carregarPrevisoes();
+    carregarEstudosDoGitHub();
+    carregarProfissionais();
+    setInterval(mudarNomeGratidao, 3000);
+    mudarNomeGratidao();
+
+});
+
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+            .then(reg => reg.update())
+            .catch(err => console.error('Erro ao registrar Service Worker:', err));
+    });
+}
