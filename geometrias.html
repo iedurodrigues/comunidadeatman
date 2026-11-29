@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Geometrias Sagradas — Teurgia & Cosmos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-color-1: #160929;
+      --bg-color-2: #07030e;
+      --accent-glow: rgba(168, 85, 247, 0.35);
+      --text-main: #f3f0f8;
+      --text-muted: rgba(243, 240, 248, 0.65);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body { width: 100%; height: 100%; overflow: hidden;  background-color: #050508;
+      color: var(--text-main); font-family: 'Montserrat', sans-serif; user-select: none;
+    }
+    
+    #cosmos-bg { position: fixed; inset: 0; z-index: 0; background: radial-gradient(circle at 50% 45%, var(--bg-color-1) 0%, var(--bg-color-2) 85%); transition: background 1.2s ease; }
+    #starfield { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.85; }
+
+    .back-link { position: fixed; top: 24px; left: 28px; z-index: 20; color: var(--text-muted);
+      text-decoration: none; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 8px; transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .back-link:hover { color: var(--text-main); transform: translateX(-3px); }
+    .pagination-dots { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 20; display: flex; gap: 12px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); cursor: pointer; transition: all 0.4s ease; }
+    .dot.active { background: #ffffff; transform: scale(1.5); box-shadow: 0 0 10px rgba(255, 255, 255, 0.8); }
+
+    .slider-container { position: relative; z-index: 5; display: flex; width: 100vw; height: 100vh; overflow-x: 
+      auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; cursor: grab; scrollbar-width: none;
+    }
+    
+    .slider-container::-webkit-scrollbar { display: none; }
+    .slider-container.grabbing { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
+
+    .slide { flex: 0 0 100vw; width: 100vw; height: 100vh; scroll-snap-align: start; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; position: relative; padding: 20px;
+    }
+
+    .geometry-wrapper { width: min(74vw, 450px); height: min(74vw, 450px); display: flex; align-items: center; justify-content: center;
+      position: relative; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease; opacity: 0.4; transform: scale(0.9);
+    }
+    
+    .slide.is-active .geometry-wrapper { opacity: 1; transform: scale(1); }
+    .geometry-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 0px transparent); transition: filter 0.65s ease; animation: slowFloat 8s ease-in-out infinite; }
+    .geometry-svg.is-aligned { filter: drop-shadow(0 0 14px var(--accent-glow)) drop-shadow(0 0 34px var(--accent-glow)); }
+    .geometry-svg .alignment-core { opacity: 0.25; transform: scale(0.8); transform-origin: 200px 200px; transition: opacity 0.65s ease, transform 0.65s ease; }
+    .geometry-svg.is-aligned .alignment-core { opacity: 1; transform: scale(1.25); }
+
+    .geo-center { transform-origin: 200px 200px; }
+    .spin-cw-slow { animation: rotateCW 48s linear infinite; }
+    .spin-ccw-slow { animation: rotateCCW 56s linear infinite; }
+    .spin-ccw-medium { animation: rotateCCW 34s linear infinite; }
+    .breathe-scale { animation: breatheScale 7s ease-in-out infinite; }
+
+    @keyframes slowFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+    @keyframes rotateCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes rotateCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes breatheScale { 0%, 100% { transform: scale(0.96) rotate(0deg); } 50% { transform: scale(1.04) rotate(6deg); } }
+
+    .read-trigger {
+      position: absolute;
+      bottom: 64px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: lowercase;
+      cursor: pointer;
+      padding: 10px 20px;
+      transition: all 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .read-trigger::after { content: ''; width: 24px; height: 1px; background: rgba(255, 255, 255, 0.3); transition: width 0.4s ease, background 0.4s ease; }
+    .read-trigger:hover { color: #ffffff; letter-spacing: 0.26em; }
+    .read-trigger:hover::after { width: 60px; background: rgba(255, 255, 255, 0.8); }
+
+    .swipe-hint { position: fixed;  right: 24px; top: 50%; transform: translateY(-50%); z-index: 15; color: rgba(255, 255, 255, 0.3);
+      font-size: 1.4rem; pointer-events: none; animation: pulseHint 2.5s infinite; transition: opacity 0.5s ease;
+    }
+
+    @keyframes pulseHint { 0%, 100% { transform: translate(0, -50%); opacity: 0.2; } 50% { transform: translate(6px, -50%); opacity: 0.6; } }
+    .modal-overlay { position: fixed; inset: 0; z-index: 50; background: rgba(4, 3, 8, 0.82); backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center; padding: 24px;
+      opacity: 0; pointer-events: none; transition: opacity 0.5s ease;
+    }
+
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+    .modal-card { max-width: 620px; width: 100%; max-height: 82vh; overflow-y: auto;  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; padding: 40px 36px; position: relative; transform: translateY(24px);
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65); user-select: text;
+    }
+
+    .modal-overlay.open .modal-card { transform: translateY(0); }
+    .modal-close { position: absolute; top: 20px; right: 22px; background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; line-height: 1; padding: 4px 8px; transition: color 0.3s ease; }
+    .modal-close:hover { color: #ffffff; }
+    .modal-subtitle { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+    .modal-title { font-family: 'Cinzel', serif; font-size: 2rem; font-weight: 400; letter-spacing: 0.08em; margin-bottom: 24px; color: #ffffff; }
+    .modal-body { font-family: 'Cormorant Garamond', serif; font-size: 1.28rem; line-height: 1.75; color: rgba(243, 240, 248, 0.9); }
+    .modal-body p { margin-bottom: 16px; }
+    .modal-body p:last-child { margin-bottom: 0; }
+
+    @media (max-width: 600px) {
+      .modal-card {
+        padding: 32px 24px;
+      }
+      .modal-title {
+        font-size: 1.6rem;
+      }
+      .modal-body {
+        font-size: 1.15rem;
+      }
+      .back-link {
+        top: 18px;
+        left: 20px;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+	<div id="cosmos-bg"></div>
+	<canvas id="starfield"></canvas>
+
+	<a href="index.html" class="back-link">
+		<span>&larr;</span> Início
+	</a>
+
+	<div class="swipe-hint" id="swipe-hint">&rsaquo;</div>
+	<main class="slider-container" id="slider"></main>
+	<div class="pagination-dots" id="dots"></div>
+
+	<div class="modal-overlay" id="modal">
+		<div class="modal-card">
+      <button class="modal-close" id="modal-close" aria-label="Fechar">&times;</button>
+      <div class="modal-subtitle" id="modal-subtitle">Geometria Sagrada</div>
+      <h2 class="modal-title" id="modal-title"></h2>
+      <div class="modal-body" id="modal-body"></div>
+		</div>
+	</div>
+
+<script>
+
+    const GEOMETRIAS = [
+      {
+        id: 'merkabah',
+        nome: 'Merkabah',
+        subtitulo: 'O Veículo de Luz e Ascensão',
+        corCentro: '#230b42',
+        corBorda: '#080212',
+        corBrilho: 'rgba(216, 180, 254, 0.85)',
+        svg: `
+          <svg id="svg-merkabah" class="geometry-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="merkGradUp" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f5d0fe" />
+                <stop offset="50%" stop-color="#c084fc" />
+                <stop offset="100%" stop-color="#7e22ce" />
+              </linearGradient>
+              <linearGradient id="merkGradDown" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#a855f7" />
+                <stop offset="50%" stop-color="#e879f9" />
+                <stop offset="100%" stop-color="#4c1d95" />
+              </linearGradient>
+              <radialGradient id="merkFill" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(216, 180, 254, 0.25)" />
+                <stop offset="100%" stop-color="rgba(126, 34, 206, 0.02)" />
+              </radialGradient>
+            </defs>
+
+            <circle cx="200" cy="200" r="176" stroke="url(#merkGradUp)" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 7" class="geo-center spin-cw-slow"/>
+            <circle cx="200" cy="200" r="154" stroke="url(#merkGradDown)" stroke-opacity="0.32" stroke-width="0.9" stroke-dasharray="14 6" class="geo-center spin-ccw-slow"/>
+            <g id="merkabah-up" stroke="url(#merkGradUp)" stroke-width="1.8" stroke-linejoin="round">
+              <polygon points="200,45 66,277 334,277" fill="url(#merkFill)"/>
+              <line x1="200" y1="45" x2="200" y2="200" stroke-opacity="0.75"/>
+              <line x1="66" y1="277" x2="200" y2="200" stroke-opacity="0.75"/>
+              <line x1="334" y1="277" x2="200" y2="200" stroke-opacity="0.75"/>
+            </g>
+
+            <g id="merkabah-down" stroke="url(#merkGradDown)" stroke-width="1.8" stroke-linejoin="round">
+              <polygon points="200,355 66,123 334,123" fill="url(#merkFill)"/>
+              <line x1="200" y1="355" x2="200" y2="200" stroke-opacity="0.65" stroke-dasharray="3 3"/>
+              <line x1="66" y1="123" x2="200" y2="200" stroke-opacity="0.65" stroke-dasharray="3 3"/>
+              <line x1="334" y1="123" x2="200" y2="200" stroke-opacity="0.65" stroke-dasharray="3 3"/>
+            </g>
+
+            <g class="alignment-core">
+              <circle cx="200" cy="200" r="18" fill="url(#merkFill)"/>
+              <circle cx="200" cy="200" r="4.5" fill="#ffffff"/>
+            </g>
+          </svg>
+        `,
+        texto: [
+          "Na tradição mística e teúrgica, a Merkabah (do hebraico 'carruagem' ou 'veículo') representa a união contrabalançada entre duas forças primordiais: o tetraedro que aponta para o alto, canalizando o fogo celeste e a consciência espiritual, e o tetraedro que aponta para baixo, ancorando a energia na matéria e na experiência encarnada.",
+          "Durante os estados ampliados de consciência promovidos pelos rituais de Ayahuasca, a visualização ou percepção sutil dessa estrela tetraédrica atua como um campo de estabilização e proteção do corpo sutil, permitindo que a consciência navegue por esferas superiores sem perder o vínculo com seu eixo central."
+        ]
+      },
+      {
+        id: 'triqueta',
+        nome: 'Triqueta',
+        subtitulo: 'A Trindade e os Ciclos da Existência',
+        corCentro: '#272a30',
+        corBorda: '#090a0c',
+        corBrilho: 'rgba(203, 213, 225, 0.38)',
+        svg: `
+          <svg class="geometry-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="triqGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="50%" stop-color="#94a3b8" />
+                <stop offset="100%" stop-color="#475569" />
+              </linearGradient>
+              <linearGradient id="triqGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#e2e8f0" />
+                <stop offset="50%" stop-color="#64748b" />
+                <stop offset="100%" stop-color="#cbd5e1" />
+              </linearGradient>
+              <radialGradient id="triqFill" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(241, 245, 249, 0.16)" />
+                <stop offset="100%" stop-color="rgba(100, 116, 139, 0.02)" />
+              </radialGradient>
+            </defs>
+
+            <circle cx="200" cy="200" r="168" stroke="url(#triqGrad1)" stroke-opacity="0.25" stroke-width="1" stroke-dasharray="3 8" class="geo-center spin-cw-slow"/>
+            <circle cx="200" cy="200" r="92" stroke="url(#triqGrad2)" stroke-width="1.7" class="geo-center spin-ccw-medium"/>
+
+            <g class="geo-center breathe-scale" stroke="url(#triqGrad1)" stroke-width="2" stroke-linecap="round">
+              <path d="M 200 58 C 268 120, 268 205, 200 245 C 132 205, 132 120, 200 58 Z" fill="url(#triqFill)"/>
+              <path d="M 323 271 C 235 298, 162 256, 161 177 C 230 138, 303 180, 323 271 Z" fill="url(#triqFill)"/>
+              <path d="M 77 271 C 97 180, 170 138, 239 177 C 238 256, 165 298, 77 271 Z" fill="url(#triqFill)"/>
+            </g>
+
+            <circle cx="200" cy="200" r="3.8" fill="#ffffff"/>
+          </svg>
+        `,
+        texto: [
+          "A Triqueta é um símbolo ancestral que expressa a indivisibilidade da tríade: corpo, alma e espírito; nascimento, morte e renascimento; passado, presente e futuro convergindo no eterno agora. Seus três arcos contínuos demonstram que nenhuma dimensão do ser existe isolada das demais.",
+          "O círculo que a atravessa simboliza a eternidade e a unidade do Todo que contém as partes. No trabalho interno, a Triqueta convida à dissolução da dualidade conflituosa, revelando um terceiro ponto de síntese e equilíbrio silencioso no centro da mente."
+        ]
+      },
+      {
+        id: 'pentagrama-invertido',
+        nome: 'Pentagrama Invertido',
+        subtitulo: 'A Descida da Luz na Matéria',
+        corCentro: '#3b0912',
+        corBorda: '#0d0204',
+        corBrilho: 'rgba(251, 113, 133, 0.85)',
+        svg: `
+          <svg id="svg-pentagrama" class="geometry-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="pentGradMain" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fda4af" />
+                <stop offset="45%" stop-color="#f43f5e" />
+                <stop offset="100%" stop-color="#9f1239" />
+              </linearGradient>
+              <linearGradient id="pentGradInner" x1="100%" y1="100%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="#fb7185" />
+                <stop offset="50%" stop-color="#fecdd3" />
+                <stop offset="100%" stop-color="#881337" />
+              </linearGradient>
+              <radialGradient id="pentFill" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="rgba(244, 63, 94, 0.25)" />
+                <stop offset="100%" stop-color="rgba(136, 19, 55, 0.02)" />
+              </radialGradient>
+            </defs>
+
+            <circle cx="200" cy="200" r="174" stroke="url(#pentGradMain)" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="2 6" class="geo-center spin-ccw-slow"/>
+            <circle cx="200" cy="200" r="155" stroke="url(#pentGradMain)" stroke-opacity="0.55" stroke-width="1.6"/>
+            <g id="pentagrama-star">
+              <polygon 
+                points="200,355 109,75 347,248 53,248 291,75" 
+                stroke="url(#pentGradMain)" 
+                stroke-width="1.9" 
+                stroke-linejoin="round"
+                fill="url(#pentFill)"
+              />
+            </g>
+
+            <g id="pentagrama-inner">
+              <polygon 
+                points="200,248 154,215 172,161 228,161 246,215" 
+                stroke="url(#pentGradInner)" 
+                stroke-width="1.3"
+                fill="url(#pentFill)"
+              />
+            </g>
+
+            <g class="alignment-core">
+              <circle cx="200" cy="200" r="16" fill="url(#pentFill)"/>
+              <circle cx="200" cy="200" r="4.5" fill="#ffffff"/>
+            </g>
+          </svg>
+        `,
+        texto: [
+          "Sob a ótica da teurgia e da filosofia hermética, o Pentagrama Invertido — com seu vértice principal voltado para baixo — não carrega conotações profanas, mas representa o movimento de encarnação do Espírito: a Centelha Divina (o quinto elemento) mergulhando conscientemente nas profundezas da matéria e do inconsciente.",
+          "Nos caminhos visionários da floresta, essa geometria simboliza a coragem de descer às raízes da própria sombra e da terra para transmutá-las. Em nossas consagrações, elas são ancoradas por Falanges da Esquerda (Exus e Pomba Giras). É o lembrete de que a verdadeira iluminação não consiste em fugir do mundo físico, mas em imantar a matéria com a própria Centelha."
+        ]
+      }
+    ];
+
+    const slider = document.getElementById('slider');
+    const dotsContainer = document.getElementById('dots');
+    const cosmosBg = document.getElementById('cosmos-bg');
+    const swipeHint = document.getElementById('swipe-hint');
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalSubtitle = document.getElementById('modal-subtitle');
+    const modalBody = document.getElementById('modal-body');
+    const modalClose = document.getElementById('modal-close');
+
+    let currentIndex = 0;
+
+    GEOMETRIAS.forEach((geo, index) => {
+      const slide = document.createElement('section');
+      slide.className = `slide ${index === 0 ? 'is-active' : ''}`;
+      slide.dataset.index = index;
+
+      slide.innerHTML = `
+        <div class="geometry-wrapper">
+          ${geo.svg}
+        </div>
+        <button class="read-trigger" data-index="${index}">
+          leia sobre ${geo.nome.toLowerCase()}
+        </button>
+      `;
+      slider.appendChild(slide);
+
+      const dot = document.createElement('div');
+      dot.className = `dot ${index === 0 ? 'active' : ''}`;
+      dot.addEventListener('click', () => goToSlide(index));
+      dotsContainer.appendChild(dot);
+    });
+
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+
+    function updateTheme(index) {
+      if (index < 0 || index >= GEOMETRIAS.length) return;
+      currentIndex = index;
+      const geo = GEOMETRIAS[index];
+
+      cosmosBg.style.setProperty('--bg-color-1', geo.corCentro);
+      cosmosBg.style.setProperty('--bg-color-2', geo.corBorda);
+      document.documentElement.style.setProperty('--accent-glow', geo.corBrilho);
+
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
+      dots.forEach((d, i) => d.classList.toggle('active', i === index));
+
+      if (index > 0 && swipeHint) {
+        swipeHint.style.opacity = '0';
+      }
+    }
+
+    function goToSlide(index) {
+      slider.scrollTo({
+        left: index * window.innerWidth,
+        behavior: 'smooth'
+      });
+    }
+
+    slider.addEventListener('scroll', () => {
+      const index = Math.round(slider.scrollLeft / window.innerWidth);
+      if (index !== currentIndex) {
+        updateTheme(index);
+      }
+    }, { passive: true });
+
+    let isDown = false;
+    let startX;
+    let scrollLeft;
+    let hasDragged = false;
+
+    slider.addEventListener('mousedown', (e) => {
+      if (e.target.closest('.read-trigger')) return;
+      isDown = true;
+      hasDragged = false;
+      slider.classList.add('grabbing');
+      startX = e.pageX - slider.offsetLeft;
+      scrollLeft = slider.scrollLeft;
+    });
+
+    slider.addEventListener('mouseleave', () => {
+      if (!isDown) return;
+      isDown = false;
+      slider.classList.remove('grabbing');
+      snapToNearest();
+    });
+
+    slider.addEventListener('mouseup', () => {
+      if (!isDown) return;
+      isDown = false;
+      slider.classList.remove('grabbing');
+      snapToNearest();
+    });
+
+    slider.addEventListener('mousemove', (e) => {
+      if (!isDown) return;
+      e.preventDefault();
+      const x = e.pageX - slider.offsetLeft;
+      const walk = (x - startX) * 1.4;
+      if (Math.abs(walk) > 8) hasDragged = true;
+      slider.scrollLeft = scrollLeft - walk;
+    });
+
+    function snapToNearest() {
+      const targetIndex = Math.round(slider.scrollLeft / window.innerWidth);
+      goToSlide(targetIndex);
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (modal.classList.contains('open')) {
+        if (e.key === 'Escape') closeModal();
+        return;
+      }
+      if (e.key === 'ArrowRight') goToSlide(Math.min(currentIndex + 1, GEOMETRIAS.length - 1));
+      if (e.key === 'ArrowLeft') goToSlide(Math.max(currentIndex - 1, 0));
+    });
+
+    slider.addEventListener('click', (e) => {
+      const btn = e.target.closest('.read-trigger');
+      if (!btn || hasDragged) return;
+      const index = parseInt(btn.dataset.index, 10);
+      openModal(index);
+    });
+
+    function openModal(index) {
+      const geo = GEOMETRIAS[index];
+      modalSubtitle.textContent = geo.subtitulo;
+      modalTitle.textContent = geo.nome;
+      modalBody.innerHTML = geo.texto.map(paragrafo => `<p>${paragrafo}</p>`).join('');
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    updateTheme(0);
+
+    const svgMerkabah = document.getElementById('svg-merkabah');
+    const merkUp = document.getElementById('merkabah-up');
+    const merkDown = document.getElementById('merkabah-down');
+
+    const svgPentagrama = document.getElementById('svg-pentagrama');
+    const pentStar = document.getElementById('pentagrama-star');
+    const pentInner = document.getElementById('pentagrama-inner');
+
+    function createAlignmentController(options) {
+      return {
+        angle: 0,
+        state: 'aligned', 
+        timer: 0,
+        pauseDuration: options.pauseDuration || 3500, 
+        speed: options.speed || 0.035, 
+        targetStep: options.targetStep || 180,
+        nextTarget: options.targetStep || 180,
+        onUpdate: options.onUpdate
+      };
+    }
+
+    const merkabahCtrl = createAlignmentController({
+      pauseDuration: 3500,
+      speed: 0.042,
+      targetStep: 120,
+      onUpdate: (angle, isAligned) => {
+        merkUp.setAttribute('transform', `rotate(${angle} 200 200)`);
+        merkDown.setAttribute('transform', `rotate(${-angle} 200 200)`);
+        svgMerkabah.classList.toggle('is-aligned', isAligned);
+      }
+    });
+
+    const pentagramaCtrl = createAlignmentController({
+      pauseDuration: 3500,
+      speed: 0.048,
+      targetStep: 360,
+      onUpdate: (angle, isAligned) => {
+        pentStar.setAttribute('transform', `rotate(${angle} 200 200)`);
+        pentInner.setAttribute('transform', `rotate(${-angle} 200 200)`);
+        svgPentagrama.classList.toggle('is-aligned', isAligned);
+      }
+    });
+
+    function stepController(ctrl, dt) {
+      if (ctrl.state === 'aligned') {
+        ctrl.timer += dt;
+        ctrl.onUpdate(ctrl.angle, true);
+        if (ctrl.timer >= ctrl.pauseDuration) {
+          ctrl.state = 'moving';
+          ctrl.timer = 0;
+        }
+      } else {
+        ctrl.angle += ctrl.speed * dt;
+        if (ctrl.angle >= ctrl.nextTarget) {
+          ctrl.angle = ctrl.nextTarget % 360;
+          ctrl.nextTarget = ctrl.angle + ctrl.targetStep;
+          ctrl.state = 'aligned';
+          ctrl.timer = 0;
+          ctrl.onUpdate(ctrl.angle, true);
+        } else {
+          ctrl.onUpdate(ctrl.angle, false);
+        }
+      }
+    }
+
+    let lastTimestamp = performance.now();
+    function animateGeometries(now) {
+      const dt = Math.min(now - lastTimestamp, 100);
+      lastTimestamp = now;
+      stepController(merkabahCtrl, dt);
+      stepController(pentagramaCtrl, dt);
+      requestAnimationFrame(animateGeometries);
+    }
+
+    requestAnimationFrame(animateGeometries);
+
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initStars();
+    }
+
+    function initStars() {
+      const count = Math.floor((canvas.width * canvas.height) / 9000);
+      stars = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: Math.random() * 1.3 + 0.2,
+        alpha: Math.random() * 0.8 + 0.2,
+        speed: Math.random() * 0.15 + 0.03,
+        twinkleSpeed: Math.random() * 0.015 + 0.005,
+        twinkleDir: Math.random() > 0.5 ? 1 : -1
+      }));8
+    }
+
+    function animateStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (const star of stars) {
+        star.y -= star.speed;
+        if (star.y < 0) {
+          star.y = canvas.height;
+          star.x = Math.random() * canvas.width;
+        }
+
+        sta
+		r.alpha += star.twinkleSpeed * star.twinkleDir;
+        if (star.alpha >= 0.95 || star.alpha <= 0.15) {
+          star.twinkleDir *= -1;
+        }
+
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${star.alpha})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(animateStars);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    animateStars();
+	
+</script>
+</body>
+</html>
