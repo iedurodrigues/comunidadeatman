@@ -24,54 +24,195 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body { width: 100%; height: 100%; overflow: hidden;  background-color: #050508;
-      color: var(--text-main); font-family: 'Montserrat', sans-serif; user-select: none;
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #050508;
+      color: var(--text-main);
+      font-family: 'Montserrat', sans-serif;
+      user-select: none;
     }
     
-    #cosmos-bg { position: fixed; inset: 0; z-index: 0; background: radial-gradient(circle at 50% 45%, var(--bg-color-1) 0%, var(--bg-color-2) 85%); transition: background 1.2s ease; }
-    #starfield { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.85; }
-
-    .back-link { position: fixed; top: 24px; left: 28px; z-index: 20; color: var(--text-muted);
-      text-decoration: none; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase;
-      display: flex; align-items: center; gap: 8px; transition: color 0.3s ease, transform 0.3s ease;
+    #cosmos-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: radial-gradient(circle at 50% 45%, var(--bg-color-1) 0%, var(--bg-color-2) 85%);
+      transition: background 1.2s ease;
     }
 
-    .back-link:hover { color: var(--text-main); transform: translateX(-3px); }
-    .pagination-dots { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: 20; display: flex; gap: 12px; }
-    .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); cursor: pointer; transition: all 0.4s ease; }
-    .dot.active { background: #ffffff; transform: scale(1.5); box-shadow: 0 0 10px rgba(255, 255, 255, 0.8); }
+    #starfield {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.85;
+    }
 
-    .slider-container { position: relative; z-index: 5; display: flex; width: 100vw; height: 100vh; overflow-x: 
-      auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-behavior: smooth; cursor: grab; scrollbar-width: none;
+    .back-link {
+      position: fixed;
+      top: 24px;
+      left: 28px;
+      z-index: 20;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: color 0.3s ease, transform 0.3s ease;
+    }
+
+    .back-link:hover {
+      color: var(--text-main);
+      transform: translateX(-3px);
+    }
+
+    .pagination-dots {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      gap: 12px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: all 0.4s ease;
+    }
+
+    .dot.active {
+      background: #ffffff;
+      transform: scale(1.5);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+    }
+
+    .slider-container {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      width: 100vw;
+      height: 100vh;
+      overflow-x: auto;
+      overflow-y: hidden;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      cursor: grab;
+      scrollbar-width: none;
     }
     
-    .slider-container::-webkit-scrollbar { display: none; }
-    .slider-container.grabbing { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; }
-
-    .slide { flex: 0 0 100vw; width: 100vw; height: 100vh; scroll-snap-align: start; display: flex; flex-direction: column;
-      align-items: center; justify-content: center; position: relative; padding: 20px;
+    .slider-container::-webkit-scrollbar {
+      display: none;
     }
 
-    .geometry-wrapper { width: min(74vw, 450px); height: min(74vw, 450px); display: flex; align-items: center; justify-content: center;
-      position: relative; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease; opacity: 0.4; transform: scale(0.9);
+    .slider-container.grabbing {
+      cursor: grabbing;
+      scroll-snap-type: none;
+      scroll-behavior: auto;
+    }
+
+    .slide {
+      flex: 0 0 100vw;
+      width: 100vw;
+      height: 100vh;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 20px;
+    }
+
+    .geometry-wrapper {
+      width: min(74vw, 450px);
+      height: min(74vw, 450px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+      opacity: 0.4;
+      transform: scale(0.9);
+      will-change: transform, opacity;
     }
     
-    .slide.is-active .geometry-wrapper { opacity: 1; transform: scale(1); }
-    .geometry-svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 0px transparent); transition: filter 0.65s ease; animation: slowFloat 8s ease-in-out infinite; }
-    .geometry-svg.is-aligned { filter: drop-shadow(0 0 14px var(--accent-glow)) drop-shadow(0 0 34px var(--accent-glow)); }
-    .geometry-svg .alignment-core { opacity: 0.25; transform: scale(0.8); transform-origin: 200px 200px; transition: opacity 0.65s ease, transform 0.65s ease; }
-    .geometry-svg.is-aligned .alignment-core { opacity: 1; transform: scale(1.25); }
+    .slide.is-active .geometry-wrapper {
+      opacity: 1;
+      transform: scale(1);
+    }
 
-    .geo-center { transform-origin: 200px 200px; }
+    .geometry-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      transition: filter 0.65s ease;
+      animation: slowFloat 8s ease-in-out infinite;
+    }
+
+    .slide:not(.is-active) .geometry-svg,
+    .slide:not(.is-active) .spin-cw-slow,
+    .slide:not(.is-active) .spin-ccw-slow,
+    .slide:not(.is-active) .spin-ccw-medium,
+    .slide:not(.is-active) .breathe-scale {
+      animation-play-state: paused;
+    }
+
+    @media (min-width: 769px) {
+      .geometry-svg.is-aligned {
+        filter: drop-shadow(0 0 16px var(--accent-glow));
+      }
+    }
+
+    .geometry-svg .alignment-core {
+      opacity: 0.25;
+      transform: scale(0.8);
+      transform-origin: 200px 200px;
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .geometry-svg.is-aligned .alignment-core {
+      opacity: 1;
+      transform: scale(1.25);
+    }
+
+    .geo-center {
+      transform-origin: 200px 200px;
+    }
+
     .spin-cw-slow { animation: rotateCW 48s linear infinite; }
     .spin-ccw-slow { animation: rotateCCW 56s linear infinite; }
     .spin-ccw-medium { animation: rotateCCW 34s linear infinite; }
     .breathe-scale { animation: breatheScale 7s ease-in-out infinite; }
 
-    @keyframes slowFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
-    @keyframes rotateCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-    @keyframes rotateCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-    @keyframes breatheScale { 0%, 100% { transform: scale(0.96) rotate(0deg); } 50% { transform: scale(1.04) rotate(6deg); } }
+    @keyframes slowFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes rotateCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes rotateCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    @keyframes breatheScale {
+      0%, 100% { transform: scale(0.96) rotate(0deg); }
+      50% { transform: scale(1.04) rotate(6deg); }
+    }
 
     .read-trigger {
       position: absolute;
@@ -93,36 +234,139 @@
       gap: 6px;
     }
 
-    .read-trigger::after { content: ''; width: 24px; height: 1px; background: rgba(255, 255, 255, 0.3); transition: width 0.4s ease, background 0.4s ease; }
-    .read-trigger:hover { color: #ffffff; letter-spacing: 0.26em; }
-    .read-trigger:hover::after { width: 60px; background: rgba(255, 255, 255, 0.8); }
-
-    .swipe-hint { position: fixed;  right: 24px; top: 50%; transform: translateY(-50%); z-index: 15; color: rgba(255, 255, 255, 0.3);
-      font-size: 1.4rem; pointer-events: none; animation: pulseHint 2.5s infinite; transition: opacity 0.5s ease;
+    .read-trigger::after {
+      content: '';
+      width: 24px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.3);
+      transition: width 0.4s ease, background 0.4s ease;
     }
 
-    @keyframes pulseHint { 0%, 100% { transform: translate(0, -50%); opacity: 0.2; } 50% { transform: translate(6px, -50%); opacity: 0.6; } }
-    .modal-overlay { position: fixed; inset: 0; z-index: 50; background: rgba(4, 3, 8, 0.82); backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px); display: flex; align-items: center; justify-content: center; padding: 24px;
-      opacity: 0; pointer-events: none; transition: opacity 0.5s ease;
+    .read-trigger:hover {
+      color: #ffffff;
+      letter-spacing: 0.26em;
     }
 
-    .modal-overlay.open { opacity: 1; pointer-events: auto; }
-    .modal-card { max-width: 620px; width: 100%; max-height: 82vh; overflow-y: auto;  background: linear-gradient(160deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 16px; padding: 40px 36px; position: relative; transform: translateY(24px);
-      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65); user-select: text;
+    .read-trigger:hover::after {
+      width: 60px;
+      background: rgba(255, 255, 255, 0.8);
     }
 
-    .modal-overlay.open .modal-card { transform: translateY(0); }
-    .modal-close { position: absolute; top: 20px; right: 22px; background: none; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; line-height: 1; padding: 4px 8px; transition: color 0.3s ease; }
-    .modal-close:hover { color: #ffffff; }
-    .modal-subtitle { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
-    .modal-title { font-family: 'Cinzel', serif; font-size: 2rem; font-weight: 400; letter-spacing: 0.08em; margin-bottom: 24px; color: #ffffff; }
-    .modal-body { font-family: 'Cormorant Garamond', serif; font-size: 1.28rem; line-height: 1.75; color: rgba(243, 240, 248, 0.9); }
-    .modal-body p { margin-bottom: 16px; }
-    .modal-body p:last-child { margin-bottom: 0; }
+    .swipe-hint {
+      position: fixed;
+      right: 24px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 15;
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 1.4rem;
+      pointer-events: none;
+      animation: pulseHint 2.5s infinite;
+      transition: opacity 0.5s ease;
+    }
+
+    @keyframes pulseHint {
+      0%, 100% { transform: translate(0, -50%); opacity: 0.2; }
+      50% { transform: translate(6px, -50%); opacity: 0.6; }
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(4, 3, 8, 0.88);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      max-width: 620px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 16px;
+      padding: 40px 36px;
+      position: relative;
+      transform: translateY(24px);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+      user-select: text;
+    }
+
+    .modal-overlay.open .modal-card {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 22px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px 8px;
+      transition: color 0.3s ease;
+    }
+
+    .modal-close:hover {
+      color: #ffffff;
+    }
+
+    .modal-subtitle {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      margin-bottom: 24px;
+      color: #ffffff;
+    }
+
+    .modal-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.28rem;
+      line-height: 1.75;
+      color: rgba(243, 240, 248, 0.9);
+    }
+
+    .modal-body p {
+      margin-bottom: 16px;
+    }
+
+    .modal-body p:last-child {
+      margin-bottom: 0;
+    }
 
     @media (max-width: 600px) {
+      .modal-overlay {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(6, 4, 12, 0.95);
+      }
       .modal-card {
         padding: 32px 24px;
       }
@@ -137,33 +381,40 @@
         left: 20px;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 
 </head>
 <body>
 
-	<div id="cosmos-bg"></div>
-	<canvas id="starfield"></canvas>
+  <div id="cosmos-bg"></div>
+  <canvas id="starfield"></canvas>
 
-	<a href="index.html" class="back-link">
-		<span>&larr;</span> Início
-	</a>
+  <a href="index.html" class="back-link">
+    <span>&larr;</span> Início
+  </a>
 
-	<div class="swipe-hint" id="swipe-hint">&rsaquo;</div>
-	<main class="slider-container" id="slider"></main>
-	<div class="pagination-dots" id="dots"></div>
+  <div class="swipe-hint" id="swipe-hint">&rsaquo;</div>
+  <main class="slider-container" id="slider"></main>
+  <div class="pagination-dots" id="dots"></div>
 
-	<div class="modal-overlay" id="modal">
-		<div class="modal-card">
+  <div class="modal-overlay" id="modal">
+    <div class="modal-card">
       <button class="modal-close" id="modal-close" aria-label="Fechar">&times;</button>
       <div class="modal-subtitle" id="modal-subtitle">Geometria Sagrada</div>
       <h2 class="modal-title" id="modal-title"></h2>
       <div class="modal-body" id="modal-body"></div>
-		</div>
-	</div>
+    </div>
+  </div>
 
 <script>
-
     const GEOMETRIAS = [
       {
         id: 'merkabah',
@@ -332,6 +583,7 @@
     const modalClose = document.getElementById('modal-close');
 
     let currentIndex = 0;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     GEOMETRIAS.forEach((geo, index) => {
       const slide = document.createElement('section');
@@ -468,7 +720,6 @@
     const svgMerkabah = document.getElementById('svg-merkabah');
     const merkUp = document.getElementById('merkabah-up');
     const merkDown = document.getElementById('merkabah-down');
-
     const svgPentagrama = document.getElementById('svg-pentagrama');
     const pentStar = document.getElementById('pentagrama-star');
     const pentInner = document.getElementById('pentagrama-inner');
@@ -476,10 +727,10 @@
     function createAlignmentController(options) {
       return {
         angle: 0,
-        state: 'aligned', 
+        state: 'aligned',
         timer: 0,
-        pauseDuration: options.pauseDuration || 3500, 
-        speed: options.speed || 0.035, 
+        pauseDuration: options.pauseDuration || 3500,
+        speed: options.speed || 0.035,
         targetStep: options.targetStep || 180,
         nextTarget: options.targetStep || 180,
         onUpdate: options.onUpdate
@@ -508,10 +759,12 @@
       }
     });
 
+    merkabahCtrl.onUpdate(0, true);
+    pentagramaCtrl.onUpdate(0, true);
+
     function stepController(ctrl, dt) {
       if (ctrl.state === 'aligned') {
         ctrl.timer += dt;
-        ctrl.onUpdate(ctrl.angle, true);
         if (ctrl.timer >= ctrl.pauseDuration) {
           ctrl.state = 'moving';
           ctrl.timer = 0;
@@ -534,8 +787,14 @@
     function animateGeometries(now) {
       const dt = Math.min(now - lastTimestamp, 100);
       lastTimestamp = now;
-      stepController(merkabahCtrl, dt);
-      stepController(pentagramaCtrl, dt);
+      if (!prefersReducedMotion && !document.hidden && !modal.classList.contains('open')) {
+        if (currentIndex === 0) {
+          stepController(merkabahCtrl, dt);
+        } else if (currentIndex === 2) {
+          stepController(pentagramaCtrl, dt);
+        }
+      }
+
       requestAnimationFrame(animateGeometries);
     }
 
@@ -544,53 +803,73 @@
     const canvas = document.getElementById('starfield');
     const ctx = canvas.getContext('2d');
     let stars = [];
+    let resizeTimeout;
 
     function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = window.innerWidth * dpr;
+      canvas.height = window.innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       initStars();
     }
 
     function initStars() {
-      const count = Math.floor((canvas.width * canvas.height) / 9000);
+      const isMobile = window.innerWidth <= 768;
+      const divisor = isMobile ? 16000 : 9000;
+      const count = Math.floor((window.innerWidth * window.innerHeight) / divisor);
+
       stars = Array.from({ length: count }, () => ({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
         radius: Math.random() * 1.3 + 0.2,
         alpha: Math.random() * 0.8 + 0.2,
         speed: Math.random() * 0.15 + 0.03,
         twinkleSpeed: Math.random() * 0.015 + 0.005,
         twinkleDir: Math.random() > 0.5 ? 1 : -1
-      }));8
+      }));
     }
 
     function animateStars() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      if (!prefersReducedMotion && !document.hidden && !modal.classList.contains('open')) {
+        ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (const star of stars) {
+          star.y -= star.speed;
+          if (star.y < 0) {
+            star.y = window.innerHeight;
+            star.x = Math.random() * window.innerWidth;
+          }
+
+          star.alpha += star.twinkleSpeed * star.twinkleDir;
+          if (star.alpha >= 0.95 || star.alpha <= 0.15) {
+            star.twinkleDir *= -1;
+          }
+
+          ctx.beginPath();
+          ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255, 255, 255, ${star.alpha})`;
+          ctx.fill();
+        }
+      }
+      requestAnimationFrame(animateStars);
+    }
+
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimeout);
+      resizeTimeout = setTimeout(resizeCanvas, 200);
+    });
+
+    resizeCanvas();
+    if (prefersReducedMotion) {
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
       for (const star of stars) {
-        star.y -= star.speed;
-        if (star.y < 0) {
-          star.y = canvas.height;
-          star.x = Math.random() * canvas.width;
-        }
-
-        sta
-		r.alpha += star.twinkleSpeed * star.twinkleDir;
-        if (star.alpha >= 0.95 || star.alpha <= 0.15) {
-          star.twinkleDir *= -1;
-        }
-
         ctx.beginPath();
         ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(255, 255, 255, ${star.alpha})`;
         ctx.fill();
       }
-      requestAnimationFrame(animateStars);
+    } else {
+      animateStars();
     }
-
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-    animateStars();
-	
 </script>
 </body>
 </html>
