@@ -214,9 +214,10 @@
       50% { transform: scale(1.04) rotate(6deg); }
     }
 
-    .read-trigger {
+	.read-trigger {
       position: absolute;
-      bottom: 64px;
+      bottom: 56px;
+      z-index: 10;
       background: transparent;
       border: none;
       color: var(--text-muted);
@@ -226,7 +227,7 @@
       letter-spacing: 0.22em;
       text-transform: lowercase;
       cursor: pointer;
-      padding: 10px 20px;
+      padding: 14px 24px;
       transition: all 0.4s ease;
       display: flex;
       flex-direction: column;
@@ -509,7 +510,7 @@
         `,
         texto: [
           "A Triqueta é um símbolo ancestral que expressa a indivisibilidade da tríade: corpo, alma e espírito; nascimento, morte e renascimento; passado, presente e futuro convergindo no eterno agora. Seus três arcos contínuos demonstram que nenhuma dimensão do ser existe isolada das demais.",
-          "O círculo que a atravessa simboliza a eternidade e a unidade do Todo que contém as partes. No trabalho interno, a Triqueta convida à dissolução da dualidade conflituosa, revelando um terceiro ponto de síntese e equilíbrio silencioso no centro da mente."
+          "O círculo que a atravessa simboliza a eternidade e a unidade do Todo que contém as partes. Em nossas consagrações, ela é traçada para abrir os portais por onde as Falanges atravessam. No trabalho interno, a Triqueta convida à dissolução da dualidade conflituosa, revelando um terceiro ponto de síntese e equilíbrio silencioso no centro da mente."
         ]
       },
       {
@@ -566,7 +567,7 @@
           </svg>
         `,
         texto: [
-          "Sob a ótica da teurgia e da filosofia hermética, o Pentagrama Invertido — com seu vértice principal voltado para baixo — não carrega conotações profanas, mas representa o movimento de encarnação do Espírito: a Centelha Divina (o quinto elemento) mergulhando conscientemente nas profundezas da matéria e do inconsciente.",
+          "Sob a ótica da teurgia e da filosofia hermética, o Pentagrama Invertido - com seu vértice principal voltado para baixo - não carrega conotações profanas, mas representa o movimento de encarnação do Espírito: a Centelha Divina (o quinto elemento) mergulhando conscientemente nas profundezas da matéria e do inconsciente.",
           "Nos caminhos visionários da floresta, essa geometria simboliza a coragem de descer às raízes da própria sombra e da terra para transmutá-las. Em nossas consagrações, elas são ancoradas por Falanges da Esquerda (Exus e Pomba Giras). É o lembrete de que a verdadeira iluminação não consiste em fugir do mundo físico, mas em imantar a matéria com a própria Centelha."
         ]
       }
@@ -640,13 +641,16 @@
       }
     }, { passive: true });
 
-    let isDown = false;
+	let isDown = false;
     let startX;
     let scrollLeft;
     let hasDragged = false;
 
     slider.addEventListener('mousedown', (e) => {
-      if (e.target.closest('.read-trigger')) return;
+      if (e.target.closest('.read-trigger')) {
+        hasDragged = false;
+        return;
+      }
       isDown = true;
       hasDragged = false;
       slider.classList.add('grabbing');
@@ -673,7 +677,7 @@
       e.preventDefault();
       const x = e.pageX - slider.offsetLeft;
       const walk = (x - startX) * 1.4;
-      if (Math.abs(walk) > 8) hasDragged = true;
+      if (Math.abs(walk) > 15) hasDragged = true;
       slider.scrollLeft = scrollLeft - walk;
     });
 
@@ -693,7 +697,7 @@
 
     slider.addEventListener('click', (e) => {
       const btn = e.target.closest('.read-trigger');
-      if (!btn || hasDragged) return;
+      if (!btn) return;
       const index = parseInt(btn.dataset.index, 10);
       openModal(index);
     });
