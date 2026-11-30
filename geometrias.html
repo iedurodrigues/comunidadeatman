@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Geometrias Sagradas — Teurgia & Cosmos</title>
+  <title>Geometrias Sagradas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
@@ -123,20 +123,23 @@
     .slide {
       flex: 0 0 100vw;
       width: 100vw;
-      height: 100dvh; 
+      min-height: 100dvh;
+      height: 100dvh;
+      overflow-y: auto; 
       scroll-snap-align: start;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: clamp(16px, 4vh, 36px);
+      gap: clamp(1rem, 3.5vh, 2.25rem);
       position: relative;
-      padding: 64px 20px 56px; 
+      padding: 4.5rem 1.25rem 3.75rem;
     }
 
     .geometry-wrapper {
-      width: min(72vw, 56vh, 430px);
-      height: min(72vw, 56vh, 430px);
+      width: min(72vw, 27rem);
+      height: min(72vw, 27rem);
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -337,22 +340,31 @@
 
     .modal-header {
       flex-shrink: 0;
+      position: relative;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 16px;
-      padding: 32px 36px 20px;
+      padding: 28px 56px 20px 36px; 
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .modal-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background: none;
       border: none;
       color: var(--text-muted);
       font-size: 1.6rem;
       cursor: pointer;
       line-height: 1;
-      padding: 0 4px;
       transition: color 0.3s ease;
     }
 
@@ -613,8 +625,8 @@
         id: 'halo',
         nome: 'Halo',
         subtitulo: 'A Irradiação da Centelha',
-        corCentro: '#382c0a',
-        corBorda: '#120e02',
+        corCentro: '#a37f1a',
+        corBorda: '#332705',
         corBrilho: 'rgba(253, 224, 71, 0.55)',
         svg: `
           <svg class="geometry-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -874,7 +886,7 @@
     const merkabahCtrl = createAlignmentController({
       pauseDuration: 3500,
       speed: 0.042,
-      targetStep: 120,
+      targetStep: 360,
       onUpdate: (angle, isAligned) => {
         merkUp.setAttribute('transform', `rotate(${angle} 200 200)`);
         merkDown.setAttribute('transform', `rotate(${-angle} 200 200)`);
