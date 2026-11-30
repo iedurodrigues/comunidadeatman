@@ -123,19 +123,20 @@
     .slide {
       flex: 0 0 100vw;
       width: 100vw;
-      height: 100vh;
+      height: 100dvh; 
       scroll-snap-align: start;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: clamp(16px, 4vh, 36px);
       position: relative;
-      padding: 20px;
+      padding: 64px 20px 56px; 
     }
 
     .geometry-wrapper {
-      width: min(74vw, 450px);
-      height: min(74vw, 450px);
+      width: min(72vw, 56vh, 430px);
+      height: min(72vw, 56vh, 430px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -144,6 +145,27 @@
       opacity: 0.4;
       transform: scale(0.9);
       will-change: transform, opacity;
+    }
+
+    .read-trigger {
+      position: relative;
+      z-index: 10;
+      flex-shrink: 0;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      letter-spacing: 0.22em;
+      text-transform: lowercase;
+      cursor: pointer;
+      padding: 10px 20px;
+      transition: all 0.4s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
     }
     
     .slide.is-active .geometry-wrapper {
