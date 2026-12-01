@@ -897,7 +897,7 @@
     const pentagramaCtrl = createAlignmentController({
       pauseDuration: 3500,
       speed: 0.048,
-      targetStep: 180,
+      targetStep: 360,
       onUpdate: (angle, isAligned) => {
         pentStar.setAttribute('transform', `rotate(${angle} 200 200)`);
         pentInner.setAttribute('transform', `rotate(${-angle} 200 200)`);
