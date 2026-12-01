@@ -87,31 +87,10 @@ function renderizarPrevisaoSelecionada(index, rolarParaSecao = true) {
     }
 }
 
-let historicoAberto = false;
-
-function alternarListaHistorico() {
-    historicoAberto = !historicoAberto;
-    const lista = document.getElementById('botoes-historico-previsoes');
-    const seta = document.getElementById('seta-toggle-historico');
-    const texto = document.getElementById('texto-toggle-historico');
-
-    if (historicoAberto) {
-        lista.classList.remove('hidden');
-        lista.classList.add('flex');
-        seta.style.transform = 'rotate(180deg)';
-        texto.textContent = 'Ocultar meses anteriores';
-    } else {
-        lista.classList.add('hidden');
-        lista.classList.remove('flex');
-        seta.style.transform = 'rotate(0deg)';
-        texto.textContent = 'Ver meses anteriores';
-    }
-}
-
 function renderizarBotoesHistorico() {
     const bloco = document.getElementById('bloco-historico-previsoes');
-    const listaBotoes = document.getElementById('botoes-historico-previsoes');
-    if (!bloco || !listaBotoes) return;
+    const select = document.getElementById('select-historico-previsoes');
+    if (!bloco || !select) return;
 
     if (historicoPrevisoes.length <= 1) {
         bloco.classList.add('hidden');
@@ -119,26 +98,15 @@ function renderizarBotoesHistorico() {
     }
 
     bloco.classList.remove('hidden');
-    listaBotoes.innerHTML = '';
+    select.innerHTML = '';
 
     historicoPrevisoes.forEach((mes, idx) => {
-        const ativo = idx === indiceMesPrevisao;
+        const option = document.createElement('option');
         const label = mes.periodoLabel || mes.mesTitulo;
-        const btn = document.createElement('button');
-
-        btn.textContent = idx === 0 ? `${label} (Atual)` : label;
-        btn.className = ativo
-            ? "bg-[#2D3A27] text-[#FEFAE0] px-5 py-2 rounded-full text-xs font-medium uppercase tracking-widest shadow-md transition-all cursor-default"
-            : "bg-white/70 text-[#2D3A27] border border-[#2D3A27]/20 hover:bg-[#2D3A27] hover:text-[#FEFAE0] px-5 py-2 rounded-full text-xs uppercase tracking-widest transition-all";
-
-        if (!ativo) {
-            btn.onclick = () => {
-                renderizarPrevisaoSelecionada(idx, true);
-                if (historicoAberto) alternarListaHistorico(); // Recolhe após escolher o mês
-            };
-        }
-
-        listaBotoes.appendChild(btn);
+        option.value = idx;
+        option.textContent = idx === 0 ? `${label} (Atual)` : label;
+        option.selected = (idx === indiceMesPrevisao);
+        select.appendChild(option);
     });
 }
 
