@@ -427,8 +427,20 @@ function controlarAudio() {
     }
 
     window.speechSynthesis.cancel();
-    let textoTratado = textoAtualParaLeitura.replace(/<\/p>/g, '. ').replace(/<br\s*\/?>/g, ' ');
-    const textoPuro = textoTratado.replace(/<[^>]*>/g, '').trim();
+    let textoTratado = textoAtualParaLeitura
+        .replace(/<\/p>/gi, '. ')
+        .replace(/<br\s*\/?>/gi, '. ')
+        .replace(/<hr\s*\/?>/gi, '. ');
+
+    textoTratado = textoTratado.replace(/<[^>]*>/g, ' ');
+    const decodificador = document.createElement('textarea');
+    decodificador.innerHTML = textoTratado;
+    let textoPuro = decodificador.value;
+
+    textoPuro = textoPuro
+        .replace(/["“”«»]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
 
     const fala = new SpeechSynthesisUtterance(textoPuro);
     fala.lang = 'pt-BR';
