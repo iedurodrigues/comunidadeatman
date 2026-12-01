@@ -17,58 +17,112 @@ let profissionaisData = [];
 let paginaAtualProfissionais = 0;
 const ITENS_POR_PAGINA_PROF = 3;
 
-let previsoesCarregadas = [];
+let historicoPrevisoes = [];
+let indiceMesPrevisao = 0;
 
 async function carregarPrevisoes() {
     const container = document.getElementById('container-previsoes');
-    const subtitulo = document.getElementById('previsoes-subtitulo');
-    const estilosTema = {
-        amber: { bgIcon: 'bg-amber-50 text-amber-700', btn: 'text-amber-700 hover:text-amber-900 hover:bg-amber-100/70' },
-        emerald: { bgIcon: 'bg-emerald-50 text-emerald-700', btn: 'text-emerald-700 hover:text-emerald-900 hover:bg-emerald-100/70' },
-        purple: { bgIcon: 'bg-purple-50 text-purple-700', btn: 'text-purple-700 hover:text-purple-900 hover:bg-purple-100/70' }
-    };
 
     try {
         const res = await fetch(`Dados/previsoes.json?t=${Date.now()}`);
         if (!res.ok) throw new Error('Arquivo previsoes.json não encontrado');
         const dados = await res.json();
-        subtitulo.innerHTML = `
-            ${dados.mesTitulo}
-            <br><span class="text-[13px]"><b>Tônica:</b> ${dados.tonica}</span>
-        `;
 
-        previsoesCarregadas = dados.cards || [];
-        container.innerHTML = '';
-        previsoesCarregadas.forEach((card, idx) => {
-            const estilo = estilosTema[card.tema] || estilosTema.amber;
-            const div = document.createElement('div');
-            div.className = "bg-white/75 p-8 rounded-2xl shadow-sm border border-stone-100 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:shadow-lg hover:shadow-[#2D3A27]/20 oculto-scroll";
-            div.innerHTML = `
-                <div>
-                    <div class="w-12 h-12 ${estilo.bgIcon} rounded-full flex items-center justify-center text-xl mb-6">${card.icone}</div>
-                    <h3 class="text-xl font-medium text-stone-800 mb-3">${card.titulo}</h3>
-                    <p class="text-stone-600 leading-relaxed text-sm">
-                        <b>${card.periodo}</b><br>
-                        ${card.resumo}
-                    </p>
-                </div>
-                <button onclick="abrirModalPrevisao(${idx})" class="mt-6 text-left text-sm font-medium ${estilo.btn} bg-transparent px-4 py-2 rounded-full transition-all duration-300 transform hover:translate-x-1 inline-flex items-center gap-1">
-                    Ler mais &rarr;
-                </button>
-            `;
-            container.appendChild(div);
-            if (globalRevealObserver) globalRevealObserver.observe(div);
-        });
+        historicoPrevisoes = Array.isArray(dados) ? dados : [dados];
+        indiceMesPrevisao = 0;
+
+        renderizarPrevisaoSelecionada(0, false);
+        renderizarBotoesHistorico();
     } catch (error) {
         console.error("Erro ao carregar previsões:", error);
         container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Não foi possível carregar as previsões deste mês.</p>';
     }
 }
 
-function abrirModalPrevisao(index) {
-    const item = previsoesCarregadas[index];
+function renderizarPrevisaoSelecionada(index, rolarParaSecao = true) {
+    const mes = historicoPrevisoes[index];
+    if (!mes) return;
+
+    indiceMesPrevisao = index;
+    const container = document.getElementById('container-previsoes');
+    const subtitulo = document.getElementById('previsoes-subtitulo');
+
+    const estilosTema = {
+        amber: { bgIcon: 'bg-amber-50 text-amber-700', btn: 'text-amber-700 hover:text-amber-900 hover:bg-amber-100/70' },
+        emerald: { bgIcon: 'bg-emerald-50 text-emerald-700', btn: 'text-emerald-700 hover:text-emerald-900 hover:bg-emerald-100/70' },
+        purple: { bgIcon: 'bg-purple-50 text-purple-700', btn: 'text-purple-700 hover:text-purple-900 hover:bg-purple-100/70' }
+    };
+
+    subtitulo.innerHTML = `
+        ${mes.mesTitulo}
+        <br><span class="text-[13px]"><b>Tônica:</b> ${mes.tonica}</span>
+    `;
+
+    container.innerHTML = '';
+
+    (mes.cards || []).forEach((card, cardIdx) => {
+        const estilo = estilosTema[card.tema] || estilosTema.amber;
+        const div = document.createElement('div');
+        div.className = "bg-white/75 p-8 rounded-2xl shadow-sm border border-stone-100 flex flex-col justify-between transition-all duration-500 hover:-translate-y-2 hover:shadow-lg hover:shadow-[#2D3A27]/20 fade-in";
+        div.innerHTML = `
+            <div>
+                <div class="w-12 h-12 ${estilo.bgIcon} rounded-full flex items-center justify-center text-xl mb-6">${card.icone}</div>
+                <h3 class="text-xl font-medium text-stone-800 mb-3">${card.titulo}</h3>
+                <p class="text-stone-600 leading-relaxed text-sm">
+                    <b>${card.periodo}</b><br>
+                    ${card.resumo}
+                </p>
+            </div>
+            <button onclick="abrirModalPrevisao(${index}, ${cardIdx})" class="mt-6 text-left text-sm font-medium ${estilo.btn} bg-transparent px-4 py-2 rounded-full transition-all duration-300 transform hover:translate-x-1 inline-flex items-center gap-1">
+                Ler mais &rarr;
+            </button>
+        `;
+        container.appendChild(div);
+    });
+
+    renderizarBotoesHistorico();
+
+    if (rolarParaSecao) {
+        document.getElementById('previsoes').scrollIntoView({ behavior: 'smooth' });
+    }
+}
+
+function renderizarBotoesHistorico() {
+    const bloco = document.getElementById('bloco-historico-previsoes');
+    const listaBotoes = document.getElementById('botoes-historico-previsoes');
+    if (!bloco || !listaBotoes) return;
+
+    if (historicoPrevisoes.length <= 1) {
+        bloco.classList.add('hidden');
+        return;
+    }
+
+    bloco.classList.remove('hidden');
+    listaBotoes.innerHTML = '';
+
+    historicoPrevisoes.forEach((mes, idx) => {
+        const ativo = idx === indiceMesPrevisao;
+        const label = mes.periodoLabel || mes.mesTitulo;
+        const btn = document.createElement('button');
+
+        btn.textContent = idx === 0 ? `${label} (Atual)` : label;
+        btn.className = ativo
+            ? "bg-[#2D3A27] text-[#FEFAE0] px-5 py-2 rounded-full text-xs font-medium uppercase tracking-widest shadow-md transition-all cursor-default"
+            : "bg-white/70 text-[#2D3A27] border border-[#2D3A27]/20 hover:bg-[#2D3A27] hover:text-[#FEFAE0] px-5 py-2 rounded-full text-xs uppercase tracking-widest transition-all";
+
+        if (!ativo) {
+            btn.onclick = () => renderizarPrevisaoSelecionada(idx, true);
+        }
+
+        listaBotoes.appendChild(btn);
+    });
+}
+
+function abrirModalPrevisao(mesIndex, cardIndex) {
+    const mes = historicoPrevisoes[mesIndex];
+    const item = mes && mes.cards ? mes.cards[cardIndex] : null;
     if (item) {
-        abrirModal(item.titulo, item.conteudoHtml);
+        abrirModal(`${item.titulo} — ${mes.periodoLabel || ''}`, item.conteudoHtml);
     }
 }
 
