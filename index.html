@@ -180,11 +180,12 @@
             <div id="container-previsoes" class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <p class="text-[#4A3728] italic text-center col-span-full">Sintonizando astros...</p>
             </div>
-            <div id="bloco-historico-previsoes" class="mt-12 text-center hidden">
-                <p class="text-[11px] uppercase tracking-[0.25em] text-[#4A3728]/70 mb-4 font-medium">
-                    Consultar períodos
-                </p>
-                <div id="botoes-historico-previsoes" class="flex flex-wrap justify-center gap-3"></div>
+            <div id="bloco-historico-previsoes" class="mt-10 text-center hidden">
+                <button id="btn-toggle-historico" onclick="alternarListaHistorico()" class="text-xs uppercase tracking-[0.25em] text-[#2D3A27]/80 hover:text-[#2D3A27] border-b border-[#2D3A27]/30 pb-1 transition-all inline-flex items-center gap-2">
+                    <span id="texto-toggle-historico">Ver meses anteriores</span>
+                    <span id="seta-toggle-historico" class="text-[10px] transition-transform duration-300">&#9662;</span>
+                </button>
+                <div id="botoes-historico-previsoes" class="hidden flex-wrap justify-center gap-3 mt-6"></div>
             </div>
         </div>
     </section>
