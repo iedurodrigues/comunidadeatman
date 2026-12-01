@@ -114,7 +114,7 @@ function abrirModalPrevisao(mesIndex, cardIndex) {
     const mes = historicoPrevisoes[mesIndex];
     const item = mes && mes.cards ? mes.cards[cardIndex] : null;
     if (item) {
-        abrirModal(`${item.titulo} — ${mes.periodoLabel || ''}`, item.conteudoHtml);
+        abrirModal(`${item.titulo} || ''}`, item.conteudoHtml);
     }
 }
 
