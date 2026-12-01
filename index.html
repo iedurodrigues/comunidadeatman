@@ -181,11 +181,9 @@
                 <p class="text-[#4A3728] italic text-center col-span-full">Sintonizando astros...</p>
             </div>
             <div id="bloco-historico-previsoes" class="mt-10 text-center hidden">
-                <button id="btn-toggle-historico" onclick="alternarListaHistorico()" class="text-xs uppercase tracking-[0.25em] text-[#2D3A27]/80 hover:text-[#2D3A27] border-b border-[#2D3A27]/30 pb-1 transition-all inline-flex items-center gap-2">
-                    <span id="texto-toggle-historico">Ver meses anteriores</span>
-                    <span id="seta-toggle-historico" class="text-[10px] transition-transform duration-300">&#9662;</span>
-                </button>
-                <div id="botoes-historico-previsoes" class="hidden flex-wrap justify-center gap-3 mt-6"></div>
+                <label for="select-historico-previsoes" class="sr-only">Consultar período</label>
+                <select id="select-historico-previsoes" onchange="renderizarPrevisaoSelecionada(Number(this.value), true)" class="bg-white/80 text-[#2D3A27] border border-[#2D3A27]/25 rounded-full px-6 py-2.5 text-xs uppercase tracking-[0.2em] cursor-pointer focus:outline-none focus:border-[#2D3A27] shadow-sm">
+                </select>
             </div>
         </div>
     </section>
