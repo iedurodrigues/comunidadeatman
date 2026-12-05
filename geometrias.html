@@ -511,16 +511,6 @@
 
 <script>
 
-	function atualizarCorNavegador(corHex) {
-	  document.documentElement.style.backgroundColor = corHex;
-	  document.body.style.backgroundColor = corHex;
-	  document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => tag.remove());
-	  const meta = document.createElement('meta');
-	  meta.name = 'theme-color';
-	  meta.content = corHex;
-	  document.head.appendChild(meta);
-	}
-
     const GEOMETRIAS = [
       {
         id: 'merkabah',
@@ -904,6 +894,18 @@
     const slides = document.querySelectorAll('.slide');
     const dots = document.querySelectorAll('.dot');
 
+    function atualizarCorNavegador(corHex) {
+      document.documentElement.style.backgroundColor = corHex;
+      document.body.style.backgroundColor = corHex;
+
+      document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => tag.remove());
+
+      const meta = document.createElement('meta');
+      meta.name = 'theme-color';
+      meta.content = corHex;
+      document.head.appendChild(meta);
+    }
+
     function updateTheme(index) {
       if (index < 0 || index >= GEOMETRIAS.length) return;
       currentIndex = index;
@@ -912,8 +914,8 @@
       cosmosBg.style.setProperty('--bg-color-1', geo.corCentro);
       cosmosBg.style.setProperty('--bg-color-2', geo.corBorda);
       document.documentElement.style.setProperty('--accent-glow', geo.corBrilho);
-	  atualizarCorNavegador(geo.corBorda);
-	  
+      atualizarCorNavegador(geo.corCentro);
+
       slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
       dots.forEach((d, i) => d.classList.toggle('active', i === index));
 
