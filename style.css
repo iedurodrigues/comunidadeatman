@@ -127,3 +127,59 @@ img { -webkit-user-drag: none; }
         overflow-wrap: anywhere;
     }
 }
+
+.banner-universo {
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(56, 78, 118, 0.28) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(45, 58, 39, 0.35) 0%, transparent 60%),
+        linear-gradient(180deg, #0b101d 0%, #111827 50%, #161d24 100%);
+}
+
+.banner-estrelas {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(1px 1px at 8% 28%, rgba(254, 250, 224, 0.75) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 19% 72%, rgba(233, 237, 201, 0.55) 50%, transparent 100%),
+        radial-gradient(1px 1px at 31% 22%, rgba(255, 255, 255, 0.65) 50%, transparent 100%),
+        radial-gradient(1px 1px at 44% 68%, rgba(254, 250, 224, 0.5) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 57% 30%, rgba(233, 237, 201, 0.7) 50%, transparent 100%),
+        radial-gradient(1px 1px at 68% 76%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
+        radial-gradient(1px 1px at 79% 25%, rgba(254, 250, 224, 0.65) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 91% 64%, rgba(233, 237, 201, 0.6) 50%, transparent 100%);
+    animation: piscarEstrelas 5s ease-in-out infinite alternate;
+}
+
+@keyframes piscarEstrelas {
+    0% { opacity: 0.45; }
+    100% { opacity: 0.95; }
+}
+
+.banner-universo-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.banner-universo-track {
+    display: flex;
+    width: max-content;
+    animation: rolagemHorizontal 28s linear infinite;
+}
+
+.banner-universo:hover .banner-universo-track,
+.banner-universo:focus-within .banner-universo-track {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .banner-universo-track {
+        animation: none;
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+    .banner-universo-clone {
+        display: none;
+    }
+}
