@@ -304,7 +304,7 @@ async function loadGallery() {
 
         if (!response.ok) {
             if (response.status === 403 || response.status === 429) {
-                galleryContainer.innerHTML = '<p class="text-[#4A3728] italic">Limite de consultas atingido.<br>Tente novamente mais tarde.</p>';
+                galleryContainer.innerHTML = '<p class="text-[#4A3728] italic">Limite de consultas atingido. Tente novamente mais tarde.</p>';
             } else if (response.status === 404) {
                 galleryContainer.innerHTML = '<p class="text-[#4A3728] italic">Pasta "Fotos" não localizada no repositório.</p>';
             } else {
