@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Orixás e Linhas de Trabalho</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -506,6 +506,17 @@
   </main>
 
   <script>
+  
+    function atualizarCorNavegador(corHex) {
+	  document.documentElement.style.backgroundColor = corHex;
+	  document.body.style.backgroundColor = corHex;
+	  document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => tag.remove());
+	  const meta = document.createElement('meta');
+	  meta.name = 'theme-color';
+	  meta.content = corHex;
+	  document.head.appendChild(meta);
+	}
+  
     const PYRAMID_LEVELS = [
       {
         id: 'nivel-1',
@@ -1270,7 +1281,7 @@
       state.currentEntity = entity;
 
       document.documentElement.style.setProperty('--bg-color', entity.bgColor);
-      document.body.style.backgroundColor = entity.bgColor;
+      atualizarCorNavegador(entity.bgColor);
 
       if (state.lastAppliedEntityId !== entity.id) {
         if (state.lastAppliedEntityId === null) {
