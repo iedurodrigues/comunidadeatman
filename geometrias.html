@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no", viewport-fit=cover" />
   <title>Geometrias Sagradas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -510,6 +510,17 @@
   </div>
 
 <script>
+
+	function atualizarCorNavegador(corHex) {
+	  document.documentElement.style.backgroundColor = corHex;
+	  document.body.style.backgroundColor = corHex;
+	  document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => tag.remove());
+	  const meta = document.createElement('meta');
+	  meta.name = 'theme-color';
+	  meta.content = corHex;
+	  document.head.appendChild(meta);
+	}
+
     const GEOMETRIAS = [
       {
         id: 'merkabah',
@@ -901,7 +912,8 @@
       cosmosBg.style.setProperty('--bg-color-1', geo.corCentro);
       cosmosBg.style.setProperty('--bg-color-2', geo.corBorda);
       document.documentElement.style.setProperty('--accent-glow', geo.corBrilho);
-
+	  atualizarCorNavegador(geo.corBorda);
+	  
       slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
       dots.forEach((d, i) => d.classList.toggle('active', i === index));
 
