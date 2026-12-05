@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Linhas de Trabalho</title>
+  <title>Orixás e Linhas de Trabalho</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -154,15 +154,43 @@
       opacity: 0.72;
     }
 
-    .entity-slide.is-active .entity-card { transform: scale(1); opacity: 1; }
+    .entity-slide.is-active .entity-card {
+      transform: scale(1);
+      opacity: 1;
+    }
 
-    @keyframes sacredSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    @keyframes sacredCounterSpin { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
-    @keyframes sacredPulse { 0%, 100% { transform: scale(1); opacity: 0.92; } 50% { transform: scale(1.045); opacity: 1; } }
+    @keyframes sacredSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
 
-    .svg-orbit-cw { transform-origin: 100px 100px; animation: sacredSpin 36s linear infinite; animation-play-state: paused; }
-    .svg-orbit-ccw { transform-origin: 100px 100px; animation: sacredCounterSpin 28s linear infinite; animation-play-state: paused; }
-    .svg-pulse { transform-origin: 100px 100px; animation: sacredPulse 4.5s ease-in-out infinite; animation-play-state: paused; }
+    @keyframes sacredCounterSpin {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    @keyframes sacredPulse {
+      0%, 100% { transform: scale(1); opacity: 0.92; }
+      50% { transform: scale(1.045); opacity: 1; }
+    }
+
+    .svg-orbit-cw {
+      transform-origin: 100px 100px;
+      animation: sacredSpin 36s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .svg-orbit-ccw {
+      transform-origin: 100px 100px;
+      animation: sacredCounterSpin 28s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .svg-pulse {
+      transform-origin: 100px 100px;
+      animation: sacredPulse 4.5s ease-in-out infinite;
+      animation-play-state: paused;
+    }
 
     .entity-slide.is-active .svg-orbit-cw,
     .entity-slide.is-active .svg-orbit-ccw,
@@ -179,11 +207,24 @@
       transition: background-color 0.25s ease, transform 0.2s ease, border-color 0.3s ease;
     }
 
-    .glass-pill:hover { background: var(--surface-hover); }
-    .glass-pill:active { transform: scale(0.96); }
-    .modal-scroll::-webkit-scrollbar { width: 6px; }
-    .modal-scroll::-webkit-scrollbar-track { background: transparent; }
-    .modal-scroll::-webkit-scrollbar-thumb { background: rgba(128, 128, 128, 0.35); border-radius: 9999px; }
+    .glass-pill:hover {
+      background: var(--surface-hover);
+    }
+
+    .glass-pill:active {
+      transform: scale(0.96);
+    }
+
+    .modal-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: rgba(128, 128, 128, 0.35);
+      border-radius: 9999px;
+    }
 
     @keyframes modalFadeIn {
       from { opacity: 0; transform: translateY(14px) scale(0.98); }
@@ -202,13 +243,13 @@
         scroll-behavior: auto;
       }
     }
-
   </style>
 </head>
 <body class="theme-light antialiased selection:bg-slate-500/20">
 
   <div id="bg-layer-a" class="bg-gradient-layer is-visible" aria-hidden="true"></div>
   <div id="bg-layer-b" class="bg-gradient-layer" aria-hidden="true"></div>
+
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
 
   <header class="fixed top-0 left-0 right-0 z-30 pointer-events-none px-4 pt-3 sm:px-6 sm:pt-4 flex items-center justify-between gap-3">
@@ -310,7 +351,6 @@
       </div>
 
       <div id="search-results" class="max-h-80 overflow-y-auto modal-scroll divide-y" style="border-color: var(--surface-border);">
-
       </div>
     </div>
   </div>
@@ -326,7 +366,6 @@
       style="background: var(--modal-bg); border-color: var(--surface-border); color: var(--text-primary);"
       class="w-full max-w-2xl max-h-[88vh] rounded-3xl border shadow-2xl flex flex-col overflow-hidden modal-panel-animate"
     >
-
       <div class="px-5 py-4 sm:px-7 sm:py-5 border-b flex items-center justify-between gap-4" style="border-color: var(--surface-border);">
         <div class="flex items-center gap-3.5 min-w-0">
           <div id="modal-mini-svg" class="w-12 h-12 shrink-0 rounded-2xl flex items-center justify-center border" style="border-color: var(--surface-border);"></div>
@@ -351,19 +390,10 @@
       </div>
 
       <div id="modal-body" class="p-5 sm:p-7 overflow-y-auto modal-scroll space-y-5 text-sm sm:text-base leading-relaxed">
-
       </div>
 
-      <div class="px-5 py-3.5 sm:px-7 border-t flex items-center justify-between text-xs opacity-80" style="border-color: var(--surface-border);">
+      <div class="px-5 py-3 sm:px-7 border-t flex items-center justify-center text-xs opacity-80" style="border-color: var(--surface-border);">
         <span id="modal-color-label" class="flex items-center gap-2 font-medium"></span>
-        <button
-          id="btn-close-modal-footer"
-          type="button"
-          class="px-4 py-2 rounded-full border font-semibold cursor-pointer hover:opacity-80 transition"
-          style="border-color: var(--surface-border);"
-        >
-          Fechar leitura
-        </button>
       </div>
     </div>
   </div>
@@ -407,7 +437,6 @@
     </button>
 
     <div id="pyramid-minimap" class="flex flex-col items-center gap-1 select-none" role="tablist" aria-label="Níveis da Pirâmide">
-
     </div>
 
     <div class="hidden md:flex flex-col text-left pr-1 min-w-[140px]">
@@ -429,21 +458,19 @@
   </nav>
 
   <main id="pyramid-vertical" aria-label="Conteúdo da Pirâmide da Umbanda">
-
   </main>
 
   <script>
-
     const PYRAMID_LEVELS = [
       {
         id: 'nivel-1',
-        shortTitle: 'Ápice',
+        shortTitle: 'Ápice Primordial',
         fullTitle: 'Ápice da Pirâmide • Irradiação Branca',
         description: 'A fonte primordial da Criação, onde habitam os Orixás Funfuns e a Mãe Divina.',
         entities: [
           {
             id: 'funfuns-mae-divina',
-            name: 'Orixás e a Mãe Divina',
+            name: 'Orixás Funfuns e a Mãe Divina',
             trono: 'Criação e Ancestralidade Primordial',
             greeting: 'Exê Babá / Saravá a Criação',
             colorName: 'Branco Cristalino & Luz Dourada Pálida',
@@ -859,10 +886,6 @@
       }
     ];
 
-    /**
-     * GERADOR DE ILUSTRAÇÕES GEOMÉTRICAS EXCLUSIVAS EM SVG
-     * Cria símbolos sagrados minimalistas e harmônicos para cada força espiritual
-     */
     function createSacredSVG(type) {
       const commonWrapperStart = `<svg class="w-36 h-36 sm:w-44 sm:h-44 overflow-visible" viewBox="0 0 200 200" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">`;
       const commonWrapperEnd = `</svg>`;
@@ -1041,7 +1064,8 @@
       activeBgSlot: 'a',
       lastAppliedEntityId: null,
       ambientEnabled: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-      isNarrating: false
+      isNarrating: false,
+      selectedVoiceURI: null
     };
 
     const verticalContainer = document.getElementById('pyramid-vertical');
@@ -1076,24 +1100,20 @@
 
           slide.innerHTML = `
             <div class="entity-card">
-              <!-- Identificação discreta do nível e trono no topo do bloco -->
               <div class="w-full flex items-center justify-center mb-3">
                 <span class="text-[11px] uppercase tracking-widest font-semibold opacity-75 text-center truncate">
                   ${level.shortTitle} • ${entity.trono}
                 </span>
               </div>
 
-              <!-- Nome da entidade no topo -->
               <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-snug mb-3">
                 ${entity.name}
               </h1>
 
-              <!-- Ilustração geométrica simbólica (anima somente quando .is-active) -->
               <div class="my-2 sm:my-3 flex items-center justify-center">
                 ${createSacredSVG(entity.svgType)}
               </div>
 
-              <!-- Nome novamente abaixo da imagem e saudação -->
               <h2 class="font-display text-lg sm:text-xl font-semibold mt-2">
                 ${entity.name}
               </h2>
@@ -1101,7 +1121,6 @@
                 “${entity.greeting}”
               </p>
 
-              <!-- Botão / Link interativo solicitado -->
               <button
                 type="button"
                 data-read-entity="${entity.id}"
@@ -1209,7 +1228,6 @@
       const entity = PYRAMID_LEVELS[levelIdx].entities[entityIdx];
       state.currentEntity = entity;
 
-      // Atualiza cor base de fallback e alterna degradê suavemente entre #bg-layer-a e #bg-layer-b
       document.documentElement.style.setProperty('--bg-color', entity.bgColor);
       document.body.style.backgroundColor = entity.bgColor;
 
@@ -1501,6 +1519,50 @@
       label.textContent = state.ambientEnabled ? 'Luzes: On' : 'Luzes: Off';
     }
 
+    let currentUtterance = null;
+
+    function resolveConsistentPtVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return null;
+
+      if (state.selectedVoiceURI) {
+        const locked = voices.find((v) => v.voiceURI === state.selectedVoiceURI);
+        if (locked) return locked;
+      }
+
+      const ptBrVoices = voices.filter((v) => {
+        const lang = (v.lang || '').toLowerCase().replace('_', '-');
+        return lang === 'pt-br';
+      });
+
+      const ptAnyVoices = voices.filter((v) => {
+        const lang = (v.lang || '').toLowerCase();
+        return lang.startsWith('pt');
+      });
+
+      const pool = ptBrVoices.length > 0 ? ptBrVoices : ptAnyVoices;
+      if (pool.length === 0) return null;
+
+      const chosen =
+        pool.find((v) => v.default) ||
+        pool.find((v) => /google|microsoft|luciana|francisca|daniel|maria/i.test(v.name)) ||
+        pool.find((v) => v.localService) ||
+        pool[0];
+
+      if (chosen) {
+        state.selectedVoiceURI = chosen.voiceURI;
+      }
+      return chosen || null;
+    }
+
+    if ('speechSynthesis' in window) {
+      resolveConsistentPtVoice();
+      window.speechSynthesis.onvoiceschanged = () => {
+        resolveConsistentPtVoice();
+      };
+    }
+
     function stripHtmlCodes(rawHtml) {
       const tempDiv = document.createElement('div');
       tempDiv.innerHTML = String(rawHtml || '');
@@ -1528,6 +1590,7 @@
       if ('speechSynthesis' in window) {
         window.speechSynthesis.cancel();
       }
+      currentUtterance = null;
       state.isNarrating = false;
       updateNarrationButtonUI(false);
     }
@@ -1548,18 +1611,19 @@
         `Fundamento e Trono: ${stripHtmlCodes(entity.fundamento)}.`,
         `Características e Arquétipo: ${stripHtmlCodes(entity.caracteristicas)}.`,
         `Atuação Espiritual: ${stripHtmlCodes(entity.atuacao)}.`,
-        `Elementos Simbólicos e Pontos de Força: ${stripHtmlCodes(entity.elementos)}.`
+        `Elementos e Pontos de Força: ${stripHtmlCodes(entity.elementos)}.`
       ].join(' ');
 
       const utterance = new SpeechSynthesisUtterance(fullSpeechText);
+      currentUtterance = utterance;
       utterance.lang = 'pt-BR';
       utterance.rate = 0.98;
       utterance.pitch = 1;
 
-      const voices = window.speechSynthesis.getVoices();
-      const ptVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('pt'));
-      if (ptVoice) {
-        utterance.voice = ptVoice;
+      const chosenVoice = resolveConsistentPtVoice();
+      if (chosenVoice) {
+        utterance.voice = chosenVoice;
+        utterance.lang = chosenVoice.lang || 'pt-BR';
       }
 
       utterance.onstart = () => {
@@ -1568,11 +1632,13 @@
       };
 
       utterance.onend = () => {
+        currentUtterance = null;
         state.isNarrating = false;
         updateNarrationButtonUI(false);
       };
 
       utterance.onerror = () => {
+        currentUtterance = null;
         state.isNarrating = false;
         updateNarrationButtonUI(false);
       };
@@ -1583,6 +1649,7 @@
     }
 
     const detailModal = document.getElementById('detail-modal');
+
     function findEntityById(id) {
       for (let l = 0; l < PYRAMID_LEVELS.length; l++) {
         const foundIdx = PYRAMID_LEVELS[l].entities.findIndex((e) => e.id === id);
@@ -1626,7 +1693,6 @@
 
       const modalBody = document.getElementById('modal-body');
       modalBody.innerHTML = `
-        <!-- Linha discreta para leitura em voz alta -->
         <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm" style="border-color: var(--surface-border); background: var(--surface-hover);">
           <span class="opacity-80 font-medium">Prefere ouvir?</span>
           <button
@@ -1805,7 +1871,6 @@
     }
 
     function bindEvents() {
-      // Controle de ativar/pausar luzes e símbolos flutuantes
       document.getElementById('btn-toggle-ambient').addEventListener('click', () => {
         state.ambientEnabled = !state.ambientEnabled;
         updateAmbientToggleUI();
@@ -1826,6 +1891,7 @@
       });
 
       window.addEventListener('resize', resizeAmbientCanvas, { passive: true });
+
       document.getElementById('btn-open-search-header').addEventListener('click', openSearchOverlay);
       document.getElementById('btn-close-search').addEventListener('click', closeSearchOverlay);
 
@@ -1866,8 +1932,8 @@
       });
 
       window.addEventListener('beforeunload', stopNarration);
+
       document.getElementById('btn-close-modal').addEventListener('click', closeEntityModal);
-      document.getElementById('btn-close-modal-footer').addEventListener('click', closeEntityModal);
       detailModal.addEventListener('click', (e) => {
         if (e.target === detailModal) closeEntityModal();
       });
@@ -1895,7 +1961,6 @@
         navigateTo(lIdx, nextEntity);
       });
 
-      // Suporte a teclado (Setas e Escape)
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           closeSearchOverlay();
