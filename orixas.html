@@ -1080,7 +1080,6 @@
       lastAppliedEntityId: null,
       ambientEnabled: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
       isNarrating: false,
-      selectedVoiceURI: null
     };
 
     const verticalContainer = document.getElementById('pyramid-vertical');
@@ -1534,49 +1533,7 @@
       label.textContent = state.ambientEnabled ? 'Luzes: On' : 'Luzes: Off';
     }
 
-    let currentUtterance = null;
-
-    function resolveConsistentPtVoice() {
-      if (!('speechSynthesis' in window)) return null;
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices || voices.length === 0) return null;
-
-      if (state.selectedVoiceURI) {
-        const locked = voices.find((v) => v.voiceURI === state.selectedVoiceURI);
-        if (locked) return locked;
-      }
-
-      const ptBrVoices = voices.filter((v) => {
-        const lang = (v.lang || '').toLowerCase().replace('_', '-');
-        return lang === 'pt-br';
-      });
-
-      const ptAnyVoices = voices.filter((v) => {
-        const lang = (v.lang || '').toLowerCase();
-        return lang.startsWith('pt');
-      });
-
-      const pool = ptBrVoices.length > 0 ? ptBrVoices : ptAnyVoices;
-      if (pool.length === 0) return null;
-
-      const chosen =
-        pool.find((v) => v.default) ||
-        pool.find((v) => /google|microsoft|luciana|francisca|daniel|maria/i.test(v.name)) ||
-        pool.find((v) => v.localService) ||
-        pool[0];
-
-      if (chosen) {
-        state.selectedVoiceURI = chosen.voiceURI;
-      }
-      return chosen || null;
-    }
-
-    if ('speechSynthesis' in window) {
-      resolveConsistentPtVoice();
-      window.speechSynthesis.onvoiceschanged = () => {
-        resolveConsistentPtVoice();
-      };
-    }
+   let currentUtterance = null;
 
     function stripHtmlCodes(rawHtml) {
       const tempDiv = document.createElement('div');
@@ -1632,14 +1589,7 @@
       const utterance = new SpeechSynthesisUtterance(fullSpeechText);
       currentUtterance = utterance;
       utterance.lang = 'pt-BR';
-      utterance.rate = 0.98;
-      utterance.pitch = 1;
-
-      const chosenVoice = resolveConsistentPtVoice();
-      if (chosenVoice) {
-        utterance.voice = chosenVoice;
-        utterance.lang = chosenVoice.lang || 'pt-BR';
-      }
+      utterance.rate = 1.0;
 
       utterance.onstart = () => {
         state.isNarrating = true;
