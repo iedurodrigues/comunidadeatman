@@ -193,7 +193,7 @@ async function carregarEstudosDoGitHub() {
 
         if (!response.ok) {
             if (response.status === 403 || response.status === 429) {
-                container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Limite temporário de consultas atingido. Aguarde alguns minutos e recarregue a página.</p>';
+                container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Limite de consultas atingido.<br>Tente novamente mais tarde.</p>';
             } else if (response.status === 404) {
                 container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Pasta "Estudos" não localizada no repositório.</p>';
             } else {
@@ -304,7 +304,7 @@ async function loadGallery() {
 
         if (!response.ok) {
             if (response.status === 403 || response.status === 429) {
-                galleryContainer.innerHTML = '<p class="text-[#4A3728] italic">Limite temporário de consultas atingido. Tente novamente em alguns minutos.</p>';
+                galleryContainer.innerHTML = '<p class="text-[#4A3728] italic">Limite de consultas atingido.<br>Tente novamente mais tarde.</p>';
             } else if (response.status === 404) {
                 galleryContainer.innerHTML = '<p class="text-[#4A3728] italic">Pasta "Fotos" não localizada no repositório.</p>';
             } else {
@@ -658,7 +658,7 @@ async function enviarFormularioContato(event) {
 
         if (resultado.status === 'ok') {
             feedback.className = 'text-sm text-center rounded-2xl px-4 py-3 bg-[#E9EDC9]/15 text-[#E9EDC9] border border-[#E9EDC9]/30';
-            feedback.innerText = 'Mensagem enviada com sucesso. Em breve retornaremos seu contato.';
+            feedback.innerText = 'Mensagem enviada, em breve te retornaremos.';
             form.reset();
         } else {
             throw new Error(resultado.mensagem || 'Erro no envio');
