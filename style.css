@@ -7,6 +7,7 @@
 
 body {
     font-family: 'Montserrat', sans-serif;
+    background-color: #293424;
     color: var(--marrom-terra);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
