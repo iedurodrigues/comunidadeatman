@@ -371,12 +371,56 @@
     </section>
 
     <section id="contato" class="py-24 bg-[#4A3728]">
-        <div class="container mx-auto px-6 max-w-3xl text-center text-[#FEFAE0] oculto-scroll">
-            <h2 class="text-5xl italic mb-8">Fale Conosco</h2>
-            <p class="mt-4 font-serif text-lg opacity-80 italic mb-12">Dúvidas ou solicitações?<br>Entre em contato.</p>
-            <a href="mailto:contato@comunidadeatman.org" class="inline-block bg-[#2D3A27] text-[#FEFAE0] px-12 py-5 rounded-full hover:bg-[#1a2316] transition-all shadow-lg uppercase tracking-widest text-sm font-bold mb-12 border border-[#E9EDC9]/20 anim-respirar">
-                Enviar E-mail
-            </a>
+        <div class="container mx-auto px-6 max-w-2xl text-center text-[#FEFAE0] oculto-scroll">
+            <h2 class="text-5xl italic mb-4">Fale Conosco</h2>
+            <p class="font-serif text-lg opacity-80 italic mb-10">Dúvidas ou solicitações?<br>Envie sua mensagem diretamente por aqui.</p>
+            <form id="form-contato" onsubmit="enviarFormularioContato(event)" class="bg-[#2D3A27]/45 backdrop-blur-sm border border-[#E9EDC9]/15 rounded-[2.5rem] p-8 md:p-10 text-left shadow-xl space-y-5 mb-10">
+                <div class="hidden" aria-hidden="true">
+                    <label for="contato-empresa">Empresa</label>
+                    <input type="text" id="contato-empresa" name="empresa" tabindex="-1" autocomplete="off">
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label for="contato-nome" class="block text-xs uppercase tracking-widest text-[#E9EDC9]/80 mb-2">Nome</label>
+                        <input type="text" id="contato-nome" name="nome" required placeholder="Seu nome"
+                               class="w-full rounded-2xl bg-[#FEFAE0]/10 border border-[#E9EDC9]/20 px-4 py-3 text-base text-[#FEFAE0] placeholder-[#FEFAE0]/40 focus:outline-none focus:border-[#E9EDC9] transition">
+                    </div>
+                    <div>
+                        <label for="contato-email" class="block text-xs uppercase tracking-widest text-[#E9EDC9]/80 mb-2">E-mail</label>
+                        <input type="email" id="contato-email" name="email" required placeholder="voce@exemplo.com"
+                               class="w-full rounded-2xl bg-[#FEFAE0]/10 border border-[#E9EDC9]/20 px-4 py-3 text-base text-[#FEFAE0] placeholder-[#FEFAE0]/40 focus:outline-none focus:border-[#E9EDC9] transition">
+                    </div>
+                </div>
+                <div>
+                    <label for="contato-assunto" class="block text-xs uppercase tracking-widest text-[#E9EDC9]/80 mb-2">Assunto</label>
+                    <div class="relative">
+                        <select id="contato-assunto" name="assunto"
+                                class="w-full appearance-none rounded-2xl bg-[#2D3A27] border border-[#E9EDC9]/20 px-4 py-3 pr-10 text-base text-[#FEFAE0] focus:outline-none focus:border-[#E9EDC9] transition cursor-pointer">
+                            <option value="Dúvidas sobre consagrações">Dúvidas sobre consagrações</option>
+                            <option value="Atendimentos e orientações">Atendimentos e orientações</option>
+                            <option value="Contribuições e transparência">Contribuições e transparência</option>
+                            <option value="Outros assuntos">Outros assuntos</option>
+                        </select>
+                        <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-xs text-[#E9EDC9]/70">&#9662;</span>
+                    </div>
+                </div>
+                <div>
+                    <label for="contato-mensagem" class="block text-xs uppercase tracking-widest text-[#E9EDC9]/80 mb-2">Mensagem</label>
+                    <textarea id="contato-mensagem" name="mensagem" rows="4" required placeholder="Escreva sua dúvida ou solicitação..."
+                              class="w-full rounded-2xl bg-[#FEFAE0]/10 border border-[#E9EDC9]/20 px-4 py-3 text-base text-[#FEFAE0] placeholder-[#FEFAE0]/40 focus:outline-none focus:border-[#E9EDC9] transition resize-y"></textarea>
+                </div>
+                <div id="contato-feedback" role="status" aria-live="polite" class="hidden text-sm text-center rounded-2xl px-4 py-3"></div>
+                <div class="pt-2 text-center">
+                    <button type="submit" id="btn-enviar-contato"
+                            class="w-full sm:w-auto bg-[#2D3A27] text-[#FEFAE0] px-12 py-4 rounded-full hover:bg-[#1a2316] transition-all shadow-lg uppercase tracking-widest text-xs font-bold border border-[#E9EDC9]/25 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
+                        Enviar Mensagem
+                    </button>
+                </div>
+            </form>
+            <p class="text-xs opacity-70 mb-10">
+                Se preferir, escreva diretamente para
+                <a href="mailto:contato@comunidadeatman.org" class="underline hover:text-[#E9EDC9]">contato@comunidadeatman.org</a>
+            </p>
             <div class="flex justify-center gap-12">
                 <a href="https://youtube.com/@comunidadeatman" target="_blank" rel="noopener noreferrer" title="YouTube" aria-label="Canal no YouTube">
                     <svg class="w-12 h-12 social-icon" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
