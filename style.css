@@ -5,9 +5,13 @@
     --creme: #FEFAE0;
 }
 
+html {
+    background-color: #293424;
+}
+
 body {
     font-family: 'Montserrat', sans-serif;
-    background-color: var(--creme);
+    background-color: #293424;
     color: var(--marrom-terra);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
