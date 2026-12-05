@@ -86,58 +86,110 @@
         </div>
     </nav>
 
-    <section id="inicio" class="bg-nature md:bg-fixed relative overflow-hidden h-screen flex items-center justify-center text-center text-[#FEFAE0] px-4">
-		<div class="absolute top-20 inset-x-0 z-20 flex justify-center pointer-events-none">
-			<div class="coreografia-guia pointer-events-auto flex flex-col items-center gap-1">
-				<span class="text-[10px] uppercase tracking-[0.35em] text-[#E9EDC9]/90 drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
-					Aprenda mais:
+	<section id="inicio" class="bg-nature md:bg-fixed relative overflow-hidden h-screen flex items-center justify-center text-center text-[#FEFAE0] px-4">
+			<div class="absolute inset-0 grid place-items-center pointer-events-none select-none z-0 overflow-hidden" aria-hidden="true">
+				<svg class="col-start-1 row-start-1 aura-anel-externo w-[min(85vmin,560px)] h-[min(85vmin,560px)] text-[#E9EDC9]" viewBox="0 0 200 200" fill="none">
+					<circle cx="100" cy="100" r="96" stroke="currentColor" stroke-width="0.4" stroke-dasharray="3 4"/>
+					<circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="0.25"/>
+					<polygon points="100,10 178,145 22,145" stroke="currentColor" stroke-width="0.35"/>
+					<polygon points="100,190 178,55 22,55" stroke="currentColor" stroke-width="0.35"/>
+				</svg>
+				<svg class="col-start-1 row-start-1 aura-anel-interno w-[min(64vmin,420px)] h-[min(64vmin,420px)] text-[#FEFAE0]" viewBox="0 0 200 200" fill="none">
+					<circle cx="100" cy="100" r="85" stroke="currentColor" stroke-width="0.5"/>
+					<circle cx="100" cy="100" r="68" stroke="currentColor" stroke-width="0.35" stroke-dasharray="1.5 5"/>
+					<circle cx="100" cy="100" r="50" stroke="currentColor" stroke-width="0.25"/>
+				</svg>
+			</div>
+
+			<div class="max-w-4xl relative z-10">
+				<span class="coreografia-1 uppercase tracking-[0.5em] text-xs sm:text-sm mb-4 block text-[#E9EDC9]">
+					Bem-vindo à Floresta
 				</span>
-				<div class="flex items-start justify-center gap-4 sm:gap-5">
-					<a href="geometrias.html" aria-label="Veja as geometrias" class="text-xs font-medium uppercase tracking-[0.35em] text-[#FEFAE0] hover:text-[#E9EDC9] drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] hover:scale-105 transition-all">
-						Geometrias
-					</a>
-					<span aria-hidden="true" class="w-[1.5px] h-9 mt-0.5 bg-gradient-to-b from-[#FEFAE0] to-transparent animate-pulse"></span>
-					<a href="orixas.html" aria-label="Veja os orixás" class="text-xs font-medium uppercase tracking-[0.35em] text-[#FEFAE0] hover:text-[#E9EDC9] drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)] hover:scale-105 transition-all">
-						Orixás
-					</a>
+				<div class="coreografia-2">
+					<h1 class="text-6xl md:text-8xl mb-6 anim-respirar drop-shadow-[0_4px_20px_rgba(0,0,0,0.4)]">
+						Comunidade Atman
+					</h1>
+				</div>
+				<p class="coreografia-3 text-xl md:text-2xl font-serif italic max-w-2xl mx-auto text-[#FEFAE0]/95">
+					Comprometidos com o Espiritual
+				</p>
+			</div>
+
+			<div class="absolute bottom-8 inset-x-0 z-10 flex justify-center pointer-events-none">
+				<a href="#memorias" aria-label="Rolar para Memórias" class="coreografia-guia pointer-events-auto flex flex-col items-center gap-2 opacity-75 hover:opacity-100 transition-opacity">
+					<span class="text-[10px] uppercase tracking-[0.35em] text-[#E9EDC9]">Explorar</span>
+					<span class="w-[1px] h-8 bg-gradient-to-b from-[#E9EDC9] to-transparent animate-pulse"></span>
+				</a>
+			</div>
+		</section>
+
+		<div aria-label="Portais de estudo" class="banner-universo relative overflow-hidden py-3.5 sm:py-4 border-y border-[#E9EDC9]/15 select-none">
+			<div class="banner-estrelas pointer-events-none" aria-hidden="true"></div>
+
+			<div class="banner-universo-mask relative z-10">
+				<div class="banner-universo-track flex items-center">
+					<div class="flex items-center shrink-0 gap-10 sm:gap-16 pr-10 sm:pr-16">
+						<span class="text-[10px] sm:text-[11px] uppercase tracking-[0.35em] text-[#E9EDC9]/55 font-light">
+							✦ Explore também
+						</span>
+						<a href="geometrias.html" class="group inline-flex items-center gap-2.5 text-xs sm:text-sm uppercase tracking-[0.32em] text-[#FEFAE0]/90 hover:text-[#E9EDC9] transition-colors">
+							<span class="text-[#E9EDC9]/60 group-hover:rotate-45 transition-transform duration-500">◈</span>
+							<span class="font-medium border-b border-transparent group-hover:border-[#E9EDC9]/60 pb-0.5">Geometrias</span>
+						</a>
+						<span class="text-[#E9EDC9]/30 text-xs" aria-hidden="true">•</span>
+						<a href="orixas.html" class="group inline-flex items-center gap-2.5 text-xs sm:text-sm uppercase tracking-[0.32em] text-[#FEFAE0]/90 hover:text-[#E9EDC9] transition-colors">
+							<span class="text-[#E9EDC9]/60 group-hover:scale-125 transition-transform duration-500">✧</span>
+							<span class="font-medium border-b border-transparent group-hover:border-[#E9EDC9]/60 pb-0.5">Orixás</span>
+						</a>
+						<span class="text-[#E9EDC9]/30 text-xs" aria-hidden="true">•</span>
+
+						<span class="text-[10px] sm:text-[11px] uppercase tracking-[0.35em] text-[#E9EDC9]/55 font-light">
+							✦ Explore também
+						</span>
+						<a href="geometrias.html" class="group inline-flex items-center gap-2.5 text-xs sm:text-sm uppercase tracking-[0.32em] text-[#FEFAE0]/90 hover:text-[#E9EDC9] transition-colors">
+							<span class="text-[#E9EDC9]/60 group-hover:rotate-45 transition-transform duration-500">◈</span>
+							<span class="font-medium border-b border-transparent group-hover:border-[#E9EDC9]/60 pb-0.5">Geometrias</span>
+						</a>
+						<span class="text-[#E9EDC9]/30 text-xs" aria-hidden="true">•</span>
+						<a href="orixas.html" class="group inline-flex items-center gap-2.5 text-xs sm:text-sm uppercase tracking-[0.32em] text-[#FEFAE0]/90 hover:text-[#E9EDC9] transition-colors">
+							<span class="text-[#E9EDC9]/60 group-hover:scale-125 transition-transform duration-500">✧</span>
+							<span class="font-medium border-b border-transparent group-hover:border-[#E9EDC9]/60 pb-0.5">Orixás</span>
+						</a>
+						<span class="text-[#E9EDC9]/30 text-xs" aria-hidden="true">•</span>
+					</div>
+
+					<div class="banner-universo-clone flex items-center shrink-0 gap-10 sm:gap-16 pr-10 sm:pr-16" aria-hidden="true">
+						<span class="text-[10px] sm:text-[11px] uppercase tracking-[0.35em] text-[#E9EDC9]/55 font-light">
+							✦ Explore também
+						</span>
+						<a href="geometrias.html" tabindex="-1" class="group inline-flex items-center gap-2.5 text-xs sm:text-sm uppercase tracking-[0.32em] text-[#FEFAE0]/90 hover:text-[#E9EDC9] transition-colors">
+							<span class="text-[#E9EDC9]/60 group-hover:rotate-45 transition-transform duration-500">◈</span>
+							<span class="font-medium border-b border-transparent group-hover:border-[#E9EDC9]/60 pb-0.5">Geometrias</span>
+						</a>
+						<span class="text-[#E9EDC9]/30 text-xs">•</span>
+						<a href="orixas.html" tabindex="-1" class="group inline-flex items-center gap-2.5 text-xs sm:text-sm uppercase tracking-[0.32em] text-[#FEFAE0]/90 hover:text-[#E9EDC9] transition-colors">
+							<span class="text-[#E9EDC9]/60 group-hover:scale-125 transition-transform duration-500">✧</span>
+							<span class="font-medium border-b border-transparent group-hover:border-[#E9EDC9]/60 pb-0.5">Orixás</span>
+						</a>
+						<span class="text-[#E9EDC9]/30 text-xs">•</span>
+
+						<span class="text-[10px] sm:text-[11px] uppercase tracking-[0.35em] text-[#E9EDC9]/55 font-light">
+							✦ Explore também
+						</span>
+						<a href="geometrias.html" tabindex="-1" class="group inline-flex items-center gap-2.5 text-xs sm:text-sm uppercase tracking-[0.32em] text-[#FEFAE0]/90 hover:text-[#E9EDC9] transition-colors">
+							<span class="text-[#E9EDC9]/60 group-hover:rotate-45 transition-transform duration-500">◈</span>
+							<span class="font-medium border-b border-transparent group-hover:border-[#E9EDC9]/60 pb-0.5">Geometrias</span>
+						</a>
+						<span class="text-[#E9EDC9]/30 text-xs">•</span>
+						<a href="orixas.html" tabindex="-1" class="group inline-flex items-center gap-2.5 text-xs sm:text-sm uppercase tracking-[0.32em] text-[#FEFAE0]/90 hover:text-[#E9EDC9] transition-colors">
+							<span class="text-[#E9EDC9]/60 group-hover:scale-125 transition-transform duration-500">✧</span>
+							<span class="font-medium border-b border-transparent group-hover:border-[#E9EDC9]/60 pb-0.5">Orixás</span>
+						</a>
+						<span class="text-[#E9EDC9]/30 text-xs">•</span>
+					</div>
 				</div>
 			</div>
 		</div>
-
-        <div class="absolute inset-0 grid place-items-center pointer-events-none select-none z-0 overflow-hidden" aria-hidden="true">
-            <svg class="col-start-1 row-start-1 aura-anel-externo w-[min(85vmin,560px)] h-[min(85vmin,560px)] text-[#E9EDC9]" viewBox="0 0 200 200" fill="none">
-                <circle cx="100" cy="100" r="96" stroke="currentColor" stroke-width="0.4" stroke-dasharray="3 4"/>
-                <circle cx="100" cy="100" r="90" stroke="currentColor" stroke-width="0.25"/>
-                <polygon points="100,10 178,145 22,145" stroke="currentColor" stroke-width="0.35"/>
-                <polygon points="100,190 178,55 22,55" stroke="currentColor" stroke-width="0.35"/>
-            </svg>
-            <svg class="col-start-1 row-start-1 aura-anel-interno w-[min(64vmin,420px)] h-[min(64vmin,420px)] text-[#FEFAE0]" viewBox="0 0 200 200" fill="none">
-                <circle cx="100" cy="100" r="85" stroke="currentColor" stroke-width="0.5"/>
-                <circle cx="100" cy="100" r="68" stroke="currentColor" stroke-width="0.35" stroke-dasharray="1.5 5"/>
-                <circle cx="100" cy="100" r="50" stroke="currentColor" stroke-width="0.25"/>
-            </svg>
-        </div>
-
-        <div class="max-w-4xl relative z-10">
-            <span class="coreografia-1 uppercase tracking-[0.5em] text-xs sm:text-sm mb-4 block text-[#E9EDC9]">
-                Bem-vindo à Floresta
-            </span>
-            <div class="coreografia-2">
-                <h1 class="text-6xl md:text-8xl mb-6 anim-respirar drop-shadow-[0_4px_20px_rgba(0,0,0,0.4)]">
-                    Comunidade Atman
-                </h1>
-            </div>
-            <p class="coreografia-3 text-xl md:text-2xl font-serif italic max-w-2xl mx-auto text-[#FEFAE0]/95">
-                Comprometidos com o Espiritual
-            </p>
-        </div>
-
-        <div class="absolute bottom-8 inset-x-0 z-10 flex justify-center pointer-events-none">
-            <a href="#memorias" aria-label="Rolar para Memórias" class="coreografia-guia pointer-events-auto flex flex-col items-center gap-2 opacity-75 hover:opacity-100 transition-opacity">
-                <span class="text-[10px] uppercase tracking-[0.35em] text-[#E9EDC9]">Explorar</span>
-                <span class="w-[1px] h-8 bg-gradient-to-b from-[#E9EDC9] to-transparent animate-pulse"></span>
-            </a>
-        </div>
     </section>
 
     <section id="memorias" class="py-24 bg-[#FAEDCD]">
