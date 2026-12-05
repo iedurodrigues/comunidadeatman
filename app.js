@@ -34,8 +34,8 @@ async function carregarPrevisoes() {
         renderizarPrevisaoSelecionada(0, false);
         renderizarBotoesHistorico();
     } catch (error) {
-        console.error("Erro ao carregar previsões:", error);
-        container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Não foi possível carregar as previsões deste mês.</p>';
+        console.error("Previsões:", error);
+        container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Tivemos um problema para carregar as previsões. Por favor, tente novamente mais tarde.</p>';
     }
 }
 
@@ -127,8 +127,8 @@ async function carregarProfissionais() {
         paginaAtualProfissionais = 0;
         renderizarProfissionais();
     } catch (error) {
-        console.error("Erro ao carregar profissionais:", error);
-        container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Não foi possível carregar a lista de profissionais.</p>';
+        console.error("Profissionais:", error);
+        container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Tivemos um problema para carregar os profissionais. Por favor, tente novamente mais tarde.</p>';
     }
 }
 
@@ -323,7 +323,7 @@ async function loadGallery() {
         }
     } catch (e) {
         console.error("Erro na galeria:", e);
-        galleryContainer.innerHTML = '<p>Erro ao carregar memórias...</p>';
+        galleryContainer.innerHTML = '<p>Memórias não encontradas...</p>';
     }
 }
 
