@@ -193,7 +193,7 @@ async function carregarEstudosDoGitHub() {
 
         if (!response.ok) {
             if (response.status === 403 || response.status === 429) {
-                container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Limite de consultas atingido.<br>Tente novamente mais tarde.</p>';
+                container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Limite de consultas atingido. Tente novamente mais tarde.</p>';
             } else if (response.status === 404) {
                 container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Pasta "Estudos" não localizada no repositório.</p>';
             } else {
