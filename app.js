@@ -625,3 +625,50 @@ if ('serviceWorker' in navigator) {
             .catch(err => console.error('Erro ao registrar Service Worker:', err));
     });
 }
+
+const URL_APPS_SCRIPT_CONTATO = 'https://script.google.com/macros/s/AKfycbyfZOdKY0LK29WaI4vvWGvj7eDyuCjwIxZJcF7UhZD6mhipSKYuLvvCbzDg51Eg8tjQ/exec';
+
+async function enviarFormularioContato(event) {
+    event.preventDefault();
+
+    const form = document.getElementById('form-contato');
+    const btn = document.getElementById('btn-enviar-contato');
+    const feedback = document.getElementById('contato-feedback');
+
+    const payload = {
+        nome: document.getElementById('contato-nome').value.trim(),
+        email: document.getElementById('contato-email').value.trim(),
+        assunto: document.getElementById('contato-assunto').value,
+        mensagem: document.getElementById('contato-mensagem').value.trim(),
+        empresa: document.getElementById('contato-empresa').value
+    };
+
+    btn.disabled = true;
+    btn.innerText = 'Enviando...';
+    feedback.classList.add('hidden');
+
+    try {
+        const response = await fetch(URL_APPS_SCRIPT_CONTATO, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+        });
+
+        const resultado = await response.json();
+
+        if (resultado.status === 'ok') {
+            feedback.className = 'text-sm text-center rounded-2xl px-4 py-3 bg-[#E9EDC9]/15 text-[#E9EDC9] border border-[#E9EDC9]/30';
+            feedback.innerText = 'Mensagem enviada com sucesso. Em breve retornaremos seu contato.';
+            form.reset();
+        } else {
+            throw new Error(resultado.mensagem || 'Erro no envio');
+        }
+    } catch (erro) {
+        console.error('Erro ao enviar formulário:', erro);
+        feedback.className = 'text-sm text-center rounded-2xl px-4 py-3 bg-red-950/50 text-red-200 border border-red-400/30';
+        feedback.innerHTML = 'Não foi possível enviar pelo formulário agora. Se preferir, envie para <a href="mailto:contato@comunidadeatman.org" class="underline font-semibold">contato@comunidadeatman.org</a>.';
+    } finally {
+        btn.disabled = false;
+        btn.innerText = 'Enviar Mensagem';
+    }
+}
