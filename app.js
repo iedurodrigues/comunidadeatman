@@ -192,7 +192,13 @@ async function carregarEstudosDoGitHub() {
         const response = await fetch(urlAPI);
 
         if (!response.ok) {
-            container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Pasta "Estudos" não localizada no repositório.</p>';
+            if (response.status === 403 || response.status === 429) {
+                container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Limite temporário de consultas atingido. Aguarde alguns minutos e recarregue a página.</p>';
+            } else if (response.status === 404) {
+                container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Pasta "Estudos" não localizada no repositório.</p>';
+            } else {
+                container.innerHTML = `<p class="text-[#4A3728] italic text-center col-span-full">Não foi possível carregar os estudos no momento (erro ${response.status}).</p>`;
+            }
             return;
         }
 
@@ -294,7 +300,19 @@ async function loadGallery() {
     const galleryContainer = document.getElementById('github-gallery');
 
     try {
-        const response = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${path}`);
+        const response = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${path}?t=${Date.now()}`);
+
+        if (!response.ok) {
+            if (response.status === 403 || response.status === 429) {
+                galleryContainer.innerHTML = '<p class="text-[#4A3728] italic">Limite temporário de consultas atingido. Tente novamente em alguns minutos.</p>';
+            } else if (response.status === 404) {
+                galleryContainer.innerHTML = '<p class="text-[#4A3728] italic">Pasta "Fotos" não localizada no repositório.</p>';
+            } else {
+                galleryContainer.innerHTML = `<p class="text-[#4A3728] italic">Não foi possível carregar as memórias (erro ${response.status}).</p>`;
+            }
+            return;
+        }
+
         const files = await response.json();
         const imagens = files.filter(file => file.name.match(/\.(jpg|jpeg|png|gif|webp)$/i));
 
@@ -323,7 +341,7 @@ async function loadGallery() {
         }
     } catch (e) {
         console.error("Erro na galeria:", e);
-        galleryContainer.innerHTML = '<p>Memórias não encontradas...</p>';
+        galleryContainer.innerHTML = '<p class="text-[#4A3728] italic">Erro de conexão ao carregar memórias.</p>';
     }
 }
 
