@@ -10,26 +10,26 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <style>
-    :root {
+   :root {
       --bg-color: #F8FAFC;
-      --text-primary: #0f172a;
+      --text-primary: #171717;
       --text-secondary: #334155;
       --text-muted: #475569;
       --surface-glass: rgba(255, 255, 255, 0.55);
-      --surface-border: rgba(15, 23, 42, 0.12);
-      --surface-hover: rgba(15, 23, 42, 0.08);
+      --surface-border: rgba(23, 23, 23, 0.12);
+      --surface-hover: rgba(23, 23, 23, 0.08);
       --modal-bg: rgba(255, 255, 255, 0.94);
-      --accent-ring: rgba(15, 23, 42, 0.25);
+      --accent-ring: rgba(23, 23, 23, 0.25);
     }
 
     body.theme-dark {
       --text-primary: #f8fafc;
       --text-secondary: #e2e8f0;
       --text-muted: #cbd5e1;
-      --surface-glass: rgba(15, 23, 42, 0.34);
+      --surface-glass: rgba(23, 23, 23, 0.34);
       --surface-border: rgba(248, 250, 252, 0.22);
       --surface-hover: rgba(248, 250, 252, 0.14);
-      --modal-bg: rgba(15, 23, 42, 0.94);
+      --modal-bg: rgba(23, 23, 23, 0.94);
       --accent-ring: rgba(248, 250, 252, 0.35);
     }
 
@@ -155,6 +155,37 @@
       opacity: 0.72;
     }
 
+    .sacred-symbol-svg {
+      width: 9.5rem;
+      height: 9.5rem;
+      overflow: visible;
+    }
+
+    @media (min-width: 768px) {
+      .entity-card {
+        max-width: 36rem;
+        padding: 2.25rem 2.5rem 2.5rem 2.5rem;
+        border-radius: 2.25rem;
+      }
+
+      .sacred-symbol-svg {
+        width: clamp(11rem, 24vh, 13.5rem);
+        height: clamp(11rem, 24vh, 13.5rem);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .entity-card {
+        max-width: 44rem;
+        padding: 2.75rem 3.25rem 3rem 3.25rem;
+      }
+
+      .sacred-symbol-svg {
+        width: clamp(12.5rem, 26vh, 15.5rem);
+        height: clamp(12.5rem, 26vh, 15.5rem);
+      }
+    }
+
     .entity-slide.is-active .entity-card {
       transform: scale(1);
       opacity: 1;
@@ -246,11 +277,10 @@
     }
   </style>
 </head>
-<body class="theme-light antialiased selection:bg-slate-500/20">
 
+  <body class="theme-light antialiased selection:bg-slate-500/20">
   <div id="bg-layer-a" class="bg-gradient-layer is-visible" aria-hidden="true"></div>
   <div id="bg-layer-b" class="bg-gradient-layer" aria-hidden="true"></div>
-
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
 
   <header class="fixed top-0 left-0 right-0 z-30 pointer-events-none px-4 pt-3 sm:px-6 sm:pt-4 flex items-center justify-between gap-2">
@@ -864,7 +894,7 @@
             svgType: 'exus',
             fundamento: 'Na Umbanda, os Exus são guardiões executores da Lei Divina sob o comando de Ogum e Xangô. Atuam nas zonas mais densas para proteger os espaços e manter a ordem cósmica.',
             caracteristicas: 'Vigilância incansável, objetividade, lealdade, coragem diante das trevas, dinamismo comunicador e rigor na aplicação da lei de causa e efeito.',
-            atuacao: 'Guardam as porteiras espirituais, desmancham magias negativas e demandas, abrem caminhos obstruídos e protegem os trabalhadores do bem.',
+            atuacao: 'Guardam as porteiras espirituais, desmancham magias negativas e demandas, abrem caminhos obstruídos e protegem os trabalhadores do bem. Sua guarnição vai desde as dimensões sutis até a própria matéria, onde Exu garante que seu tutelado nunca se esqueça de honrar o corpo físico que habita.',
             elementos: 'Cor: Vermelho e Preto • Elementos: Tridente masculino simbólico, pemba, vela bicolor, marafo ritualístico • Ponto de Força: Encruzilhadas em cruz e porteiras'
           },
           {
@@ -879,7 +909,7 @@
             svgType: 'pombagiras',
             fundamento: 'As Pombagiras são guardiãs femininas da Lei e da Transmutação emocional, atuando na irradiação cósmica para dissolver paixões destrutivas, carências e amarras afetivas.',
             caracteristicas: 'Força feminina, autenticidade, magnetismo, empoderamento consciente, clareza emocional e coragem para romper ciclos tóxicos.',
-            atuacao: 'Resgatam a autoestima e o amor-próprio, cortam demandas afetivas e obsessões emocionais, protegem as mulheres e ensinam o equilíbrio nos relacionamentos.',
+            atuacao: 'Trabalham diretamente no Chakra Plexo Solar, restaurando a autoestima e o amor-próprio, cortando demandas afetivas e obsessões emocionais, protegendo o feminimo e ensinando o equilíbrio nos relacionamentos.',
             elementos: 'Cor: Vermelho Carmim / Preto e Dourado • Elementos: Rosa vermelha, taça, tridente curvo simbólico, perfume • Ponto de Força: Encruzilhadas em T e jardins noturnos'
           },
           {
@@ -902,7 +932,7 @@
     ];
 
     function createSacredSVG(type) {
-      const commonWrapperStart = `<svg class="w-36 h-36 sm:w-44 sm:h-44 overflow-visible" viewBox="0 0 200 200" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">`;
+      const commonWrapperStart = `<svg class="sacred-symbol-svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">`;
       const commonWrapperEnd = `</svg>`;
 
       const shapes = {
@@ -1114,31 +1144,28 @@
 
           slide.innerHTML = `
             <div class="entity-card">
-              <div class="w-full flex items-center justify-center mb-3">
-                <span class="text-[11px] uppercase tracking-widest font-semibold opacity-75 text-center truncate">
+              <div class="w-full flex items-center justify-center mb-3 md:mb-4">
+                <span class="text-[11px] md:text-xs uppercase tracking-widest font-semibold opacity-75 text-center truncate">
                   ${level.shortTitle} • ${entity.trono}
                 </span>
               </div>
 
-              <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-snug mb-3">
+              <h1 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-snug mb-3 md:mb-4">
                 ${entity.name}
               </h1>
 
-              <div class="my-2 sm:my-3 flex items-center justify-center">
+              <div class="my-2 sm:my-3 md:my-4 flex items-center justify-center">
                 ${createSacredSVG(entity.svgType)}
               </div>
 
-              <h2 class="font-display text-lg sm:text-xl font-semibold mt-2">
-                ${entity.name}
-              </h2>
-              <p class="text-sm sm:text-base italic opacity-85 mt-1 mb-5">
+              <p class="text-sm sm:text-base md:text-lg italic opacity-85 mt-3 md:mt-4 mb-5 md:mb-7">
                 “${entity.greeting}”
               </p>
 
               <button
                 type="button"
                 data-read-entity="${entity.id}"
-                class="w-full sm:w-auto px-5 py-3 rounded-2xl border text-sm sm:text-base font-medium tracking-wide cursor-pointer hover:opacity-90 active:scale-[0.98] transition shadow-sm"
+                class="w-full sm:w-auto px-5 py-3 md:px-8 md:py-3.5 rounded-2xl border text-sm sm:text-base md:text-lg font-medium tracking-wide cursor-pointer hover:opacity-90 active:scale-[0.98] transition shadow-sm"
                 style="border-color: var(--surface-border); background: var(--surface-hover);"
               >
                 leia sobre <span class="underline underline-offset-4 font-semibold">${entity.name}</span> aqui
