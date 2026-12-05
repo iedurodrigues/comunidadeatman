@@ -30,7 +30,16 @@ img { -webkit-user-drag: none; }
     border: 1px solid rgba(45, 58, 39, 0.1);
 }
 
-.card-ayahuasca-bg { background: linear-gradient(-45deg, #09173D, #631C1C, #112140, #09173D); background-size: 300% 300%; animation: animacaoCoresAyahuasca 12s ease infinite; }
+.card-ayahuasca-bg {
+    background: linear-gradient(-45deg, #09173D, #631C1C, #112140, #09173D);
+    background-size: 300% 300%;
+    animation: animacaoCoresAyahuasca 12s ease infinite;
+    background-clip: padding-box;
+    isolation: isolate;
+    transform: translateZ(0);
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+
 .btn-copy { background-color: var(--verde-claro); color: var(--verde-floresta); transition: all 0.3s ease; }
 .btn-copy:hover { background-color: #d4d9a8; transform: scale(1.05); }
 .social-icon { fill: var(--verde-claro); transition: transform 0.3s ease, opacity 0.3s ease; }
