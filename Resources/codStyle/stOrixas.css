@@ -50,6 +50,13 @@ html, body {
   height: calc(100lvh + 80px);
   z-index: 0;
   pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity;
+}
+
+.bg-gradient-layer.is-visible {
+  opacity: 1;
 }
 
 #ambient-canvas {
@@ -258,8 +265,9 @@ html, body {
   .svg-orbit-cw, .svg-orbit-ccw, .svg-pulse {
     animation: none !important;
   }
-  html, body, #pyramid-vertical, .level-track, #pyramid-levels-wrapper {
+  html, body, #pyramid-vertical, .level-track, #pyramid-levels-wrapper, .bg-gradient-layer {
     scroll-behavior: auto;
     transition: none !important;
   }
 }
+```[cite: 1]
