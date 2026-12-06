@@ -440,7 +440,7 @@ async function loadGallery() {
                          onclick="abrirModalFoto('${file.download_url}')" 
                          draggable="false"
                          loading="lazy"
-                         class="rounded-3xl w-full h-64 object-cover border-4 border-[#FAEDCD] cursor-pointer hover:scale-[1.02] transition-transform duration-300" 
+                         class="rounded-3xl w-full h-64 object-cover border-4 border-[#FEFAE0] cursor-pointer hover:scale-[1.02] transition-transform duration-300" 
                          alt="Memória Comunidade Atman">
                 `;
                 galleryContainer.appendChild(item);
@@ -648,6 +648,17 @@ document.addEventListener("DOMContentLoaded", () => {
     const menuLinks = document.getElementById('menu-links');
     const links = document.querySelectorAll('.menu-item:not(.submenu-trigger)');
 
+    function marcarItemMenuAtivo(seletorHref) {
+        document.querySelectorAll('#menu-links .menu-item').forEach(el => {
+            el.classList.remove('menu-ativo');
+        });
+        if (!seletorHref) return;
+        const linkAtivo = document.querySelector(`#menu-links a[href="${seletorHref}"]`);
+        if (linkAtivo) {
+            linkAtivo.classList.add('menu-ativo');
+        }
+    }
+
     menuBtn.addEventListener('click', () => {
         menuBtn.classList.toggle('btn-active');
         menuLinks.classList.toggle('menu-open');
@@ -655,6 +666,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     links.forEach(link => {
         link.addEventListener('click', () => {
+            marcarItemMenuAtivo(link.getAttribute('href'));
             menuBtn.classList.remove('btn-active');
             menuLinks.classList.remove('menu-open');
             document.querySelectorAll('.has-submenu').forEach(el => el.classList.remove('open'));
@@ -705,6 +717,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 headerText.style.opacity = "0";
                 setTimeout(() => {
                     if (secoesTexto[idSecao]) headerText.innerText = secoesTexto[idSecao];
+                    marcarItemMenuAtivo(idSecao === "inicio" ? null : `#${idSecao}`);
                     headerText.style.opacity = "1";
                 }, 300);
             }
