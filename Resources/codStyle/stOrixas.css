@@ -1,3 +1,4 @@
+
 :root {
   --bg-color: #F8FAFC;
   --text-primary: #171717;
@@ -265,26 +266,26 @@ html, body {
 
 .detail-modal-overlay {
   padding:
-    calc(1.75rem + env(safe-area-inset-top, 0px))
-    1.125rem
-    calc(1.5rem + env(safe-area-inset-bottom, 0px))
-    1.125rem;
+    calc(1.25rem + env(safe-area-inset-top, 0px))
+    1rem
+    calc(1.25rem + env(safe-area-inset-bottom, 0px))
+    1rem;
 }
 
 .detail-modal-card {
   max-width: 42rem;
-  max-height: 82vh;
-  max-height: 82dvh;
+  max-height: 86vh;
+  max-height: 86dvh;
 }
 
 @media (min-width: 640px) {
   .detail-modal-overlay {
-    padding: 1.75rem;
+    padding: 1.5rem;
   }
 
   .detail-modal-card {
-    max-height: 85vh;
-    max-height: 85dvh;
+    max-height: 88vh;
+    max-height: 88dvh;
   }
 }
 
