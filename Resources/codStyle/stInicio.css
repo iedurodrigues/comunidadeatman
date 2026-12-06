@@ -30,6 +30,22 @@ img { -webkit-user-drag: none; }
     border: 1px solid rgba(45, 58, 39, 0.1);
 }
 
+.card-ayahuasca-bg {
+    background: linear-gradient(
+        -45deg,
+        var(--aya-cor-1, #09173D),
+        var(--aya-cor-2, #631C1C),
+        var(--aya-cor-3, #112140),
+        var(--aya-cor-1, #09173D)
+    );
+    background-size: 300% 300%;
+    animation: animacaoCoresAyahuasca 12s ease infinite;
+    background-clip: padding-box;
+    isolation: isolate;
+    transform: translateZ(0);
+    -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+
 .btn-copy { background-color: var(--verde-claro); color: var(--verde-floresta); transition: all 0.3s ease; }
 .btn-copy:hover { background-color: #d4d9a8; transform: scale(1.05); }
 .social-icon { fill: var(--verde-claro); transition: transform 0.3s ease, opacity 0.3s ease; }
@@ -39,6 +55,7 @@ img { -webkit-user-drag: none; }
 
 @keyframes girarLento { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes girarReverso { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+@keyframes animacaoCoresAyahuasca { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
 @keyframes rolagemHorizontal { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes girarBorda { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
@@ -131,7 +148,6 @@ img { -webkit-user-drag: none; }
         radial-gradient(ellipse at 20% 50%, rgba(56, 78, 118, 0.28) 0%, transparent 60%),
         radial-gradient(ellipse at 80% 50%, rgba(45, 58, 39, 0.35) 0%, transparent 60%),
         linear-gradient(180deg, #0b101d 0%, #111827 50%, #161d24 100%);
-    isolation: isolate;
 }
 
 .banner-estrelas {
@@ -155,12 +171,13 @@ img { -webkit-user-drag: none; }
 }
 
 .portal-pill {
-    box-shadow: 0 6px 20px rgba(45, 58, 39, 0.18);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 
 .portal-pill:hover {
-    box-shadow: 0 10px 24px rgba(45, 58, 39, 0.28);
-    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(233, 237, 201, 0.16);
+    transform: translateY(-1px);
 }
 
 @media (prefers-reduced-motion: reduce) {
