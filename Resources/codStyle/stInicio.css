@@ -170,31 +170,19 @@ img { -webkit-user-drag: none; }
     100% { opacity: 0.95; }
 }
 
-.banner-universo-mask {
-    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+.portal-pill {
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 
-.banner-universo-track {
-    display: flex;
-    width: max-content;
-    animation: rolagemHorizontal 28s linear infinite;
-}
-
-.banner-universo:hover .banner-universo-track,
-.banner-universo:focus-within .banner-universo-track {
-    animation-play-state: paused;
+.portal-pill:hover {
+    box-shadow: 0 0 18px rgba(233, 237, 201, 0.16);
+    transform: translateY(-1px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .banner-universo-track {
+    .banner-estrelas {
         animation: none;
-        width: 100%;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 1rem;
-    }
-    .banner-universo-clone {
-        display: none;
+        opacity: 0.7;
     }
 }
