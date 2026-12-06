@@ -45,6 +45,7 @@
       padding: 0;
       width: 100%;
       height: 100%;
+      min-height: 100lvh;
       overflow: hidden;
       font-family: 'Inter', sans-serif;
       background-color: var(--bg-color);
@@ -56,9 +57,10 @@
       position: fixed;
       top: 0;
       left: 0;
+      right: 0;
+      bottom: -80px;
       width: 100vw;
-      height: 100vh;
-      height: calc(100lvh + env(safe-area-inset-bottom, 0px));
+      height: calc(100lvh + 80px);
       z-index: 0;
       pointer-events: none;
       opacity: 0;
@@ -74,9 +76,10 @@
       position: fixed;
       top: 0;
       left: 0;
+      right: 0;
+      bottom: -80px;
       width: 100vw;
-      height: 100vh;
-      height: calc(100lvh + env(safe-area-inset-bottom, 0px));
+      height: calc(100lvh + 80px);
       z-index: 1;
       pointer-events: none;
     }
@@ -1408,7 +1411,7 @@
     function resizeAmbientCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvasWidth = window.innerWidth;
-      canvasHeight = window.innerHeight;
+      canvasHeight = Math.max(window.innerHeight, ambientCanvas.offsetHeight || window.innerHeight + 80);
       ambientCanvas.width = Math.floor(canvasWidth * dpr);
       ambientCanvas.height = Math.floor(canvasHeight * dpr);
       ambientCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1420,7 +1423,7 @@
       return {
         kind,
         x: Math.random() * (canvasWidth || window.innerWidth),
-        y: randomY ? Math.random() * (canvasHeight || window.innerHeight) : (canvasHeight || window.innerHeight) + 24,
+        y: randomY ? Math.random() * (canvasHeight || window.innerHeight + 80) : (canvasHeight || window.innerHeight + 80) + 24,
         size: isOrb ? 2.2 + Math.random() * 4.2 : 5.5 + Math.random() * 5.0,
         speedY: 0.16 + Math.random() * 0.34,
         swayAmp: 0.25 + Math.random() * 0.65,
