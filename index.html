@@ -208,7 +208,27 @@
         </div>
     </section>
 
-    <section id="atividades" class="py-24 bg-[#FEFAE0] text-center">
+    <section id="estudos" class="py-24 bg-[#FEFAE0]">
+        <div class="max-w-6xl mx-auto px-4 oculto-scroll">
+            <div class="text-center mb-12">
+                <h2 class="text-5xl italic text-[#2D3A27] mb-2">Estudos e Reflexões</h2>
+                <p class="text-stone-600 max-w-md mx-auto">Reflexões sobre o que vivenciamos</p>
+            </div>
+            <div id="container-estudos" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <p id="estudos-status" class="text-[#4A3728] italic text-center col-span-full">Sintonizando pensamentos...</p>
+            </div>
+            <div id="bloco-botao-estudos" class="flex justify-center items-center gap-4 mt-12 hidden">
+                <button id="btn-estudos-recentes" onclick="mudarPaginaEstudos(-1)" aria-label="Estudos mais recentes" class="bg-[#2D3A27] text-[#FEFAE0] px-6 py-3 rounded-full hover:bg-[#3d4f35] transition-all text-xs font-bold uppercase tracking-widest shadow-md disabled:opacity-40 disabled:cursor-not-allowed">
+                    &larr;
+                </button>
+                <button id="btn-estudos-anteriores" onclick="mudarPaginaEstudos(1)" aria-label="Estudos anteriores" class="bg-[#2D3A27] text-[#FEFAE0] px-6 py-3 rounded-full hover:bg-[#3d4f35] transition-all text-xs font-bold uppercase tracking-widest shadow-md disabled:opacity-40 disabled:cursor-not-allowed">
+                    &rarr;
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="atividades" class="py-24 bg-[#FAEDCD] text-center">
         <div class="text-center mb-12 oculto-scroll">
             <h2 class="text-5xl italic text-[#2D3A27] mb-2">Atividades</h2>
             <p class="text-stone-600 max-w-md mx-auto">Clique no item para expandir o texto<br><small>Conheça as metodologias completas <a href="https://drive.google.com/file/d/1COvVXzl-UBGNnlsq3IGkJzwGLEZQj3B-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="hover:underline"><b>clicando aqui</b></a></small></p>
@@ -225,26 +245,6 @@
                     <summary class="text-xl mb-4 font-serif text-left cursor-pointer">No Corpo Espiritual</summary>
                     <p class="text-sm opacity-70 text-left mt-4"><b>Mesa Radiônica:</b> É possível Harmonizar as Relações, desfazendo qualquer energia adversa. Observe que serão identificados todos os empecilhos que te afastam dos seus objetivos e eles serão removidos. Esse processo envolve desde o alinhamento dos Chakras e Cromoterapia até o desfazimento de energias pesadas que fecham os caminhos.<br><br><b>Mapa Astrológico:</b> Confeccionamos seu Mapa Astral para contextualizar suas experiências de vida, analisando desde as Doze Casas até os Nodos Lunares, Quíron, Roda da Fortuna e Lilith.</p>
                 </details>
-            </div>
-        </div>
-    </section>
-
-    <section id="estudos" class="py-24 bg-[#FAEDCD]">
-        <div class="max-w-6xl mx-auto px-4 oculto-scroll">
-            <div class="text-center mb-12">
-                <h2 class="text-5xl italic text-[#2D3A27] mb-2">Estudos e Reflexões</h2>
-                <p class="text-stone-600 max-w-md mx-auto">Reflexões sobre o que vivenciamos</p>
-            </div>
-            <div id="container-estudos" class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <p id="estudos-status" class="text-[#4A3728] italic text-center col-span-full">Sintonizando pensamentos...</p>
-            </div>
-            <div id="bloco-botao-estudos" class="flex justify-center items-center gap-4 mt-12 hidden">
-                <button id="btn-estudos-recentes" onclick="mudarPaginaEstudos(-1)" aria-label="Estudos mais recentes" class="bg-[#2D3A27] text-[#FEFAE0] px-6 py-3 rounded-full hover:bg-[#3d4f35] transition-all text-xs font-bold uppercase tracking-widest shadow-md disabled:opacity-40 disabled:cursor-not-allowed">
-                    &larr;
-                </button>
-                <button id="btn-estudos-anteriores" onclick="mudarPaginaEstudos(1)" aria-label="Estudos anteriores" class="bg-[#2D3A27] text-[#FEFAE0] px-6 py-3 rounded-full hover:bg-[#3d4f35] transition-all text-xs font-bold uppercase tracking-widest shadow-md disabled:opacity-40 disabled:cursor-not-allowed">
-                    &rarr;
-                </button>
             </div>
         </div>
     </section>
