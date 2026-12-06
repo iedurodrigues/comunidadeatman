@@ -164,7 +164,7 @@ const PYRAMID_LEVELS = [
         svgType: 'logunan',
         fundamento: 'Mãe Logunan, também reverenciada como Oiá-Tempo, atua no polo cósmico da Fé. É a senhora do tempo espiritual, dos ciclos cronológicos e do espaço infinito onde tudo se reorganiza.',
         caracteristicas: 'Imparcialidade cósmica, fluidez temporal, capacidade de acelerar ou desacelerar processos espirituais e dissolver fanatismos ou estagnações na fé.',
-        atuacao: 'Coloca cada acontecimento em seu devido tempo, recolhe energias desequilibradas do campo mental e renova o sentido espiritual da existência. A nível de comparação, Logunan opera na mesma faixa de Kali - também conhecida como Shakti, a Kundalini Armada. Adeptos com maturidade o suficiente para despertar Kundalini em prol de renúncia de desejos operam diferamente com essa Falange.',
+        atuacao: 'Coloca cada acontecimento em seu devido tempo, recolhe energias desequilibradas do campo mental e renova o sentido espiritual da existência. A nível de comparação, Logunan opera na faixa negra da Mãe Divina, sendo a mesma faixa de Kali (também conhecida como Shakti, ou Kundalini Armada). Adeptos com maturidade o suficiente para despertar Kundalini em prol de renúncia de desejos operam diretamente com essa Falange.',
         elementos: 'Cor: Prata / Branco Cristal • Ervas: Cipó-mil-homens, eucalipto prateado, sálvia • Ponto de Força: Campos abertos sob o céu e o vento do tempo • Dia: Sexta-feira'
       },
       {
