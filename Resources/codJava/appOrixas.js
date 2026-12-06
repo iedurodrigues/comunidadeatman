@@ -1,7 +1,7 @@
-let themeColorTimer = null;
 function atualizarCorNavegador(corHex) {
   document.documentElement.style.backgroundColor = corHex;
   document.body.style.backgroundColor = corHex;
+
   document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => tag.remove());
   const meta = document.createElement('meta');
   meta.name = 'theme-color';
@@ -609,7 +609,6 @@ const state = {
   activeLevelIndex: 0,
   activeEntityIndexByLevel: [0, 0, 0, 0],
   currentEntity: PYRAMID_LEVELS[0].entities[0],
-  activeBgSlot: 'a',
   lastAppliedEntityId: null,
   ambientEnabled: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   isNarrating: false,
@@ -623,6 +622,8 @@ const minimapPositionEl = document.getElementById('minimap-position');
 
 function renderPyramid() {
   verticalContainer.innerHTML = '';
+  const wrapper = document.createElement('div');
+  wrapper.id = 'pyramid-levels-wrapper';
 
   PYRAMID_LEVELS.forEach((level, levelIdx) => {
     const section = document.createElement('section');
@@ -679,59 +680,59 @@ function renderPyramid() {
     });
 
     section.appendChild(track);
-    verticalContainer.appendChild(section);
+    wrapper.appendChild(section);
   });
+
+  verticalContainer.appendChild(wrapper);
 }
 
 function setupObservers() {
-  let verticalTimer = null;
+  let touchStartY = 0;
+  let touchStartX = 0;
 
-  const handleVerticalUpdate = () => {
-    const levelHeight = verticalContainer.clientHeight || window.innerHeight;
-    const newLevelIdx = Math.min(
-      PYRAMID_LEVELS.length - 1,
-      Math.max(0, Math.round(verticalContainer.scrollTop / levelHeight))
-    );
-    const currentEntityIdx = state.activeEntityIndexByLevel[newLevelIdx] || 0;
-    applyActiveEntity(newLevelIdx, currentEntityIdx);
-  };
+  verticalContainer.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    touchStartY = e.touches[0].clientY;
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
 
-  verticalContainer.addEventListener('scrollend', handleVerticalUpdate, { passive: true });
-  verticalContainer.addEventListener(
-    'scroll',
-    () => {
-      clearTimeout(verticalTimer);
-      verticalTimer = setTimeout(handleVerticalUpdate, 90);
-    },
-    { passive: true }
-  );
+  verticalContainer.addEventListener('touchend', (e) => {
+    if (e.changedTouches.length !== 1) return;
+    const deltaY = touchStartY - e.changedTouches[0].clientY;
+    const deltaX = touchStartX - e.changedTouches[0].clientX;
+
+    if (Math.abs(deltaY) > 55 && Math.abs(deltaY) > Math.abs(deltaX) * 1.3) {
+      if (deltaY > 0 && state.activeLevelIndex < PYRAMID_LEVELS.length - 1) {
+        const nextLevel = state.activeLevelIndex + 1;
+        navigateTo(nextLevel, state.activeEntityIndexByLevel[nextLevel] || 0);
+      } else if (deltaY < 0 && state.activeLevelIndex > 0) {
+        const prevLevel = state.activeLevelIndex - 1;
+        navigateTo(prevLevel, state.activeEntityIndexByLevel[prevLevel] || 0);
+      }
+    }
+  }, { passive: true });
 
   document.querySelectorAll('.level-track').forEach((track) => {
     const levelIdx = Number(track.dataset.levelIndex);
-    let horizontalTimer = null;
 
-    const handleHorizontalUpdate = () => {
-      const slideWidth = track.clientWidth || window.innerWidth;
-      const maxIdx = PYRAMID_LEVELS[levelIdx].entities.length - 1;
-      const newEntityIdx = Math.min(
-        maxIdx,
-        Math.max(0, Math.round(track.scrollLeft / slideWidth))
-      );
-      state.activeEntityIndexByLevel[levelIdx] = newEntityIdx;
-
-      if (state.activeLevelIndex === levelIdx) {
-        applyActiveEntity(levelIdx, newEntityIdx);
-      } else {
-        renderMinimap();
-      }
-    };
-
-    track.addEventListener('scrollend', handleHorizontalUpdate, { passive: true });
     track.addEventListener(
       'scroll',
       () => {
-        clearTimeout(horizontalTimer);
-        horizontalTimer = setTimeout(handleHorizontalUpdate, 90);
+        const slideWidth = track.clientWidth || window.innerWidth;
+        const maxIdx = PYRAMID_LEVELS[levelIdx].entities.length - 1;
+        const newEntityIdx = Math.min(
+          maxIdx,
+          Math.max(0, Math.round(track.scrollLeft / slideWidth))
+        );
+
+        if (state.activeEntityIndexByLevel[levelIdx] !== newEntityIdx) {
+          state.activeEntityIndexByLevel[levelIdx] = newEntityIdx;
+          if (state.activeLevelIndex === levelIdx) {
+            applyActiveEntity(levelIdx, newEntityIdx);
+          } else {
+            renderMinimap();
+          }
+        }
       },
       { passive: true }
     );
@@ -743,15 +744,13 @@ function navigateTo(levelIdx, entityIdx, openModalAfter = false) {
   const maxEntity = PYRAMID_LEVELS[clampedLevel].entities.length - 1;
   const clampedEntity = Math.min(maxEntity, Math.max(0, entityIdx));
 
+  const wrapper = document.getElementById('pyramid-levels-wrapper');
+  if (wrapper) {
+    wrapper.style.transform = `translate3d(0, -${clampedLevel * 100}%, 0)`;
+  }
+
   const levelSection = verticalContainer.querySelector(`.pyramid-level[data-level-index="${clampedLevel}"]`);
   const track = levelSection ? levelSection.querySelector('.level-track') : null;
-
-  if (levelSection) {
-    verticalContainer.scrollTo({
-      top: levelSection.offsetTop,
-      behavior: 'smooth'
-    });
-  }
 
   if (track) {
     const targetSlide = track.querySelector(`.entity-slide[data-entity-index="${clampedEntity}"]`);
