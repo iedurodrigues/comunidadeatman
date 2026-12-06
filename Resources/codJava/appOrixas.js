@@ -2,15 +2,11 @@ let themeColorTimer = null;
 function atualizarCorNavegador(corHex) {
   document.documentElement.style.backgroundColor = corHex;
   document.body.style.backgroundColor = corHex;
-  let metaThemeColor = document.querySelector('meta[name="theme-color"]');
-  if (!metaThemeColor) {
-    metaThemeColor = document.createElement('meta');
-    metaThemeColor.setAttribute('name', 'theme-color');
-    document.head.appendChild(metaThemeColor);
-  }
-  if (metaThemeColor.getAttribute('content') !== corHex) {
-    metaThemeColor.setAttribute('content', corHex);
-  }
+  document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => tag.remove());
+  const meta = document.createElement('meta');
+  meta.name = 'theme-color';
+  meta.content = corHex;
+  document.head.appendChild(meta);
 }
 
 const PYRAMID_LEVELS = [
@@ -620,8 +616,7 @@ const state = {
 };
 
 const verticalContainer = document.getElementById('pyramid-vertical');
-const bgLayerA = document.getElementById('bg-layer-a');
-const bgLayerB = document.getElementById('bg-layer-b');
+const bgLayer = document.getElementById('bg-layer');
 const minimapEl = document.getElementById('pyramid-minimap');
 const minimapLevelNameEl = document.getElementById('minimap-level-name');
 const minimapPositionEl = document.getElementById('minimap-position');
@@ -787,21 +782,8 @@ function applyActiveEntity(levelIdx, entityIdx) {
   atualizarCorNavegador(entity.bgColor);
 
   if (state.lastAppliedEntityId !== entity.id) {
-    if (state.lastAppliedEntityId === null) {
-      bgLayerA.style.background = entity.bgGradient;
-      bgLayerA.classList.add('is-visible');
-      bgLayerB.classList.remove('is-visible');
-      state.activeBgSlot = 'a';
-    } else if (state.activeBgSlot === 'a') {
-      bgLayerB.style.background = entity.bgGradient;
-      bgLayerB.classList.add('is-visible');
-      bgLayerA.classList.remove('is-visible');
-      state.activeBgSlot = 'b';
-    } else {
-      bgLayerA.style.background = entity.bgGradient;
-      bgLayerA.classList.add('is-visible');
-      bgLayerB.classList.remove('is-visible');
-      state.activeBgSlot = 'a';
+    if (bgLayer) {
+      bgLayer.style.background = entity.bgGradient;
     }
     state.lastAppliedEntityId = entity.id;
   }
