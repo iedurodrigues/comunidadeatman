@@ -127,22 +127,24 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: calc(5.75rem + env(safe-area-inset-top, 0px)) 1.25rem calc(5.25rem + env(safe-area-inset-bottom, 0px)) 1.25rem;
+  padding: calc(6.5rem + env(safe-area-inset-top, 0px)) 1.25rem calc(6.25rem + env(safe-area-inset-bottom, 0px)) 1.25rem;
 }
 
 .entity-card {
   width: 100%;
-  max-width: 30rem;
+  max-width: 26rem;
+  max-height: 100%;
   background: var(--surface-glass);
   border: 1px solid var(--surface-border);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-radius: 1.75rem;
-  padding: 1.5rem 1.5rem 1.75rem 1.5rem;
+  padding: 1.25rem 1.25rem 1.35rem 1.25rem;
   box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.16);
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, border-color 0.55s ease, background-color 0.55s ease;
   transform: scale(0.94);
@@ -150,8 +152,8 @@ html, body {
 }
 
 .sacred-symbol-svg {
-  width: 9.5rem;
-  height: 9.5rem;
+  width: clamp(6.75rem, 19vh, 8.75rem);
+  height: clamp(6.75rem, 19vh, 8.75rem);
   overflow: visible;
 }
 
