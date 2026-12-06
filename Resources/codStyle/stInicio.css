@@ -31,6 +31,8 @@ img { -webkit-user-drag: none; }
 }
 
 .card-ayahuasca-bg {
+    position: relative;
+    z-index: 2;
     background: linear-gradient(
         -45deg,
         var(--aya-cor-1, #09173D),
@@ -40,10 +42,6 @@ img { -webkit-user-drag: none; }
     );
     background-size: 300% 300%;
     animation: animacaoCoresAyahuasca 12s ease infinite;
-    background-clip: padding-box;
-    isolation: isolate;
-    transform: translateZ(0);
-    -webkit-mask-image: -webkit-radial-gradient(white, black);
 }
 
 .btn-copy { background-color: var(--verde-claro); color: var(--verde-floresta); transition: all 0.3s ease; }
