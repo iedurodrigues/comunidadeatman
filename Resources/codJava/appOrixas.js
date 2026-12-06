@@ -158,7 +158,7 @@ const PYRAMID_LEVELS = [
         trono: 'Fé',
         greeting: 'Olha o Tempo, Minha Mãe!',
         colorName: 'Prata & Cinza Cristalino',
-        bgColor: '#CBD5E1',
+        bgColor: '#1b2129',
         bgGradient: 'radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.85) 0%, rgba(226, 232, 240, 0.45) 55%, transparent 85%), linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 52%, #94A3B8 100%)',
         isLight: true,
         svgType: 'logunan',
