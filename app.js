@@ -20,6 +20,113 @@ const ITENS_POR_PAGINA_PROF = 3;
 let historicoPrevisoes = [];
 let indiceMesPrevisao = 0;
 
+function rgbParaHsl(r, g, b) {
+    r /= 255;
+    g /= 255;
+    b /= 255;
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    let h = 0;
+    let s = 0;
+    const l = (max + min) / 2;
+
+    if (max !== min) {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+            case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+            case g: h = (b - r) / d + 2; break;
+            case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+    }
+
+    return {
+        h: Math.round(h * 360),
+        s: Math.round(s * 100),
+        l: Math.round(l * 100)
+    };
+}
+
+function extrairPaletaEscura(img) {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const tamanho = 40;
+    canvas.width = tamanho;
+    canvas.height = tamanho;
+
+    ctx.drawImage(img, 0, 0, tamanho, tamanho);
+    const { data } = ctx.getImageData(0, 0, tamanho, tamanho);
+
+    const contagemCores = new Map();
+
+    for (let i = 0; i < data.length; i += 4) {
+        const alpha = data[i + 3];
+        if (alpha < 128) continue;
+
+        const r = Math.round(data[i] / 24) * 24;
+        const g = Math.round(data[i + 1] / 24) * 24;
+        const b = Math.round(data[i + 2] / 24) * 24;
+
+        const brilho = (r + g + b) / 3;
+        if (brilho < 18 || brilho > 240) continue;
+
+        const chave = `${r},${g},${b}`;
+        contagemCores.set(chave, (contagemCores.get(chave) || 0) + 1);
+    }
+
+    const ordenadas = [...contagemCores.entries()]
+        .sort((a, b) => b[1] - a[1])
+        .map(([chave]) => chave.split(',').map(Number));
+
+    const selecionadas = [];
+    for (const cor of ordenadas) {
+        const ehDistinta = selecionadas.every(([r2, g2, b2]) => {
+            const dist = Math.hypot(cor[0] - r2, cor[1] - g2, cor[2] - b2);
+            return dist > 55;
+        });
+
+        if (ehDistinta) selecionadas.push(cor);
+        if (selecionadas.length === 3) break;
+    }
+
+    while (selecionadas.length < 3) {
+        selecionadas.push(selecionadas[0] || [9, 23, 61]);
+    }
+
+    return selecionadas.map(([r, g, b], idx) => {
+        const { h, s } = rgbParaHsl(r, g, b);
+        const saturacaoAjustada = Math.min(Math.max(s, 45), 75);
+        const luminosidadeAjustada = idx === 1 ? 22 : 14;
+        return `hsl(${h}, ${saturacaoAjustada}%, ${luminosidadeAjustada}%)`;
+    });
+}
+
+function aplicarCoresDoBannerAyahuasca() {
+    const card = document.getElementById('card-ayahuasca');
+    const banner = document.getElementById('ayahuasca-banner');
+    if (!card || !banner) return;
+
+    const bgImage = window.getComputedStyle(banner).backgroundImage;
+    const match = bgImage && bgImage.match(/url\(["']?(.*?)["']?\)/);
+    if (!match || !match[1]) return;
+
+    const img = new Image();
+    img.crossOrigin = 'Anonymous';
+    img.src = match[1];
+
+    img.onload = () => {
+        try {
+            const [cor1, cor2, cor3] = extrairPaletaEscura(img);
+            card.style.setProperty('--aya-cor-1', cor1);
+            card.style.setProperty('--aya-cor-2', cor2);
+            card.style.setProperty('--aya-cor-3', cor3);
+        } catch (erro) {
+            console.warn('Não foi possível extrair cores do banner; mantendo paleta padrão.', erro);
+        }
+    };
+}
+
 async function carregarPrevisoes() {
     const container = document.getElementById('container-previsoes');
 
@@ -609,6 +716,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (elemento) sectionObserver.observe(elemento);
     });
 
+    aplicarCoresDoBannerAyahuasca();
     loadGallery();
     carregarPrevisoes();
     carregarEstudosDoGitHub();
