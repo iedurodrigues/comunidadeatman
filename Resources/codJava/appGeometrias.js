@@ -193,7 +193,7 @@ const GEOMETRIAS = [
       </svg>
     `,
     texto: [
-      "Na tradição cabalística e hermética, a Árvore da Vida (Etz Chaim) cartografa o processo pelo qual o Infinito Imanifestado se condensa em dez esferas de consciência — as Sephiroth — interligadas por vinte e dois caminhos de experiência. Organizada em três pilares, ela equilibra a expansão luminosa da Misericórdia à direita, a contenção estruturante do Rigor à esquerda e o eixo central da Consciência, que une a Coroa espiritual (Kether) ao Reino da matéria (Malkuth).",
+      "Na tradição cabalística e hermética, a Árvore da Vida (Etz Chaim) cartografa o processo pelo qual o Infinito Imanifestado se condensa em dez esferas de consciência - as Sephiroth - interligadas por vinte e dois caminhos de experiência. Organizada em três pilares, ela equilibra a expansão luminosa da Misericórdia à direita, a contenção estruturante do Rigor à esquerda e o eixo central da Consciência, que une a Coroa espiritual (Kether) ao Reino da matéria (Malkuth).",
       "No caminho do autoconhecimento e da teurgia, a Árvore funciona tanto como mapa de descida da Luz quanto como escada de ascensão interior. Ao atravessar o véu do inconsciente e harmonizar o coração solar (Tiphareth), o buscador compreende que cada desafio terreno corresponde a uma esfera a ser integrada, permitindo que a Centelha Divina se expresse com lucidez na vida encarnada."
     ]
   },
