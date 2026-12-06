@@ -19,7 +19,7 @@ const PYRAMID_LEVELS = [
       {
         id: 'funfuns-mae-divina',
         name: 'Orixás e a Mãe Divina',
-        trono: 'Criação e Ancestralidade Primordial',
+        trono: 'Criação e Ancestralidade',
         greeting: 'Exê Babá / Saravá a Criação',
         colorName: 'Branco Cristalino & Luz Dourada Pálida',
         bgColor: '#F8FAFC',
@@ -164,7 +164,7 @@ const PYRAMID_LEVELS = [
         svgType: 'logunan',
         fundamento: 'Mãe Logunan, também reverenciada como Oiá-Tempo, atua no polo cósmico da Fé. É a senhora do tempo espiritual, dos ciclos cronológicos e do espaço infinito onde tudo se reorganiza.',
         caracteristicas: 'Imparcialidade cósmica, fluidez temporal, capacidade de acelerar ou desacelerar processos espirituais e dissolver fanatismos ou estagnações na fé.',
-        atuacao: 'Coloca cada acontecimento em seu devido tempo, recolhe energias desequilibradas do campo mental e renova o sentido espiritual da existência.',
+        atuacao: 'Coloca cada acontecimento em seu devido tempo, recolhe energias desequilibradas do campo mental e renova o sentido espiritual da existência. A nível de comparação, Logunan opera na mesma faixa de Kali - também conhecida como Shakti, a Kundalini Armada. Adeptos com maturidade o suficiente para despertar Kundalini em prol de renúncia de desejos operam diferamente com essa Falange.',
         elementos: 'Cor: Prata / Branco Cristal • Ervas: Cipó-mil-homens, eucalipto prateado, sálvia • Ponto de Força: Campos abertos sob o céu e o vento do tempo • Dia: Sexta-feira'
       },
       {
@@ -298,7 +298,7 @@ const PYRAMID_LEVELS = [
       {
         id: 'criancas-eres',
         name: 'Crianças (Erês / Ibejada)',
-        trono: 'Pureza e Renovação',
+        trono: 'Inocência',
         greeting: 'Oni Beijada!',
         colorName: 'Rosa Doce & Azul Céu Suave',
         bgColor: '#F9A8D4',
@@ -313,7 +313,7 @@ const PYRAMID_LEVELS = [
       {
         id: 'boiadeiros',
         name: 'Boiadeiros',
-        trono: 'Força e Descarrego',
+        trono: 'Contenção',
         greeting: 'Xetruá!',
         colorName: 'Couro & Ocre Dourado',
         bgColor: '#92400E',
@@ -328,7 +328,7 @@ const PYRAMID_LEVELS = [
       {
         id: 'baianos',
         name: 'Baianos',
-        trono: 'Alegria e Quebra de Demandas',
+        trono: 'Reverência',
         greeting: 'Salve a Bahia!',
         colorName: 'Amarelo Ouro & Terracota',
         bgColor: '#D97706',
@@ -343,7 +343,7 @@ const PYRAMID_LEVELS = [
       {
         id: 'marinheiros',
         name: 'Marinheiros',
-        trono: 'Equilíbrio das Águas e do Ar',
+        trono: 'Equilíbrio',
         greeting: 'Salve a Marujada!',
         colorName: 'Azul Marinho & Turquesa Oceano',
         bgColor: '#1E3A8A',
@@ -358,7 +358,7 @@ const PYRAMID_LEVELS = [
       {
         id: 'ciganos',
         name: 'Ciganos',
-        trono: 'Prosperidade e Caminhos',
+        trono: 'Prosperidade',
         greeting: 'Optchá!',
         colorName: 'Carmesim, Dourado & Violeta',
         bgColor: '#B91C1C',
@@ -373,7 +373,7 @@ const PYRAMID_LEVELS = [
       {
         id: 'malandros',
         name: 'Malandros',
-        trono: 'Proteção das Ruas e Diplomacia',
+        trono: 'Diplomacia',
         greeting: 'Salve a Malandragem!',
         colorName: 'Vermelho Rubi, Branco & Preto Suave',
         bgColor: '#991B1B',
@@ -388,7 +388,7 @@ const PYRAMID_LEVELS = [
       {
         id: 'exus',
         name: 'Exus',
-        trono: 'Caminhos da Lei',
+        trono: 'Consolidação',
         greeting: 'Laroyê Exu! Exu é Mojubá!',
         colorName: 'Preto Carvão & Vermelho Escarlate',
         bgColor: '#7F1D1D',
@@ -403,7 +403,7 @@ const PYRAMID_LEVELS = [
       {
         id: 'pombagiras',
         name: 'Pombagiras',
-        trono: 'Guardiãs do Amor-Próprio',
+        trono: 'Amor Próprio',
         greeting: 'Laroyê Pombagira!',
         colorName: 'Carmesim, Rosa Escuro & Dourado',
         bgColor: '#881337',
@@ -418,7 +418,7 @@ const PYRAMID_LEVELS = [
       {
         id: 'exus-mirins',
         name: 'Exus Mirins',
-        trono: 'Agilidade e Desmanche',
+        trono: 'Sagacidade',
         greeting: 'Laroyê Exu Mirim!',
         colorName: 'Preto, Roxo Elétrico & Vermelho',
         bgColor: '#3B0764',
