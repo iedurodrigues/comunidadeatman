@@ -648,29 +648,29 @@ function renderPyramid() {
       slide.dataset.entityId = entity.id;
 
       slide.innerHTML = `
-        <div class="entity-card">
-          <div class="w-full flex items-center justify-center mb-3 md:mb-4">
+<div class="entity-card">
+          <div class="w-full flex items-center justify-center mb-2 md:mb-4">
             <span class="text-[11px] md:text-xs uppercase tracking-widest font-semibold opacity-75 text-center truncate">
               ${level.shortTitle} • ${entity.trono}
             </span>
           </div>
 
-          <h1 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-snug mb-3 md:mb-4">
+          <h1 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-snug mb-2 md:mb-4">
             ${entity.name}
           </h1>
 
-          <div class="my-2 sm:my-3 md:my-4 flex items-center justify-center">
+          <div class="my-1.5 sm:my-3 md:my-4 flex items-center justify-center">
             ${createSacredSVG(entity.svgType)}
           </div>
 
-          <p class="text-sm sm:text-base md:text-lg italic opacity-85 mt-3 md:mt-4 mb-5 md:mb-7">
+          <p class="text-sm sm:text-base md:text-lg italic opacity-85 mt-2 md:mt-4 mb-3.5 md:mb-7">
             “${entity.greeting}”
           </p>
 
           <button
             type="button"
             data-read-entity="${entity.id}"
-            class="w-full sm:w-auto px-5 py-3 md:px-8 md:py-3.5 rounded-2xl border text-sm sm:text-base md:text-lg font-medium tracking-wide cursor-pointer hover:opacity-90 active:scale-[0.98] transition shadow-sm"
+            class="w-full sm:w-auto px-5 py-2.5 md:px-8 md:py-3.5 rounded-2xl border text-sm sm:text-base md:text-lg font-medium tracking-wide cursor-pointer hover:opacity-90 active:scale-[0.98] transition shadow-sm"
             style="border-color: var(--surface-border); background: var(--surface-hover);"
           >
             leia sobre <span class="underline underline-offset-4 font-semibold">${entity.name}</span> aqui
