@@ -142,7 +142,7 @@ img { -webkit-user-drag: none; }
 }
 
 .banner-universo {
-    background:
+     background:
         radial-gradient(ellipse at 20% 50%, rgba(120, 113, 108, 0.16) 0%, transparent 60%),
         radial-gradient(ellipse at 80% 50%, rgba(87, 83, 78, 0.18) 0%, transparent 60%),
         linear-gradient(180deg, #121212 0%, #1a1918 50%, #21201e 100%);
