@@ -65,7 +65,7 @@
 
     .back-link {
       position: fixed;
-      top: calc(1.5rem + env(safe-area-inset-top, 0px));
+      top: calc(2.35rem + env(safe-area-inset-top, 0px));
       left: 24px;
       z-index: 20;
       color: var(--text-muted);
@@ -144,15 +144,15 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: clamp(1rem, 3.5vh, 2.25rem);
+      justify-content: space-between;
       position: relative;
-      padding: calc(5rem + env(safe-area-inset-top, 0px)) 1.25rem calc(4.25rem + env(safe-area-inset-bottom, 0px));
+      padding: calc(5.25rem + env(safe-area-inset-top, 0px)) 1.25rem calc(2.65rem + env(safe-area-inset-bottom, 0px));
     }
 
     .geometry-wrapper {
       width: min(84vw, 64vh, 33rem);
       height: min(84vw, 64vh, 33rem);
+      margin: auto 0;
       flex-shrink: 0;
       display: flex;
       align-items: center;
@@ -245,7 +245,7 @@
       letter-spacing: 0.22em;
       text-transform: lowercase;
       cursor: pointer;
-      padding: 10px 20px;
+      padding: 8px 20px;
       transition: all 0.4s ease;
       display: flex;
       flex-direction: column;
