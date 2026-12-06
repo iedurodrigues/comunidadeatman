@@ -31,7 +31,13 @@ img { -webkit-user-drag: none; }
 }
 
 .card-ayahuasca-bg {
-    background: linear-gradient(-45deg, #09173D, #631C1C, #112140, #09173D);
+    background: linear-gradient(
+        -45deg,
+        var(--aya-cor-1, #09173D),
+        var(--aya-cor-2, #631C1C),
+        var(--aya-cor-3, #112140),
+        var(--aya-cor-1, #09173D)
+    );
     background-size: 300% 300%;
     animation: animacaoCoresAyahuasca 12s ease infinite;
     background-clip: padding-box;
