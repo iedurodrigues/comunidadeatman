@@ -615,7 +615,9 @@ const state = {
 };
 
 const verticalContainer = document.getElementById('pyramid-vertical');
-const bgLayer = document.getElementById('bg-layer');
+const bgLayerA = document.getElementById('bg-layer-a');
+const bgLayerB = document.getElementById('bg-layer-b');
+let activeBgSlot = 'a';
 const minimapEl = document.getElementById('pyramid-minimap');
 const minimapLevelNameEl = document.getElementById('minimap-level-name');
 const minimapPositionEl = document.getElementById('minimap-position');
@@ -781,8 +783,15 @@ function applyActiveEntity(levelIdx, entityIdx) {
   atualizarCorNavegador(entity.bgColor);
 
   if (state.lastAppliedEntityId !== entity.id) {
-    if (bgLayer) {
-      bgLayer.style.background = entity.bgGradient;
+    if (bgLayerA && bgLayerB) {
+      const incoming = activeBgSlot === 'a' ? bgLayerB : bgLayerA;
+      const outgoing = activeBgSlot === 'a' ? bgLayerA : bgLayerB;
+
+      incoming.style.background = entity.bgGradient;
+      incoming.classList.add('is-visible');
+      outgoing.classList.remove('is-visible');
+
+      activeBgSlot = activeBgSlot === 'a' ? 'b' : 'a';
     }
     state.lastAppliedEntityId = entity.id;
   }
