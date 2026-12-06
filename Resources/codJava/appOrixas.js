@@ -690,19 +690,23 @@ function renderPyramid() {
 
 function setupObservers() {
   let verticalTimer = null;
+
+  const handleVerticalUpdate = () => {
+    const levelHeight = verticalContainer.clientHeight || window.innerHeight;
+    const newLevelIdx = Math.min(
+      PYRAMID_LEVELS.length - 1,
+      Math.max(0, Math.round(verticalContainer.scrollTop / levelHeight))
+    );
+    const currentEntityIdx = state.activeEntityIndexByLevel[newLevelIdx] || 0;
+    applyActiveEntity(newLevelIdx, currentEntityIdx);
+  };
+
+  verticalContainer.addEventListener('scrollend', handleVerticalUpdate, { passive: true });
   verticalContainer.addEventListener(
     'scroll',
     () => {
       clearTimeout(verticalTimer);
-      verticalTimer = setTimeout(() => {
-        const levelHeight = verticalContainer.clientHeight || window.innerHeight;
-        const newLevelIdx = Math.min(
-          PYRAMID_LEVELS.length - 1,
-          Math.max(0, Math.round(verticalContainer.scrollTop / levelHeight))
-        );
-        const currentEntityIdx = state.activeEntityIndexByLevel[newLevelIdx] || 0;
-        applyActiveEntity(newLevelIdx, currentEntityIdx);
-      }, 55);
+      verticalTimer = setTimeout(handleVerticalUpdate, 90);
     },
     { passive: true }
   );
@@ -711,25 +715,28 @@ function setupObservers() {
     const levelIdx = Number(track.dataset.levelIndex);
     let horizontalTimer = null;
 
+    const handleHorizontalUpdate = () => {
+      const slideWidth = track.clientWidth || window.innerWidth;
+      const maxIdx = PYRAMID_LEVELS[levelIdx].entities.length - 1;
+      const newEntityIdx = Math.min(
+        maxIdx,
+        Math.max(0, Math.round(track.scrollLeft / slideWidth))
+      );
+      state.activeEntityIndexByLevel[levelIdx] = newEntityIdx;
+
+      if (state.activeLevelIndex === levelIdx) {
+        applyActiveEntity(levelIdx, newEntityIdx);
+      } else {
+        renderMinimap();
+      }
+    };
+
+    track.addEventListener('scrollend', handleHorizontalUpdate, { passive: true });
     track.addEventListener(
       'scroll',
       () => {
         clearTimeout(horizontalTimer);
-        horizontalTimer = setTimeout(() => {
-          const slideWidth = track.clientWidth || window.innerWidth;
-          const maxIdx = PYRAMID_LEVELS[levelIdx].entities.length - 1;
-          const newEntityIdx = Math.min(
-            maxIdx,
-            Math.max(0, Math.round(track.scrollLeft / slideWidth))
-          );
-          state.activeEntityIndexByLevel[levelIdx] = newEntityIdx;
-
-          if (state.activeLevelIndex === levelIdx) {
-            applyActiveEntity(levelIdx, newEntityIdx);
-          } else {
-            renderMinimap();
-          }
-        }, 55);
+        horizontalTimer = setTimeout(handleHorizontalUpdate, 90);
       },
       { passive: true }
     );
