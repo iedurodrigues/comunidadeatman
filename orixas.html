@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F8FAFC" />
   <title>Orixás e Linhas de Trabalho</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -10,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
   <style>
-   :root {
+    :root {
       --bg-color: #F8FAFC;
       --text-primary: #171717;
       --text-secondary: #334155;
@@ -51,13 +52,13 @@
       transition: color 0.55s ease;
     }
 
-   .bg-gradient-layer {
+    .bg-gradient-layer {
       position: fixed;
       top: 0;
       left: 0;
       width: 100vw;
       height: 100vh;
-      height: 100lvh;
+      height: calc(100lvh + env(safe-area-inset-bottom, 0px));
       z-index: 0;
       pointer-events: none;
       opacity: 0;
@@ -75,7 +76,7 @@
       left: 0;
       width: 100vw;
       height: 100vh;
-      height: 100lvh;
+      height: calc(100lvh + env(safe-area-inset-bottom, 0px));
       z-index: 1;
       pointer-events: none;
     }
@@ -139,7 +140,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 4.75rem 1.25rem calc(5.25rem + env(safe-area-inset-bottom, 0px)) 1.25rem;
+      padding: calc(4.75rem + env(safe-area-inset-top, 0px)) 1.25rem calc(5.25rem + env(safe-area-inset-bottom, 0px)) 1.25rem;
     }
 
     .entity-card {
@@ -284,12 +285,15 @@
   </style>
 </head>
 
-  <body class="theme-light antialiased selection:bg-slate-500/20">
+<body class="theme-light antialiased selection:bg-slate-500/20">
   <div id="bg-layer-a" class="bg-gradient-layer is-visible" aria-hidden="true"></div>
   <div id="bg-layer-b" class="bg-gradient-layer" aria-hidden="true"></div>
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
 
-  <header class="fixed top-0 left-0 right-0 z-30 pointer-events-none px-4 pt-3 sm:px-6 sm:pt-4 flex items-center justify-between gap-2">
+  <header
+    style="padding-top: calc(0.75rem + env(safe-area-inset-top, 0px));"
+    class="fixed top-0 left-0 right-0 z-30 pointer-events-none px-4 sm:px-6 flex items-center justify-between gap-2"
+  >
     <a
       href="index.html"
       aria-label="Voltar para a página inicial"
@@ -513,17 +517,22 @@
   </main>
 
   <script>
-  
+    let themeColorTimer = null;
+
     function atualizarCorNavegador(corHex) {
-	  document.documentElement.style.backgroundColor = corHex;
-	  document.body.style.backgroundColor = corHex;
-	  document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => tag.remove());
-	  const meta = document.createElement('meta');
-	  meta.name = 'theme-color';
-	  meta.content = corHex;
-	  document.head.appendChild(meta);
-	}
-  
+      document.documentElement.style.backgroundColor = corHex;
+      document.body.style.backgroundColor = corHex;
+
+      clearTimeout(themeColorTimer);
+      themeColorTimer = setTimeout(() => {
+        document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => tag.remove());
+        const meta = document.createElement('meta');
+        meta.name = 'theme-color';
+        meta.content = corHex;
+        document.head.appendChild(meta);
+      }, 80);
+    }
+
     const PYRAMID_LEVELS = [
       {
         id: 'nivel-1',
@@ -927,7 +936,7 @@
             svgType: 'pombagiras',
             fundamento: 'As Pombagiras são guardiãs femininas da Lei e da Transmutação emocional, atuando na irradiação cósmica para dissolver paixões destrutivas, carências e amarras afetivas.',
             caracteristicas: 'Força feminina, autenticidade, magnetismo, empoderamento consciente, clareza emocional e coragem para romper ciclos tóxicos.',
-            atuacao: 'Trabalham diretamente no Chakra Plexo Solar, restaurando a autoestima e o amor-próprio, cortando demandas afetivas e obsessões emocionais, protegendo o feminimo e ensinando o equilíbrio nos relacionamentos.',
+            atuacao: 'Trabalham diretamente no Chakra Plexo Solar, restaurando a autoestima e o amor-próprio, cortando demandas afetivas e obsessões emocionais, protegendo o feminino e ensinando o equilíbrio nos relacionamentos.',
             elementos: 'Cor: Vermelho Carmim / Preto e Dourado • Elementos: Rosa vermelha, taça, tridente curvo simbólico, perfume • Ponto de Força: Encruzilhadas em T e jardins noturnos'
           },
           {
@@ -1578,7 +1587,7 @@
       label.textContent = state.ambientEnabled ? 'Luzes: On' : 'Luzes: Off';
     }
 
-   let currentUtterance = null;
+    let currentUtterance = null;
 
     function stripHtmlCodes(rawHtml) {
       const tempDiv = document.createElement('div');
@@ -2010,7 +2019,6 @@
     updateAmbientToggleUI();
     startAmbientAnimation();
     bindEvents();
-
   </script>
 </body>
 </html>
