@@ -143,9 +143,9 @@ img { -webkit-user-drag: none; }
 
 .banner-universo {
     background:
-        radial-gradient(ellipse at 20% 50%, rgba(56, 78, 118, 0.28) 0%, transparent 60%),
-        radial-gradient(ellipse at 80% 50%, rgba(45, 58, 39, 0.35) 0%, transparent 60%),
-        linear-gradient(180deg, #0b101d 0%, #111827 50%, #161d24 100%);
+        radial-gradient(ellipse at 20% 50%, rgba(120, 113, 108, 0.16) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 50%, rgba(87, 83, 78, 0.18) 0%, transparent 60%),
+        linear-gradient(180deg, #121212 0%, #1a1918 50%, #21201e 100%);
 }
 
 .banner-estrelas {
