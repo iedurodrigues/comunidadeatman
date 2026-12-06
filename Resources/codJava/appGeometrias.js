@@ -382,18 +382,26 @@ GEOMETRIAS.forEach((geo, index) => {
 const slides = document.querySelectorAll('.slide');
 const dots = document.querySelectorAll('.dot');
 
+let themeColorMeta = document.querySelector('meta[name="theme-color"]');
+if (!themeColorMeta) {
+  themeColorMeta = document.createElement('meta');
+  themeColorMeta.name = 'theme-color';
+  document.head.appendChild(themeColorMeta);
+}
+
 function atualizarCorNavegador(corHex) {
   document.documentElement.style.backgroundColor = corHex;
   document.body.style.backgroundColor = corHex;
-
+  if (themeColorMeta) {
+    themeColorMeta.setAttribute('content', corHex);
+  }
   clearTimeout(themeColorTimeout);
   themeColorTimeout = setTimeout(() => {
-    document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => tag.remove());
-    const meta = document.createElement('meta');
-    meta.name = 'theme-color';
-    meta.content = corHex;
-    document.head.appendChild(meta);
-  }, 80);
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', '');
+      themeColorMeta.setAttribute('content', corHex);
+    }
+  }, 60);
 }
 
 function updateTheme(index) {
@@ -573,11 +581,19 @@ function openModal(index) {
   textoAtualParaLeitura = `${geo.nome}. ${geo.subtitulo}. ${geo.texto.join(' ')}`;
   modalBody.scrollTop = 0;
   modal.classList.add('open');
+  atualizarCorNavegador(geo.corBorda);
 }
 
 function closeModal() {
   pararAudio();
   modal.classList.remove('open');
+  const geoAtual = GEOMETRIAS[currentIndex];
+  if (geoAtual) {
+    atualizarCorNavegador(geoAtual.corBorda);
+    setTimeout(() => {
+      atualizarCorNavegador(geoAtual.corBorda);
+    }, 420); 
+  }
 }
 
 modalClose.addEventListener('click', closeModal);
