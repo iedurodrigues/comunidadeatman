@@ -2,7 +2,8 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no", viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#230b42" />
   <title>Geometrias Sagradas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -10,8 +11,8 @@
   
   <style>
     :root {
-      --bg-color-1: #160929;
-      --bg-color-2: #07030e;
+      --bg-color-1: #230b42;
+      --bg-color-2: #120526;
       --accent-glow: rgba(168, 85, 247, 0.35);
       --text-main: #f3f0f8;
       --text-muted: rgba(243, 240, 248, 0.65);
@@ -28,7 +29,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #050508;
+      background-color: #120526;
       color: var(--text-main);
       font-family: 'Montserrat', sans-serif;
       user-select: none;
@@ -38,7 +39,7 @@
       position: fixed;
       inset: 0;
       z-index: 0;
-      background: radial-gradient(circle at 50% 45%, var(--bg-color-1) 0%, var(--bg-color-2) 85%);
+      background: radial-gradient(circle at 50% 45%, var(--bg-color-1) 0%, var(--bg-color-2) 100%);
       transition: background 1.2s ease;
     }
 
@@ -150,27 +151,6 @@
       will-change: transform, opacity;
     }
 
-    .read-trigger {
-      position: relative;
-      z-index: 10;
-      flex-shrink: 0;
-      background: transparent;
-      border: none;
-      color: var(--text-muted);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 300;
-      letter-spacing: 0.22em;
-      text-transform: lowercase;
-      cursor: pointer;
-      padding: 10px 20px;
-      transition: all 0.4s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-    
     .slide.is-active .geometry-wrapper {
       opacity: 1;
       transform: scale(1);
@@ -240,9 +220,9 @@
     }
 
     .read-trigger {
-      position: absolute;
-      bottom: 56px;
+      position: relative;
       z-index: 10;
+      flex-shrink: 0;
       background: transparent;
       border: none;
       color: var(--text-muted);
@@ -252,7 +232,7 @@
       letter-spacing: 0.22em;
       text-transform: lowercase;
       cursor: pointer;
-      padding: 14px 24px;
+      padding: 10px 20px;
       transition: all 0.4s ease;
       display: flex;
       flex-direction: column;
@@ -517,7 +497,7 @@
         nome: 'Merkabah',
         subtitulo: 'O Veículo de Luz',
         corCentro: '#230b42',
-        corBorda: '#080212',
+        corBorda: '#120526',
         corBrilho: 'rgba(216, 180, 254, 0.85)',
         svg: `
           <svg id="svg-merkabah" class="geometry-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -570,7 +550,7 @@
         nome: 'Halo',
         subtitulo: 'A Irradiação da Centelha',
         corCentro: '#3b2e0b',
-        corBorda: '#332705',
+        corBorda: '#241b05',
         corBrilho: 'rgba(253, 224, 71, 0.55)',
         svg: `
           <svg class="geometry-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -622,7 +602,7 @@
         nome: 'Árvore da Vida',
         subtitulo: 'O Mapa da Criação Cabalística',
         corCentro: '#092d26',
-        corBorda: '#020d0a',
+        corBorda: '#051c17',
         corBrilho: 'rgba(110, 231, 183, 0.55)',
         svg: `
           <svg class="geometry-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -715,7 +695,7 @@
         nome: 'Triqueta',
         subtitulo: 'Abertura de Portais',
         corCentro: '#272a30',
-        corBorda: '#090a0c',
+        corBorda: '#14161a',
         corBrilho: 'rgba(203, 213, 225, 0.38)',
         svg: `
           <svg class="geometry-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -758,7 +738,7 @@
         nome: 'Pentagrama Invertido',
         subtitulo: 'A Descida da Luz na Matéria',
         corCentro: '#3b0912',
-        corBorda: '#0d0204',
+        corBorda: '#22050b',
         corBrilho: 'rgba(251, 113, 133, 0.85)',
         svg: `
           <svg id="svg-pentagrama" class="geometry-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -816,7 +796,7 @@
         nome: 'Lua Tríplice',
         subtitulo: 'As Três Faces do Sagrado Feminino',
         corCentro: '#0d234d',
-        corBorda: '#030917',
+        corBorda: '#07142e',
         corBrilho: 'rgba(147, 197, 253, 0.55)',
         svg: `
           <svg class="geometry-svg" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -864,6 +844,7 @@
     const btnAudioPlayer = document.getElementById('btn-audio-player');
 
     let currentIndex = 0;
+    let themeColorTimeout = null;
     let textoAtualParaLeitura = '';
     let executandoAudio = false;
     let audioPausado = false;
@@ -898,12 +879,14 @@
       document.documentElement.style.backgroundColor = corHex;
       document.body.style.backgroundColor = corHex;
 
-      document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => tag.remove());
-
-      const meta = document.createElement('meta');
-      meta.name = 'theme-color';
-      meta.content = corHex;
-      document.head.appendChild(meta);
+      clearTimeout(themeColorTimeout);
+      themeColorTimeout = setTimeout(() => {
+        document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => tag.remove());
+        const meta = document.createElement('meta');
+        meta.name = 'theme-color';
+        meta.content = corHex;
+        document.head.appendChild(meta);
+      }, 90);
     }
 
     function updateTheme(index) {
@@ -914,7 +897,7 @@
       cosmosBg.style.setProperty('--bg-color-1', geo.corCentro);
       cosmosBg.style.setProperty('--bg-color-2', geo.corBorda);
       document.documentElement.style.setProperty('--accent-glow', geo.corBrilho);
-      atualizarCorNavegador(geo.corCentro);
+      atualizarCorNavegador(geo.corBorda);
 
       slides.forEach((s, i) => s.classList.toggle('is-active', i === index));
       dots.forEach((d, i) => d.classList.toggle('active', i === index));
