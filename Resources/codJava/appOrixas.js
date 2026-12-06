@@ -2,14 +2,15 @@ let themeColorTimer = null;
 function atualizarCorNavegador(corHex) {
   document.documentElement.style.backgroundColor = corHex;
   document.body.style.backgroundColor = corHex;
-  clearTimeout(themeColorTimer);
-  themeColorTimer = setTimeout(() => {
-    document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => tag.remove());
-    const meta = document.createElement('meta');
-    meta.name = 'theme-color';
-    meta.content = corHex;
-    document.head.appendChild(meta);
-  }, 80);
+  let metaThemeColor = document.querySelector('meta[name="theme-color"]');
+  if (!metaThemeColor) {
+    metaThemeColor = document.createElement('meta');
+    metaThemeColor.setAttribute('name', 'theme-color');
+    document.head.appendChild(metaThemeColor);
+  }
+  if (metaThemeColor.getAttribute('content') !== corHex) {
+    metaThemeColor.setAttribute('content', corHex);
+  }
 }
 
 const PYRAMID_LEVELS = [
