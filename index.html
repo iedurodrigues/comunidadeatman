@@ -117,31 +117,12 @@
 		</div>
 
 		<div class="absolute bottom-8 inset-x-0 z-10 flex justify-center pointer-events-none">
-			<a href="#memorias" aria-label="Rolar para Memórias" class="coreografia-guia pointer-events-auto flex flex-col items-center gap-2 opacity-75 hover:opacity-100 transition-opacity">
+			<a href="#ayahuasca" aria-label="Rolar para Ayahuasca" class="coreografia-guia pointer-events-auto flex flex-col items-center gap-2 opacity-75 hover:opacity-100 transition-opacity">
 				<span class="text-[10px] uppercase tracking-[0.35em] text-[#E9EDC9]">Explorar</span>
 				<span class="w-[1px] h-8 bg-gradient-to-b from-[#E9EDC9] to-transparent animate-pulse"></span>
 			</a>
 		</div>
 	</section>
-
-    <section id="memorias" class="py-24 bg-[#FAEDCD]">
-        <div class="container mx-auto px-6 max-w-6xl text-center overflow-hidden oculto-scroll">
-            <h2 class="text-5xl italic text-[#2D3A27] mb-12">Memórias</h2>
-            <div class="relative w-full flex items-center group">
-                <button onclick="controlarCarrossel(-1)" aria-label="Foto anterior" class="absolute left-2 z-10 bg-[#2D3A27]/70 hover:bg-[#2D3A27] text-[#FEFAE0] w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-md transition-all select-none opacity-0 group-hover:opacity-100 focus:opacity-100">
-                    &#10094;
-                </button>
-                <div id="carousel-wrapper" class="w-full overflow-hidden relative scroll-smooth">
-                    <div id="github-gallery" class="galeria-horizontal-infinita">
-                        <p class="text-[#4A3728] italic">Carregando memórias...</p>
-                    </div>
-                </div>
-                <button onclick="controlarCarrossel(1)" aria-label="Próxima foto" class="absolute right-2 z-10 bg-[#2D3A27]/70 hover:bg-[#2D3A27] text-[#FEFAE0] w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-md transition-all select-none opacity-0 group-hover:opacity-100 focus:opacity-100">
-                    &#10095;
-                </button>
-            </div>
-        </div>
-    </section>
 
 	<section id="ayahuasca" class="banner-universo relative overflow-hidden pt-24 pb-14">
 	    <div class="banner-estrelas pointer-events-none" aria-hidden="true"></div>
@@ -183,6 +164,25 @@
             </div>
 	    </div>
 	</section>
+	
+    <section id="memorias" class="py-24 bg-[#FEFAE0]">
+        <div class="container mx-auto px-6 max-w-6xl text-center overflow-hidden oculto-scroll">
+            <h2 class="text-5xl italic text-[#2D3A27] mb-12">Memórias</h2>
+            <div class="relative w-full flex items-center group">
+                <button onclick="controlarCarrossel(-1)" aria-label="Foto anterior" class="absolute left-2 z-10 bg-[#2D3A27]/70 hover:bg-[#2D3A27] text-[#FEFAE0] w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-md transition-all select-none opacity-0 group-hover:opacity-100 focus:opacity-100">
+                    &#10094;
+                </button>
+                <div id="carousel-wrapper" class="w-full overflow-hidden relative scroll-smooth">
+                    <div id="github-gallery" class="galeria-horizontal-infinita">
+                        <p class="text-[#4A3728] italic">Carregando memórias...</p>
+                    </div>
+                </div>
+                <button onclick="controlarCarrossel(1)" aria-label="Próxima foto" class="absolute right-2 z-10 bg-[#2D3A27]/70 hover:bg-[#2D3A27] text-[#FEFAE0] w-10 h-10 rounded-full flex items-center justify-center text-lg shadow-md transition-all select-none opacity-0 group-hover:opacity-100 focus:opacity-100">
+                    &#10095;
+                </button>
+            </div>
+        </div>
+    </section>
 
 	<section id="previsoes" class="py-16 bg-[#FAEDCD]">
         <div class="max-w-6xl mx-auto px-4">
@@ -208,7 +208,28 @@
         </div>
     </section>
 
-    <section id="estudos" class="py-24 bg-[#FEFAE0]">
+    <section id="orientacoes" class="py-24 bg-[#FEFAE0]">
+        <div class="container mx-auto px-6 max-w-5xl oculto-scroll">
+            <div class="text-center mb-12 oculto-scroll">
+                <h2 class="text-5xl italic text-[#2D3A27] mb-2">Orientações</h2>
+                <p class="text-stone-600 max-w-md mx-auto mb-16">Aprenda mais sobre a Espiritualidade</p>
+            </div>          
+           <div class="grid md:grid-cols-2 gap-8 italic font-serif">
+                <div class="p-8 border-l-4 border-amber-800 bg-white/50 rounded-r-2xl hover:bg-white transition-colors duration-300">
+                    <p class="opacity-80">Cursos</p>
+                    <h4 class="text-lg mb-2">Veja conteúdos gratuitos,</h4>
+                    <a href="https://www.youtube.com/@ComunidadeAtman/courses" target="_blank" rel="noopener noreferrer" class="hover:underline">Acesse o canal.</a>
+                </div>
+                <div class="p-8 border-l-4 border-green-800 bg-white/50 rounded-r-2xl hover:bg-white transition-colors duration-300">
+                    <p class="opacity-80">Anamnese</p>
+                    <h4 class="text-lg mb-2">Antes de consagrar Ayahuasca conosco,</h4>
+                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfsiikE-qdAF7DKLkA6ZUBljmaOiCCgQYl6dgvryf_r4aEpcA/viewform?usp=share_link" target="_blank" rel="noopener noreferrer" class="hover:underline">Preencha aqui.</a>
+                </div>
+            </div>
+        </div>
+    </section>
+	
+    <section id="estudos" class="py-24 bg-[#FAEDCD]">
         <div class="max-w-6xl mx-auto px-4 oculto-scroll">
             <div class="text-center mb-12">
                 <h2 class="text-5xl italic text-[#2D3A27] mb-2">Estudos e Reflexões</h2>
@@ -228,7 +249,7 @@
         </div>
     </section>
 
-    <section id="atividades" class="py-24 bg-[#FAEDCD] text-center">
+    <section id="atividades" class="py-24 bg-[#FEFAE0] text-center">
         <div class="text-center mb-12 oculto-scroll">
             <h2 class="text-5xl italic text-[#2D3A27] mb-2">Atividades</h2>
             <p class="text-stone-600 max-w-md mx-auto">Clique no item para expandir o texto<br><small>Conheça as metodologias completas <a href="https://drive.google.com/file/d/1COvVXzl-UBGNnlsq3IGkJzwGLEZQj3B-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="hover:underline"><b>clicando aqui</b></a></small></p>
@@ -245,27 +266,6 @@
                     <summary class="text-xl mb-4 font-serif text-left cursor-pointer">No Corpo Espiritual</summary>
                     <p class="text-sm opacity-70 text-left mt-4"><b>Mesa Radiônica:</b> É possível Harmonizar as Relações, desfazendo qualquer energia adversa. Observe que serão identificados todos os empecilhos que te afastam dos seus objetivos e eles serão removidos. Esse processo envolve desde o alinhamento dos Chakras e Cromoterapia até o desfazimento de energias pesadas que fecham os caminhos.<br><br><b>Mapa Astrológico:</b> Confeccionamos seu Mapa Astral para contextualizar suas experiências de vida, analisando desde as Doze Casas até os Nodos Lunares, Quíron, Roda da Fortuna e Lilith.</p>
                 </details>
-            </div>
-        </div>
-    </section>
-
-    <section id="orientacoes" class="py-24 bg-[#FEFAE0]">
-        <div class="container mx-auto px-6 max-w-5xl oculto-scroll">
-            <div class="text-center mb-12 oculto-scroll">
-                <h2 class="text-5xl italic text-[#2D3A27] mb-2">Orientações</h2>
-                <p class="text-stone-600 max-w-md mx-auto mb-16">Aprenda mais sobre a Espiritualidade</p>
-            </div>          
-           <div class="grid md:grid-cols-2 gap-8 italic font-serif">
-                <div class="p-8 border-l-4 border-amber-800 bg-white/50 rounded-r-2xl hover:bg-white transition-colors duration-300">
-                    <p class="opacity-80">Cursos</p>
-                    <h4 class="text-lg mb-2">Veja conteúdos gratuitos,</h4>
-                    <a href="https://www.youtube.com/@ComunidadeAtman/courses" target="_blank" rel="noopener noreferrer" class="hover:underline">Acesse o canal.</a>
-                </div>
-                <div class="p-8 border-l-4 border-green-800 bg-white/50 rounded-r-2xl hover:bg-white transition-colors duration-300">
-                    <p class="opacity-80">Anamnese</p>
-                    <h4 class="text-lg mb-2">Antes de consagrar Ayahuasca conosco,</h4>
-                    <a href="https://docs.google.com/forms/d/e/1FAIpQLSfsiikE-qdAF7DKLkA6ZUBljmaOiCCgQYl6dgvryf_r4aEpcA/viewform?usp=share_link" target="_blank" rel="noopener noreferrer" class="hover:underline">Preencha aqui.</a>
-                </div>
             </div>
         </div>
     </section>
