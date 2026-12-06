@@ -791,11 +791,14 @@ function applyActiveEntity(levelIdx, entityIdx) {
     if (bgLayerA && bgLayerB) {
       const incoming = activeBgSlot === 'a' ? bgLayerB : bgLayerA;
       const outgoing = activeBgSlot === 'a' ? bgLayerA : bgLayerB;
-
+      incoming.style.zIndex = '1';
+      outgoing.style.zIndex = '0';
       incoming.style.background = entity.bgGradient;
       incoming.classList.add('is-visible');
-      outgoing.classList.remove('is-visible');
-
+      clearTimeout(state.bgCleanupTimer);
+      state.bgCleanupTimer = setTimeout(() => {
+        outgoing.classList.remove('is-visible');
+      }, 680);
       activeBgSlot = activeBgSlot === 'a' ? 'b' : 'a';
     }
     state.lastAppliedEntityId = entity.id;
