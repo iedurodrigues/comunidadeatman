@@ -403,7 +403,7 @@ function mudarPaginaEstudos(direcao) {
 }
 
 async function loadGallery() {
-    const path = 'Fotos';
+    const path = 'Resources/arqvIMG/Fotografias';
     const galleryContainer = document.getElementById('github-gallery');
 
     try {
