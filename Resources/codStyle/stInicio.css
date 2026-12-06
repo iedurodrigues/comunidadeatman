@@ -163,6 +163,28 @@ img { -webkit-user-drag: none; }
     animation: piscarEstrelas 5s ease-in-out infinite alternate;
 }
 
+.banner-dourado {
+    background:
+        radial-gradient(ellipse at 18% 35%, rgba(234, 179, 8, 0.14) 0%, transparent 60%),
+        radial-gradient(ellipse at 82% 65%, rgba(217, 119, 6, 0.12) 0%, transparent 60%),
+        linear-gradient(180deg, #FEFAE0 0%, #FAF0CA 50%, #F7E8B4 100%);
+}
+
+.banner-luzes-douradas {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(2px 2px at 10% 24%, rgba(202, 138, 4, 0.55) 50%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 22% 76%, rgba(180, 83, 9, 0.45) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 34% 18%, rgba(217, 119, 6, 0.5) 50%, transparent 100%),
+        radial-gradient(2px 2px at 46% 82%, rgba(202, 138, 4, 0.45) 50%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 61% 22%, rgba(180, 83, 9, 0.5) 50%, transparent 100%),
+        radial-gradient(1.5px 1.5px at 73% 74%, rgba(217, 119, 6, 0.45) 50%, transparent 100%),
+        radial-gradient(2px 2px at 85% 28%, rgba(202, 138, 4, 0.55) 50%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 93% 68%, rgba(180, 83, 9, 0.45) 50%, transparent 100%);
+    animation: piscarEstrelas 6s ease-in-out infinite alternate;
+}
+
 @keyframes piscarEstrelas {
     0% { opacity: 0.45; }
     100% { opacity: 0.95; }
@@ -179,7 +201,8 @@ img { -webkit-user-drag: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .banner-estrelas {
+    .banner-estrelas,
+    .banner-luzes-douradas {
         animation: none;
         opacity: 0.7;
     }
