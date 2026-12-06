@@ -461,7 +461,7 @@ function controlarCarrossel(direcao) {
 }
 
 function abrirModal(titulo, conteudoHtml) {
-    textoAtualParaLeitura = conteudoHtml;
+    textoAtualParaLeitura = `${titulo}. ${conteudoHtml}`;
     executandoAudio = false;
     document.getElementById('btn-modal-prev').classList.add('hidden');
     document.getElementById('btn-modal-next').classList.add('hidden');
