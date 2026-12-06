@@ -263,6 +263,32 @@ html, body {
   animation: modalFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+.detail-modal-overlay {
+  padding:
+    calc(2.5rem + env(safe-area-inset-top, 0px))
+    1.5rem
+    calc(2.25rem + env(safe-area-inset-bottom, 0px))
+    1.5rem;
+}
+
+.detail-modal-card {
+  max-width: 38rem;
+  max-height: 75vh;
+  max-height: 75dvh;
+}
+
+@media (min-width: 640px) {
+  .detail-modal-overlay {
+    padding: 2rem;
+  }
+
+  .detail-modal-card {
+    max-width: 42rem;
+    max-height: 82vh;
+    max-height: 82dvh;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .svg-orbit-cw, .svg-orbit-ccw, .svg-pulse {
     animation: none !important;
@@ -272,4 +298,3 @@ html, body {
     transition: none !important;
   }
 }
-```[cite: 1]
