@@ -131,7 +131,7 @@ async function carregarPrevisoes() {
     const container = document.getElementById('container-previsoes');
 
     try {
-        const res = await fetch(`Dados/previsoes.json?t=${Date.now()}`);
+        const res = await fetch(`Resources/codJson/previsoes.json?t=${Date.now()}`);
         if (!res.ok) throw new Error('Arquivo previsoes.json não encontrado');
         const dados = await res.json();
 
@@ -228,7 +228,7 @@ function abrirModalPrevisao(mesIndex, cardIndex) {
 async function carregarProfissionais() {
     const container = document.getElementById('container-profissionais');
     try {
-        const res = await fetch(`Dados/profissionais.json?t=${Date.now()}`);
+        const res = await fetch(`Resources/codJson/profissionais.json?t=${Date.now()}`);
         if (!res.ok) throw new Error('Arquivo profissionais.json não encontrado');
         profissionaisData = await res.json();
         paginaAtualProfissionais = 0;
@@ -728,7 +728,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js')
+        navigator.serviceWorker.register('Resources/codJava/sw.js')
             .then(reg => reg.update())
             .catch(err => console.error('Erro ao registrar Service Worker:', err));
     });
