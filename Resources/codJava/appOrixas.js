@@ -152,15 +152,15 @@ const PYRAMID_LEVELS = [
     fullTitle: 'Orixás Cósmicos • Absorção e Equilíbrio',
     description: 'As sete forças cósmicas que absorvem excessos, equilibram polaridades e regulam os ciclos.',
     entities: [
-      {
+{
         id: 'logunan',
         name: 'Logunan (Oiá-Tempo)',
         trono: 'Fé',
         greeting: 'Olha o Tempo, Minha Mãe!',
-        colorName: 'Prata & Cinza Cristalino',
-        bgColor: '#1b2129',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.85) 0%, rgba(226, 232, 240, 0.45) 55%, transparent 85%), linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 52%, #94A3B8 100%)',
-        isLight: true,
+        colorName: 'Prata Noturno & Grafite Cristalino',
+        bgColor: '#1B2129',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(203, 213, 225, 0.24) 0%, rgba(71, 85, 105, 0.22) 55%, transparent 85%), linear-gradient(135deg, #0D1117 0%, #1B2129 52%, #334155 100%)',
+        isLight: false,
         svgType: 'logunan',
         fundamento: 'Mãe Logunan, também reverenciada como Oiá-Tempo, atua no polo cósmico da Fé. É a senhora do tempo espiritual, dos ciclos cronológicos e do espaço infinito onde tudo se reorganiza.',
         caracteristicas: 'Imparcialidade cósmica, fluidez temporal, capacidade de acelerar ou desacelerar processos espirituais e dissolver fanatismos ou estagnações na fé.',
