@@ -265,27 +265,26 @@ html, body {
 
 .detail-modal-overlay {
   padding:
-    calc(2.5rem + env(safe-area-inset-top, 0px))
-    1.5rem
-    calc(2.25rem + env(safe-area-inset-bottom, 0px))
-    1.5rem;
+    calc(1.75rem + env(safe-area-inset-top, 0px))
+    1.125rem
+    calc(1.5rem + env(safe-area-inset-bottom, 0px))
+    1.125rem;
 }
 
 .detail-modal-card {
-  max-width: 38rem;
-  max-height: 75vh;
-  max-height: 75dvh;
+  max-width: 42rem;
+  max-height: 82vh;
+  max-height: 82dvh;
 }
 
 @media (min-width: 640px) {
   .detail-modal-overlay {
-    padding: 2rem;
+    padding: 1.75rem;
   }
 
   .detail-modal-card {
-    max-width: 42rem;
-    max-height: 82vh;
-    max-height: 82dvh;
+    max-height: 85vh;
+    max-height: 85dvh;
   }
 }
 
