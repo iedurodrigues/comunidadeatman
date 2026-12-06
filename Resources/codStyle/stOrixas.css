@@ -53,6 +53,8 @@
     opacity: 0;
     transition: opacity 0.85s ease;
     will-change: opacity;
+    transform: translateZ(0);
+    -webkit-transform: translateZ(0);
   }
 
   .bg-gradient-layer.is-visible {
