@@ -1,0 +1,1509 @@
+let themeColorTimer = null;
+function atualizarCorNavegador(corHex) {
+  document.documentElement.style.backgroundColor = corHex;
+  document.body.style.backgroundColor = corHex;
+  clearTimeout(themeColorTimer);
+  themeColorTimer = setTimeout(() => {
+    document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => tag.remove());
+    const meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    meta.content = corHex;
+    document.head.appendChild(meta);
+  }, 80);
+}
+
+const PYRAMID_LEVELS = [
+  {
+    id: 'nivel-1',
+    shortTitle: 'Ápice',
+    fullTitle: 'Ápice da Pirâmide • Irradiação Branca',
+    description: 'A fonte primordial da Criação, onde habitam os Orixás Funfuns e a Mãe Divina.',
+    entities: [
+      {
+        id: 'funfuns-mae-divina',
+        name: 'Orixás e a Mãe Divina',
+        trono: 'Criação e Ancestralidade Primordial',
+        greeting: 'Exê Babá / Saravá a Criação',
+        colorName: 'Branco Cristalino & Luz Dourada Pálida',
+        bgColor: '#F8FAFC',
+        bgGradient: 'radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.96) 0%, rgba(254, 249, 195, 0.32) 48%, transparent 82%), linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 52%, #FEF3C7 100%)',
+        isLight: true,
+        svgType: 'apex-crown',
+        fundamento: 'No ápice da pirâmide sagrada reside a irradiação pura da luz branca primordial de Olorum (Deus Supremo), manifestada através dos Orixás Funfuns (senhores do branco e da criação, como Obatalá e Oxalufã) em união eterna com a Mãe Divina, o princípio gerador e acolhedor de toda a existência.',
+        caracteristicas: 'Representam a paz absoluta, a pureza espiritual, a concepção da vida, o silêncio criador e o equilíbrio original antes de qualquer divisão. São a síntese de todas as cores e vibrações que se desdobram nos níveis inferiores da pirâmide.',
+        atuacao: 'Irradiam serenidade, harmonia cósmica, amparo maternal e paternal divino, sustentando toda a estrutura espiritual dos espaços e elevando a consciência humana rumo à luz e à caridade.',
+        elementos: 'Cor: Branco Puro • Elemento: Éter / Luz Primordial • Ponto de Força: O infinito dos céus e o altar (Congá) • Dia: Sexta-feira'
+      }
+    ]
+  },
+  {
+    id: 'nivel-2',
+    shortTitle: 'Orixás Universais',
+    fullTitle: 'Orixás Universais • Irradiação e Expansão',
+    description: 'Os sete Tronos da Criação que irradiam e expandem as qualidades divinas no cosmos.',
+    entities: [
+      {
+        id: 'oxala',
+        name: 'Oxalá',
+        trono: 'Sabedoria',
+        greeting: 'Exê Babá',
+        colorName: 'Branco Perolado & Celeste Suave',
+        bgColor: '#F1F5F9',
+        bgGradient: 'radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.95) 0%, rgba(224, 242, 254, 0.45) 55%, transparent 85%), linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 48%, #BAE6FD 100%)',
+        isLight: true,
+        svgType: 'oxala',
+        fundamento: 'Oxalá é o Trono Masculino da Fé, o grande pai da humanidade e regente da religiosidade, da paz e da congregação espiritual. Sua irradiação cristalina sustenta a crença no Criador e desperta a espiritualidade em todos os seres.',
+        caracteristicas: 'Serenidade, paciência, sabedoria ancestral, misericórdia, pureza de intenções e firmeza silenciosa. Manifesta-se tanto na jovialidade luminosa de Oxaguiã quanto na sabedoria pausada de Oxalufã.',
+        atuacao: 'Acalma mentes aflitas, fortalece a fé vacilante, promove a reconciliação, limpa energias densas com sua luz branca e guia os passos na senda do bem e da retidão.',
+        elementos: 'Cor: Branco • Ervas: Boldo (Tapete de Oxalá), manjericão branco, alecrim • Ponto de Força: Campos abertos e montes elevados • Dia: Sexta-feira'
+      },
+      {
+        id: 'oxum',
+        name: 'Oxum',
+        trono: 'Amor',
+        greeting: 'Ora Iê Iê',
+        colorName: 'Rosa Pastel & Dourado Rosé',
+        bgColor: '#FBCFE8',
+        bgGradient: 'radial-gradient(circle at 50% 35%, rgba(254, 240, 138, 0.45) 0%, rgba(251, 207, 232, 0.4) 55%, transparent 85%), linear-gradient(135deg, #FCE7F3 0%, #F9A8D4 52%, #FDE68A 100%)',
+        isLight: true,
+        svgType: 'oxum',
+        fundamento: 'Mamãe Oxum rege o Trono Feminino do Amor Divino, da união, da sensibilidade e da fertilidade espiritual e material. É a senhora das águas doces que nutrem a vida.',
+        caracteristicas: 'Doçura, acolhimento, beleza interior, diplomacia, intuição aguçada, prosperidade afetiva e delicadeza que dissolve durezas sem precisar de violência.',
+        atuacao: 'Harmoniza relacionamentos e famílias, cura feridas emocionais profundas, desperta o amor-próprio, abençoa a gestação de projetos e vidas e traz abundância.',
+        elementos: 'Cor: Rosa / Dourado • Ervas: Erva-doce, camomila, calêndula, pétalas de rosa • Ponto de Força: Cachoeiras e rios de água doce • Dia: Sábado'
+      },
+      {
+        id: 'oxossi',
+        name: 'Oxóssi',
+        trono: 'Conhecimento',
+        greeting: 'Okê Arô',
+        colorName: 'Verde Mata & Esmeralda',
+        bgColor: '#15803D',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(74, 222, 128, 0.32) 0%, rgba(21, 128, 61, 0.25) 55%, transparent 85%), linear-gradient(135deg, #064E3B 0%, #15803D 52%, #10B981 100%)',
+        isLight: false,
+        svgType: 'oxossi',
+        fundamento: 'Pai Oxóssi é o Trono Masculino do Conhecimento, o caçador de uma flecha só que busca a verdade, o aprendizado, a expansão da consciência e o sustento da vida.',
+        caracteristicas: 'Foco, precisão, curiosidade intelectual, agilidade, fartura, conexão profunda com a natureza e respeito às ervas sagradas.',
+        atuacao: 'Abre caminhos para os estudos, inspira pesquisadores e buscadores da verdade, traz fartura para o lar e ensina o poder curativo das folhas e matas.',
+        elementos: 'Cor: Verde • Ervas: Jurema, samambaia, guiné, eucalipto, abre-caminho • Ponto de Força: Matas e florestas virgens • Dia: Quinta-feira'
+      },
+      {
+        id: 'xango',
+        name: 'Xangô',
+        trono: 'Justiça',
+        greeting: 'Kaô Kabecilê',
+        colorName: 'Marrom Terra, Cobre & Âmbar',
+        bgColor: '#78350F',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(245, 158, 11, 0.32) 0%, rgba(146, 64, 14, 0.25) 55%, transparent 85%), linear-gradient(135deg, #451A03 0%, #78350F 52%, #B45309 100%)',
+        isLight: false,
+        svgType: 'xango',
+        fundamento: 'Pai Xangô é o Trono Masculino da Justiça Divina, da razão, do equilíbrio cármico e da retidão moral. Com seu machado de dois gumes (Oxê), pesa cada ato com imparcialidade.',
+        caracteristicas: 'Nobreza, liderança justa, discernimento, senso de responsabilidade, coragem diante da verdade e estabilidade inabalável como as pedreiras.',
+        atuacao: 'Equilibra situações injustas, traz clareza para decisões difíceis, cobra responsabilidade espiritual e sustenta quem age com honestidade e honra.',
+        elementos: 'Cor: Marrom • Ervas: Levante, quebra-pedra, folha da fortuna, manjericão roxo • Ponto de Força: Pedreiras e montanhas • Dia: Quarta-feira'
+      },
+      {
+        id: 'ogum',
+        name: 'Ogum',
+        trono: 'Lei',
+        greeting: 'Ogunhê',
+        colorName: 'Azul Royal & Índigo',
+        bgColor: '#1D4ED8',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(96, 165, 250, 0.34) 0%, rgba(29, 78, 216, 0.25) 55%, transparent 85%), linear-gradient(135deg, #1E1B4B 0%, #1D4ED8 52%, #2563EB 100%)',
+        isLight: false,
+        svgType: 'ogum',
+        fundamento: 'Pai Ogum é o Trono Masculino da Lei Divina, o comandante das milícias celestes que ordena os caminhos, protege os justos e corta as demandas contrárias à ordem cósmica.',
+        caracteristicas: 'Determinação, coragem, retidão, espírito desbravador, disciplina, lealdade e iniciativa para vencer obstáculos.',
+        atuacao: 'Abre estradas fechadas, defende contra ataques espirituais, impulsiona o trabalho e a conquista de objetivos e mantém a ordem dentro e fora dos espaços.',
+        elementos: 'Cor: Azul Royal / Vermelho • Ervas: Espada-de-São-Jorge, aroeira, vence-demanda, carqueja • Ponto de Força: Estradas, caminhos e campos abertos • Dia: Terça-feira'
+      },
+      {
+        id: 'obaluae',
+        name: 'Obaluaê',
+        trono: 'Evolução',
+        greeting: 'Atotô',
+        colorName: 'Violeta & Ametista Profundo',
+        bgColor: '#7C3AED',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(192, 132, 252, 0.34) 0%, rgba(109, 40, 217, 0.25) 55%, transparent 85%), linear-gradient(135deg, #2E1065 0%, #6D28D9 52%, #8B5CF6 100%)',
+        isLight: false,
+        svgType: 'obaluae',
+        fundamento: 'Pai Obaluaê é o Trono Masculino da Evolução e da Transmutação, o senhor da passagem entre planos, da cura profunda do corpo e do espírito e do amadurecimento da alma.',
+        caracteristicas: 'Sabedoria silenciosa, compaixão pelo sofrimento humano, resiliência, profundidade espiritual e poder de transformar dor em aprendizado.',
+        atuacao: 'Auxilia na cura de enfermidades físicas e espirituais, transmuta cargas densas, ampara os espíritos em transição e guia o crescimento evolutivo.',
+        elementos: 'Cor: Violeta / Branco e Preto • Ervas: Sabugueiro, erva-de-bicho, velame, barbatimão • Ponto de Força: Cruzeiro das almas e terra úmida • Dia: Segunda-feira'
+      },
+      {
+        id: 'iemanja',
+        name: 'Iemanjá',
+        trono: 'Geração',
+        greeting: 'Adoci Yabá',
+        colorName: 'Azul Bebê & Água-Marinha Claro',
+        bgColor: '#7DD3FC',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.72) 0%, rgba(165, 243, 252, 0.45) 55%, transparent 85%), linear-gradient(135deg, #E0F2FE 0%, #7DD3FC 52%, #67E8F9 100%)',
+        isLight: true,
+        svgType: 'iemanja',
+        fundamento: 'Mãe Iemanjá é o Trono Feminino da Geração da Vida e da Criatividade Divina. Rainha do mar, simboliza o útero universal onde todas as formas de existência são geradas e acalentadas.',
+        caracteristicas: 'Maternidade universal, generosidade, amplitude emocional, proteção familiar, criatividade fecunda e movimento constante como as ondas do oceano.',
+        atuacao: 'Protege os lares e as famílias, estimula a criatividade e a geração de novos ciclos, lava as angústias emocionais e fortalece a autoestima.',
+        elementos: 'Cor: Azul Bebê / Cristal • Ervas: Alfazema, pata-de-vaca, lágrima-de-Nossa-Senhora, rosas brancas • Ponto de Força: Praias e águas do mar • Dia: Sábado'
+      }
+    ]
+  },
+  {
+    id: 'nivel-3',
+    shortTitle: 'Orixás Cósmicos',
+    fullTitle: 'Orixás Cósmicos • Absorção e Equilíbrio',
+    description: 'As sete forças cósmicas que absorvem excessos, equilibram polaridades e regulam os ciclos.',
+    entities: [
+      {
+        id: 'logunan',
+        name: 'Logunan (Oiá-Tempo)',
+        trono: 'Fé',
+        greeting: 'Olha o Tempo, Minha Mãe!',
+        colorName: 'Prata & Cinza Cristalino',
+        bgColor: '#CBD5E1',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.85) 0%, rgba(226, 232, 240, 0.45) 55%, transparent 85%), linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 52%, #94A3B8 100%)',
+        isLight: true,
+        svgType: 'logunan',
+        fundamento: 'Mãe Logunan, também reverenciada como Oiá-Tempo, atua no polo cósmico da Fé. É a senhora do tempo espiritual, dos ciclos cronológicos e do espaço infinito onde tudo se reorganiza.',
+        caracteristicas: 'Imparcialidade cósmica, fluidez temporal, capacidade de acelerar ou desacelerar processos espirituais e dissolver fanatismos ou estagnações na fé.',
+        atuacao: 'Coloca cada acontecimento em seu devido tempo, recolhe energias desequilibradas do campo mental e renova o sentido espiritual da existência.',
+        elementos: 'Cor: Prata / Branco Cristal • Ervas: Cipó-mil-homens, eucalipto prateado, sálvia • Ponto de Força: Campos abertos sob o céu e o vento do tempo • Dia: Sexta-feira'
+      },
+      {
+        id: 'oxumare',
+        name: 'Oxumaré',
+        trono: 'Conciliação',
+        greeting: 'Arroboboi',
+        colorName: 'Azul Celeste & Turquesa Irisado',
+        bgColor: '#0284C7',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(103, 232, 249, 0.42) 0%, rgba(14, 165, 233, 0.25) 55%, transparent 85%), linear-gradient(135deg, #0369A1 0%, #0EA5E9 52%, #14B8A6 100%)',
+        isLight: false,
+        svgType: 'oxumare',
+        fundamento: 'Pai Oxumaré atua no polo cósmico do Amor e da Renovação Contínua. Simbolizado pelo arco-íris e pela serpente sagrada, liga o céu à terra e promove a fluidez constante da vida.',
+        caracteristicas: 'Dinamismo, transformação constante, alegria renovadora, prosperidade circulante, flexibilidade diante das mudanças e harmonia entre opostos.',
+        atuacao: 'Dilui bloqueios afetivos e emocionais, renova energias estagnadas, favorece mudanças positivas e traz movimento próspero para a vida.',
+        elementos: 'Cor: Azul Celeste / Arco-Íris • Ervas: Erva-de-Santa-Luzia, folha-da-costa, girassol • Ponto de Força: Encontro das águas com o céu e cachoeiras • Dia: Terça-feira / Sábado'
+      },
+      {
+        id: 'oba',
+        name: 'Obá',
+        trono: 'Assimilação',
+        greeting: 'Akirô Obá Iê',
+        colorName: 'Magenta & Fúcsia Vibrante',
+        bgColor: '#C026D3',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(244, 114, 182, 0.36) 0%, rgba(192, 38, 211, 0.25) 55%, transparent 85%), linear-gradient(135deg, #701A75 0%, #C026D3 52%, #EC4899 100%)',
+        isLight: false,
+        svgType: 'oba',
+        fundamento: 'Mãe Obá é o Trono Feminino Cósmico do Conhecimento, a senhora da terra firme, da concentração mental e do saber que fixa, estrutura e consolida o aprendizado.',
+        caracteristicas: 'Firmeza de propósito, determinação guerreira, foco absoluto, lealdade, senso prático e capacidade de transformar teoria em realização concreta.',
+        atuacao: 'Combate a dispersão mental, fortalece a concentração nos estudos e no trabalho, estabiliza emoções turbulentas e ensina o valor do esforço digno.',
+        elementos: 'Cor: Magenta / Terracota • Ervas: Folha de manga, catinga-de-mulata, manjerona • Ponto de Força: Matas fechadas e terra firme • Dia: Quarta-feira'
+      },
+      {
+        id: 'egunita',
+        name: 'Egunitá',
+        trono: 'Ponderação',
+        greeting: 'Kaliê',
+        colorName: 'Laranja Fogo & Terracota Solar',
+        bgColor: '#EA580C',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(253, 186, 116, 0.38) 0%, rgba(234, 88, 12, 0.25) 55%, transparent 85%), linear-gradient(135deg, #7C2D12 0%, #EA580C 52%, #F59E0B 100%)',
+        isLight: false,
+        svgType: 'egunita',
+        fundamento: 'Mãe Egunitá é o Trono Feminino Cósmico da Justiça, senhora do fogo purificador cósmico que consome os desequilíbrios, o orgulho e as injustiças ocultas.',
+        caracteristicas: 'Intensidade luminosa, coragem purificadora, clareza moral, ardor pela verdade e força transformadora que não admite meias-verdades.',
+        atuacao: 'Purifica ambientes e campos áuricos carregados, desfaz injustiças ocultas, reequilibra excessos emocionais e desperta a dignidade espiritual.',
+        elementos: 'Cor: Laranja / Dourado Flamejante • Ervas: Pitangueira, calêndula, casca de laranja, cravo • Ponto de Força: Pedreiras sob o sol e fogueiras sagradas • Dia: Quarta-feira'
+      },
+      {
+        id: 'iansa',
+        name: 'Iansã',
+        trono: 'Direção',
+        greeting: 'Eparrey',
+        colorName: 'Amarelo Solar & Ouro Luminoso',
+        bgColor: '#FACC15',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(254, 249, 195, 0.85) 0%, rgba(253, 224, 71, 0.45) 55%, transparent 85%), linear-gradient(135deg, #FEF08A 0%, #FACC15 52%, #F59E0B 100%)',
+        isLight: true,
+        svgType: 'iansa',
+        fundamento: 'Mãe Iansã (Oyá) é o Trono Feminino Cósmico da Lei, senhora dos ventos, dos raios e das tempestades que movimentam o ar parado e direcionam os espíritos na lei divina.',
+        caracteristicas: 'Coragem destemida, autenticidade, agilidade mental, independência, paixão pela liberdade e poder de varrer qualquer estagnação.',
+        atuacao: 'Direciona espíritos desorientados para a luz, dissipa miasmas e energias pesadas com seus ventos, traz coragem para decisões rápidas e protege os caminhos.',
+        elementos: 'Cor: Amarelo Ouro / Coral • Ervas: Espada-de-Santa-Bárbara, bambu, para-raio, folha de louro • Ponto de Força: Campos abertos, ventanias e bambuzais • Dia: Quarta-feira'
+      },
+      {
+        id: 'nana',
+        name: 'Nanã Buruquê',
+        trono: 'Decantação',
+        greeting: 'Saluba Nanã',
+        colorName: 'Lilás & Lavanda Mística',
+        bgColor: '#9333EA',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(233, 213, 255, 0.36) 0%, rgba(168, 85, 247, 0.25) 55%, transparent 85%), linear-gradient(135deg, #4C1D95 0%, #9333EA 52%, #C084FC 100%)',
+        isLight: false,
+        svgType: 'nana',
+        fundamento: 'Mãe Nanã Buruquê é o Trono Feminino Cósmico da Evolução, a mais antiga das Yabás, senhora da lama primordial de onde se molda a vida e das águas paradas da sabedoria.',
+        caracteristicas: 'Paciência milenar, serenidade profunda, maturidade emocional, acolhimento ancestral, decantação de mágoas e sabedoria que transcende o tempo.',
+        atuacao: 'Decanta traumas e dores antigas da alma, prepara o espírito para novos renascimentos e ciclos evolutivos e traz paz aos idosos e aos que buscam sabedoria.',
+        elementos: 'Cor: Lilás • Ervas: Quaresmeira, alfazema, cipreste, erva-cidreira • Ponto de Força: Lagos serenos, mangues e encontros da água com a terra • Dia: Segunda-feira / Sábado'
+      },
+      {
+        id: 'omolu',
+        name: 'Omolu',
+        trono: 'Transformação',
+        greeting: 'Atotô',
+        colorName: 'Roxo Profundo & Obsidiana Violeta',
+        bgColor: '#581C87',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(168, 85, 247, 0.30) 0%, rgba(88, 28, 135, 0.25) 55%, transparent 85%), linear-gradient(135deg, #1E1035 0%, #4C1D95 52%, #6B21A8 100%)',
+        isLight: false,
+        svgType: 'omolu',
+        fundamento: 'Pai Omolu atua no polo cósmico da Geração e da Sustentação da Vida. Senhor da terra profunda e do mistério da morte e do renascimento, guarda o portal entre o plano físico e o espiritual.',
+        caracteristicas: 'Seriedade sagrada, rigor amoroso, proteção contra pestes espirituais, estabilidade telúrica e profundo respeito pelas leis da encarnação e desencarnação.',
+        atuacao: 'Protege o corpo físico e o perispírito, estabiliza a saúde energética, guarda os campos santos e sustenta a passagem digna das almas.',
+        elementos: 'Cor: Roxo / Preto e Branco • Ervas: Mamona, canela-de-velho, picão-preto, manjericão roxo • Ponto de Força: Terra profunda e calunga • Dia: Segunda-feira'
+      }
+    ]
+  },
+  {
+    id: 'nivel-4',
+    shortTitle: 'Linhas e Guardiões',
+    fullTitle: 'Base da Pirâmide • Linhas de Trabalho e Guardiões',
+    description: 'Os guias espirituais e guardiões que atuam diretamente na caridade, no aconselhamento e na proteção.',
+    entities: [
+      {
+        id: 'caboclos',
+        name: 'Caboclos',
+        trono: 'Matas',
+        greeting: 'Okê Caboclo!',
+        colorName: 'Verde Folha & Musgo',
+        bgColor: '#15803D',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(134, 239, 172, 0.30) 0%, rgba(22, 101, 52, 0.25) 55%, transparent 85%), linear-gradient(135deg, #052E16 0%, #166534 52%, #22C55E 100%)',
+        isLight: false,
+        svgType: 'caboclo',
+        fundamento: 'Os Caboclos são espíritos de elevada luz ligados à irradiação de Oxóssi e Ogum, trazendo a sabedoria ancestral dos povos originários das matas e a força pura da natureza.',
+        caracteristicas: 'Altivez, franqueza, simplicidade, conexão com os elementos naturais, firmeza moral e profundo domínio sobre o poder medicinal e energético das ervas.',
+        atuacao: 'Realizam passes de limpeza profunda, receitam banhos e chás de ervas, orientam com palavras diretas e elevam o padrão vibratório dos consulentes.',
+        elementos: 'Cor: Verde Mata • Elementos: Penas, arco e flecha simbólicos, ervas frescas, água de fonte • Ponto de Força: Matas e cachoeiras'
+      },
+      {
+        id: 'pretos-velhos',
+        name: 'Pretos-Velhos',
+        trono: 'Humildade',
+        greeting: 'Adorei as Almas!',
+        colorName: 'Marrom Café & Branco Névoa',
+        bgColor: '#334155',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(226, 232, 240, 0.26) 0%, rgba(71, 85, 105, 0.25) 55%, transparent 85%), linear-gradient(135deg, #1E293B 0%, #3E2723 52%, #64748B 100%)',
+        isLight: false,
+        svgType: 'pretos-velhos',
+        fundamento: 'Os Pretos-Velhos e Pretas-Velhas manifestam-se sob a irradiação de Obaluaê, Nanã e Oxalá, representando o triunfo do amor, do perdão e da fé sobre qualquer dor do passado.',
+        caracteristicas: 'Humildade genuína, paciência infinita, escuta acolhedora, sabedoria prática de vida, mansidão e força silenciosa na oração.',
+        atuacao: 'Aconselham corações aflitos, desmancham demandas com benzimentos, arruda e guiné, trazem consolo familiar e ensinam a resiliência espiritual.',
+        elementos: 'Cor: Preto e Branco / Cinza • Elementos: Terço, cachimbo, café sem açúcar, arruda, guiné • Ponto de Força: Cruzeiro das almas e banquinho de trabalho'
+      },
+      {
+        id: 'criancas-eres',
+        name: 'Crianças (Erês / Ibejada)',
+        trono: 'Pureza e Renovação',
+        greeting: 'Oni Beijada!',
+        colorName: 'Rosa Doce & Azul Céu Suave',
+        bgColor: '#F9A8D4',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.80) 0%, rgba(244, 114, 182, 0.35) 55%, transparent 85%), linear-gradient(135deg, #FCE7F3 0%, #F9A8D4 50%, #BAE6FD 100%)',
+        isLight: true,
+        svgType: 'eres',
+        fundamento: 'A Linha das Crianças (Ibejada e Erês) vibra na irradiação da pureza de Oxalá, Oxum e Iemanjá, trazendo a alegria inocente que renova e desarma as defesas do ego.',
+        caracteristicas: 'Espontaneidade, verdade sincera, alegria contagiante, leveza de espírito, criatividade e ausência de rancor.',
+        atuacao: 'Limpam tristezas profundas e depressões espirituais, renovam a esperança, protegem a infância e restauram a leveza dentro dos lares.',
+        elementos: 'Cor: Rosa e Azul Claro • Elementos: Flores, frutas doces, água cristalina, fitas coloridas • Ponto de Força: Jardins, praças e beira de rios'
+      },
+      {
+        id: 'boiadeiros',
+        name: 'Boiadeiros',
+        trono: 'Força e Descarrego',
+        greeting: 'Xetruá!',
+        colorName: 'Couro & Ocre Dourado',
+        bgColor: '#92400E',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(251, 191, 36, 0.32) 0%, rgba(146, 64, 14, 0.25) 55%, transparent 85%), linear-gradient(135deg, #451A03 0%, #92400E 52%, #D97706 100%)',
+        isLight: false,
+        svgType: 'boiadeiros',
+        fundamento: 'Os Boiadeiros trabalham na irradiação de Ogum, Xangô e Iansã, simbolizando os trabalhadores incansáveis do sertão que conduzem e organizam as energias dispersas.',
+        caracteristicas: 'Determinação, coragem, bom humor rústico, senso de dever, lealdade e força para tocar adiante quem está paralisado.',
+        atuacao: 'Fazem grandes descarregos energéticos com seu laço simbólico, recolhem espíritos perdidos, rompem bloqueios materiais e trazem ânimo para o trabalho.',
+        elementos: 'Cor: Ocre / Couro • Elementos: Chapéu de couro, laço simbólico, pemba, ervas do cerrado • Ponto de Força: Campos abertos e estradas de terra'
+      },
+      {
+        id: 'baianos',
+        name: 'Baianos',
+        trono: 'Alegria e Quebra de Demandas',
+        greeting: 'Salve a Bahia!',
+        colorName: 'Amarelo Ouro & Terracota',
+        bgColor: '#D97706',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(253, 224, 71, 0.38) 0%, rgba(217, 119, 6, 0.25) 55%, transparent 85%), linear-gradient(135deg, #78350F 0%, #D97706 52%, #F59E0B 100%)',
+        isLight: false,
+        svgType: 'baianos',
+        fundamento: 'O Povo Baiano atua sob a vibração de Iansã, Xangô e Oxalá, trazendo a sabedoria popular, a fé inabalável e a alegria vibrante que quebra qualquer negatividade.',
+        caracteristicas: 'Otimismo contagiante, jogo de cintura diante das adversidades, franqueza bem-humorada, hospitalidade e firmeza espiritual.',
+        atuacao: 'Desfazem trabalhos negativos e inveja com rapidez, levantam o astral de pessoas desanimadas, abrem caminhos profissionais e harmonizam ambientes.',
+        elementos: 'Cor: Amarelo Ouro / Branco • Elementos: Coco, água de coco, fitas do Bonfim, pimenta-da-costa • Ponto de Força: Encruzilhadas abertas e praças'
+      },
+      {
+        id: 'marinheiros',
+        name: 'Marinheiros',
+        trono: 'Equilíbrio das Águas e do Ar',
+        greeting: 'Salve a Marujada!',
+        colorName: 'Azul Marinho & Turquesa Oceano',
+        bgColor: '#1E3A8A',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(56, 189, 248, 0.34) 0%, rgba(30, 58, 138, 0.25) 55%, transparent 85%), linear-gradient(135deg, #0F172A 0%, #1E3A8A 52%, #0284C7 100%)',
+        isLight: false,
+        svgType: 'marinheiros',
+        fundamento: 'Os Marinheiros trabalham sob a irradiação de Iemanjá e Oxum, simbolizando aqueles que atravessaram tempestades nos mares da vida e aprenderam a manter o rumo firme.',
+        caracteristicas: 'Equilíbrio emocional em meio às ondas da vida, camaradagem, simplicidade, sinceridade e capacidade de navegar por situações turbulentas.',
+        atuacao: 'Acalmam tempestades emocionais e familiares, levam embora cargas negativas para o fundo do mar e orientam quem se sente sem bússola na vida.',
+        elementos: 'Cor: Azul Marinho e Branco • Elementos: Âncora simbólica, água do mar, conchas, alfazema • Ponto de Força: Praias, cais e ondas do mar'
+      },
+      {
+        id: 'ciganos',
+        name: 'Ciganos',
+        trono: 'Prosperidade e Caminhos',
+        greeting: 'Optchá!',
+        colorName: 'Carmesim, Dourado & Violeta',
+        bgColor: '#B91C1C',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(251, 191, 36, 0.34) 0%, rgba(185, 28, 28, 0.25) 55%, transparent 85%), linear-gradient(135deg, #4C1D95 0%, #B91C1C 52%, #D97706 100%)',
+        isLight: false,
+        svgType: 'ciganos',
+        fundamento: 'O Povo Cigano vibra na liberdade dos ventos de Iansã, na abundância de Oxum e no movimento de Oxumaré, celebrando a vida, a arte, a intuição e a fraternidade universal.',
+        caracteristicas: 'Liberdade de espírito, intuição aguçada, alegria celebrativa, desapego do supérfluo, generosidade e respeito à natureza.',
+        atuacao: 'Destravam caminhos financeiros e profissionais, despertam a intuição e a alegria de viver, harmonizam o amor e ensinam a prosperar com gratidão.',
+        elementos: 'Cor: Multicolorido / Rubi e Dourado • Elementos: Taça com água, frutas, moedas, incensos, lenços • Ponto de Força: Estradas abertas, campos e fogueiras'
+      },
+      {
+        id: 'malandros',
+        name: 'Malandros',
+        trono: 'Proteção das Ruas e Diplomacia',
+        greeting: 'Salve a Malandragem!',
+        colorName: 'Vermelho Rubi, Branco & Preto Suave',
+        bgColor: '#991B1B',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(248, 250, 252, 0.24) 0%, rgba(153, 27, 27, 0.25) 55%, transparent 85%), linear-gradient(135deg, #18181B 0%, #991B1B 54%, #DC2626 100%)',
+        isLight: false,
+        svgType: 'malandros',
+        fundamento: 'Liderados por Seu Zé Pelintra, os Malandros atuam na transição entre a direita e a esquerda da Umbanda, conhecendo profundamente a alma humana, as ruas e os desafios sociais.',
+        caracteristicas: 'Diplomacia, inteligência estratégica, elegância, compaixão pelos marginalizados, sagacidade contra armadilhas e senso de justiça prática.',
+        atuacao: 'Protegem nas ruas e viagens, livram de ciladas, golpes e más companhias, ajudam em causas difíceis e ensinam a caminhar com sabedoria e respeito.',
+        elementos: 'Cor: Branco e Vermelho • Elementos: Chapéu panamá, terno branco, gravata vermelha, cravo branco • Ponto de Força: Encruzilhadas, subidas de morro e ruas'
+      },
+      {
+        id: 'exus',
+        name: 'Exus',
+        trono: 'Caminhos da Lei',
+        greeting: 'Laroyê Exu! Exu é Mojubá!',
+        colorName: 'Preto Carvão & Vermelho Escarlate',
+        bgColor: '#7F1D1D',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(239, 68, 68, 0.30) 0%, rgba(127, 29, 29, 0.25) 55%, transparent 85%), linear-gradient(135deg, #09090B 0%, #450A0A 48%, #991B1B 100%)',
+        isLight: false,
+        svgType: 'exus',
+        fundamento: 'Na Umbanda, os Exus são guardiões executores da Lei Divina sob o comando de Ogum e Xangô. Atuam nas zonas mais densas para proteger os espaços e manter a ordem cósmica.',
+        caracteristicas: 'Vigilância incansável, objetividade, lealdade, coragem diante das trevas, dinamismo comunicador e rigor na aplicação da lei de causa e efeito.',
+        atuacao: 'Guardam as porteiras espirituais, desmancham magias negativas e demandas, abrem caminhos obstruídos e protegem os trabalhadores do bem. Sua guarnição vai desde as dimensões sutis até a própria matéria, onde Exu garante que seu tutelado nunca se esqueça de honrar o corpo físico que habita.',
+        elementos: 'Cor: Vermelho e Preto • Elementos: Tridente masculino simbólico, pemba, vela bicolor, marafo ritualístico • Ponto de Força: Encruzilhadas em cruz e porteiras'
+      },
+      {
+        id: 'pombagiras',
+        name: 'Pombagiras',
+        trono: 'Guardiãs do Amor-Próprio',
+        greeting: 'Laroyê Pombagira!',
+        colorName: 'Carmesim, Rosa Escuro & Dourado',
+        bgColor: '#881337',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(251, 113, 133, 0.32) 0%, rgba(136, 19, 55, 0.25) 55%, transparent 85%), linear-gradient(135deg, #1F0710 0%, #881337 52%, #BE123C 100%)',
+        isLight: false,
+        svgType: 'pombagiras',
+        fundamento: 'As Pombagiras são guardiãs femininas da Lei e da Transmutação emocional, atuando na irradiação cósmica para dissolver paixões destrutivas, carências e amarras afetivas.',
+        caracteristicas: 'Força feminina, autenticidade, magnetismo, empoderamento consciente, clareza emocional e coragem para romper ciclos tóxicos.',
+        atuacao: 'Trabalham diretamente no Chakra Plexo Solar, restaurando a autoestima e o amor-próprio, cortando demandas afetivas e obsessões emocionais, protegendo o feminino e ensinando o equilíbrio nos relacionamentos.',
+        elementos: 'Cor: Vermelho Carmim / Preto e Dourado • Elementos: Rosa vermelha, taça, tridente curvo simbólico, perfume • Ponto de Força: Encruzilhadas em T e jardins noturnos'
+      },
+      {
+        id: 'exus-mirins',
+        name: 'Exus Mirins',
+        trono: 'Agilidade e Desmanche',
+        greeting: 'Laroyê Exu Mirim!',
+        colorName: 'Preto, Roxo Elétrico & Vermelho',
+        bgColor: '#3B0764',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(168, 85, 247, 0.34) 0%, rgba(59, 7, 100, 0.25) 55%, transparent 85%), linear-gradient(135deg, #09090B 0%, #3B0764 52%, #7F1D1D 100%)',
+        isLight: false,
+        svgType: 'exus-mirins',
+        fundamento: 'Os Exus Mirins são guardiões sutis e ágeis da esquerda umbandista que atuam nas camadas mais ocultas e inconscientes, desfazendo nós energéticos escondidos.',
+        caracteristicas: 'Rapidez impressionante, perspicácia, irreverência bem-intencionada, capacidade de enxergar o que está oculto e leveza transformadora.',
+        atuacao: 'Cortam larvas astrais, pensamentos obsessivos, medos ocultos e armadilhas sutis que passam despercebidas, trazendo alívio imediato e proteção.',
+        elementos: 'Cor: Roxo / Preto e Vermelho • Elementos: Pião simbólico, pembas coloridas, velas bicolores • Ponto de Força: Encruzilhadas, becos e trilhas'
+      }
+    ]
+  }
+];
+
+function createSacredSVG(type) {
+  const commonWrapperStart = `<svg class="sacred-symbol-svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">`;
+  const commonWrapperEnd = `</svg>`;
+
+  const shapes = {
+    'apex-crown': `
+      <circle cx="100" cy="100" r="82" stroke-width="1" stroke-dasharray="3 5" class="svg-orbit-cw" opacity="0.65"/>
+      <circle cx="100" cy="100" r="64" stroke-width="1.4" opacity="0.85"/>
+      <polygon points="100,24 166,138 34,138" stroke-width="1.6" stroke-linejoin="round" class="svg-pulse"/>
+      <polygon points="100,176 166,62 34,62" stroke-width="1.2" stroke-linejoin="round" opacity="0.55"/>
+      <circle cx="100" cy="100" r="18" stroke-width="1.8"/>
+      <circle cx="100" cy="100" r="4" fill="currentColor"/>
+    `,
+    'oxala': `
+      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="6 4" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="100" r="60" stroke-width="1.6"/>
+      <path d="M100 30 V170 M30 100 H170" stroke-width="1.3" opacity="0.55"/>
+      <path d="M76 58 C76 42, 124 42, 124 58 C124 74, 100 78, 100 94 V156" stroke-width="2.2" stroke-linecap="round" class="svg-pulse"/>
+      <circle cx="100" cy="56" r="6" stroke-width="1.8"/>
+    `,
+    'oxum': `
+      <circle cx="100" cy="100" r="80" stroke-width="1" stroke-dasharray="4 4" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="84" r="42" stroke-width="2.2" class="svg-pulse"/>
+      <circle cx="100" cy="84" r="30" stroke-width="1.2" opacity="0.7"/>
+      <path d="M100 126 V168 M86 150 H114" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M58 142 Q80 132 100 142 T142 142" stroke-width="1.4" opacity="0.75"/>
+    `,
+    'oxossi': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="2 5" class="svg-orbit-cw" opacity="0.6"/>
+      <path d="M56 144 C44 96, 96 44, 144 56" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="56" y1="144" x2="144" y2="56" stroke-width="1.1" opacity="0.65"/>
+      <line x1="48" y1="152" x2="152" y2="48" stroke-width="2.2" stroke-linecap="round" class="svg-pulse"/>
+      <polyline points="134,48 152,48 152,66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    `,
+    'xango': `
+      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="8 4" class="svg-orbit-cw" opacity="0.55"/>
+      <line x1="100" y1="34" x2="100" y2="168" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M100 58 C74 44, 52 52, 48 74 C52 96, 74 104, 100 90" stroke-width="2.2" stroke-linejoin="round" class="svg-pulse"/>
+      <path d="M100 58 C126 44, 148 52, 152 74 C148 96, 126 104, 100 90" stroke-width="2.2" stroke-linejoin="round" class="svg-pulse"/>
+      <polygon points="100,124 122,158 78,158" stroke-width="1.5" opacity="0.7"/>
+    `,
+    'ogum': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="5 5" class="svg-orbit-cw" opacity="0.6"/>
+      <polygon points="100,28 110,126 100,136 90,126" stroke-width="2" stroke-linejoin="round" class="svg-pulse"/>
+      <line x1="68" y1="126" x2="132" y2="126" stroke-width="2.4" stroke-linecap="round"/>
+      <line x1="100" y1="136" x2="100" y2="168" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="100" cy="171" r="4" fill="currentColor"/>
+    `,
+    'obaluae': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="3 4" class="svg-orbit-cw" opacity="0.65"/>
+      <line x1="100" y1="32" x2="100" y2="168" stroke-width="2" stroke-linecap="round"/>
+      <line x1="64" y1="68" x2="136" y2="68" stroke-width="2" stroke-linecap="round"/>
+      <path d="M74 44 L100 132 L126 44" stroke-width="1.5" opacity="0.75" class="svg-pulse"/>
+      <path d="M84 54 L100 116 L116 54" stroke-width="1.3" opacity="0.6"/>
+    `,
+    'iemanja': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="4 6" class="svg-orbit-cw" opacity="0.6"/>
+      <path d="M122 48 A52 52 0 1 0 122 152 A40 40 0 1 1 122 48 Z" stroke-width="2" class="svg-pulse"/>
+      <path d="M44 114 Q72 100 100 114 T156 114" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M52 132 Q76 120 100 132 T148 132" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>
+    `,
+    'logunan': `
+      <circle cx="100" cy="100" r="80" stroke-width="1.4" stroke-dasharray="10 4 2 4" class="svg-orbit-cw"/>
+      <circle cx="100" cy="100" r="56" stroke-width="1.2" stroke-dasharray="3 5" class="svg-orbit-ccw"/>
+      <polygon points="100,48 134,100 100,152 66,100" stroke-width="1.8" class="svg-pulse"/>
+      <line x1="66" y1="100" x2="134" y2="100" stroke-width="1.4"/>
+      <circle cx="100" cy="100" r="6" fill="currentColor"/>
+    `,
+    'oxumare': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="4 4" class="svg-orbit-cw" opacity="0.6"/>
+      <path d="M44 128 A56 56 0 0 1 156 128" stroke-width="2.2" stroke-linecap="round" class="svg-pulse"/>
+      <path d="M58 128 A42 42 0 0 1 142 128" stroke-width="1.7" stroke-linecap="round" opacity="0.8"/>
+      <path d="M72 128 A28 28 0 0 1 128 128" stroke-width="1.4" stroke-linecap="round" opacity="0.6"/>
+      <path d="M62 146 Q82 136 100 146 T138 146" stroke-width="1.8" stroke-linecap="round"/>
+    `,
+    'oba': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="6 4" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="100" r="54" stroke-width="2" class="svg-pulse"/>
+      <polygon points="100,56 138,124 62,124" stroke-width="1.8" stroke-linejoin="round"/>
+      <line x1="100" y1="36" x2="100" y2="164" stroke-width="1.6"/>
+    `,
+    'egunita': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="3 5" class="svg-orbit-cw" opacity="0.6"/>
+      <path d="M100 34 C128 68, 142 94, 142 118 A42 42 0 0 1 58 118 C58 94, 72 68, 100 34 Z" stroke-width="2.1" class="svg-pulse"/>
+      <path d="M100 72 C114 92, 120 106, 120 118 A20 20 0 0 1 80 118 C80 106, 86 92, 100 72 Z" stroke-width="1.5" opacity="0.8"/>
+    `,
+    'iansa': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="8 4" class="svg-orbit-cw" opacity="0.65"/>
+      <polyline points="112,34 78,98 110,98 84,166" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="svg-pulse"/>
+      <path d="M44 74 Q74 62 104 74" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+      <path d="M96 130 Q126 118 156 130" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+    `,
+    'nana': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="4 6" class="svg-orbit-cw" opacity="0.6"/>
+      <path d="M100 100 m0 -42 a42 42 0 1 1 -36 21 a30 30 0 1 0 26 -15 a18 18 0 1 1 -14 9" stroke-width="2" stroke-linecap="round" class="svg-pulse"/>
+      <line x1="56" y1="154" x2="144" y2="154" stroke-width="1.8" stroke-linecap="round"/>
+    `,
+    'omolu': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="2 5" class="svg-orbit-cw" opacity="0.65"/>
+      <rect x="64" y="64" width="72" height="72" rx="12" transform="rotate(45 100 100)" stroke-width="1.8" class="svg-pulse"/>
+      <line x1="100" y1="44" x2="100" y2="156" stroke-width="2"/>
+      <line x1="66" y1="84" x2="134" y2="84" stroke-width="2"/>
+    `,
+    'caboclo': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="4 4" class="svg-orbit-cw" opacity="0.6"/>
+      <path d="M100 36 C132 66, 132 126, 100 162 C68 126, 68 66, 100 36 Z" stroke-width="2" class="svg-pulse"/>
+      <line x1="100" y1="36" x2="100" y2="170" stroke-width="1.8"/>
+      <path d="M100 84 L120 68 M100 106 L80 90 M100 126 L118 112" stroke-width="1.5" stroke-linecap="round"/>
+    `,
+    'pretos-velhos': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="3 5" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="88" r="44" stroke-width="1.8" stroke-dasharray="5 5" class="svg-pulse"/>
+      <line x1="100" y1="132" x2="100" y2="172" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="86" y1="150" x2="114" y2="150" stroke-width="2.2" stroke-linecap="round"/>
+    `,
+    'eres': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="5 5" class="svg-orbit-cw" opacity="0.6"/>
+      <polygon points="100,36 116,78 160,82 126,112 136,156 100,132 64,156 74,112 40,82 84,78" stroke-width="1.9" stroke-linejoin="round" class="svg-pulse"/>
+      <circle cx="100" cy="100" r="14" stroke-width="1.4"/>
+    `,
+    'boiadeiros': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="6 4" class="svg-orbit-cw" opacity="0.6"/>
+      <ellipse cx="100" cy="84" rx="46" ry="26" transform="rotate(-18 100 84)" stroke-width="2.2" class="svg-pulse"/>
+      <path d="M74 104 C64 134, 92 156, 128 152" stroke-width="2" stroke-linecap="round"/>
+    `,
+    'baianos': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="4 4" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="100" r="32" stroke-width="2" class="svg-pulse"/>
+      <path d="M100 36 V54 M100 146 V164 M36 100 H54 M146 100 H164 M54 54 L68 68 M132 132 L146 146 M146 54 L132 68 M68 132 L54 146" stroke-width="2" stroke-linecap="round"/>
+    `,
+    'marinheiros': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="4 5" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="48" r="10" stroke-width="2"/>
+      <line x1="100" y1="58" x2="100" y2="154" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="76" y1="82" x2="124" y2="82" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M56 122 C64 148, 84 156, 100 156 C116 156, 136 148, 144 122" stroke-width="2.2" stroke-linecap="round" class="svg-pulse"/>
+    `,
+    'ciganos': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="3 4" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="100" r="54" stroke-width="2" class="svg-pulse"/>
+      <circle cx="100" cy="100" r="14" stroke-width="1.8"/>
+      <path d="M100 46 V86 M100 114 V154 M46 100 H86 M114 100 H154 M62 62 L90 90 M110 110 L138 138 M138 62 L110 90 M90 110 L62 138" stroke-width="1.6"/>
+    `,
+    'malandros': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="6 4" class="svg-orbit-cw" opacity="0.6"/>
+      <ellipse cx="100" cy="112" rx="62" ry="18" stroke-width="2" class="svg-pulse"/>
+      <path d="M64 108 L74 68 Q100 60 126 68 L136 108" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M71 94 Q100 102 129 94" stroke-width="2.2"/>
+    `,
+    'exus': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="4 4" class="svg-orbit-cw" opacity="0.6"/>
+      <line x1="100" y1="36" x2="100" y2="168" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M68 48 V86 H132 V48" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="svg-pulse"/>
+      <line x1="52" y1="126" x2="148" y2="126" stroke-width="1.8" stroke-linecap="round"/>
+    `,
+    'pombagiras': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="3 5" class="svg-orbit-cw" opacity="0.6"/>
+      <line x1="100" y1="40" x2="100" y2="168" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M64 52 C64 88, 136 88, 136 52" stroke-width="2.2" stroke-linecap="round" class="svg-pulse"/>
+      <circle cx="100" cy="118" r="14" stroke-width="1.8"/>
+    `,
+    'exus-mirins': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="2 5" class="svg-orbit-cw" opacity="0.65"/>
+      <polygon points="100,40 152,100 100,160 48,100" stroke-width="2" stroke-linejoin="round" class="svg-pulse"/>
+      <path d="M84 86 L100 70 L116 86 M84 114 L100 130 L116 114" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    `
+  };
+
+  return commonWrapperStart + (shapes[type] || shapes['apex-crown']) + commonWrapperEnd;
+}
+
+const state = {
+  activeLevelIndex: 0,
+  activeEntityIndexByLevel: [0, 0, 0, 0],
+  currentEntity: PYRAMID_LEVELS[0].entities[0],
+  activeBgSlot: 'a',
+  lastAppliedEntityId: null,
+  ambientEnabled: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  isNarrating: false,
+};
+
+const verticalContainer = document.getElementById('pyramid-vertical');
+const bgLayerA = document.getElementById('bg-layer-a');
+const bgLayerB = document.getElementById('bg-layer-b');
+const minimapEl = document.getElementById('pyramid-minimap');
+const minimapLevelNameEl = document.getElementById('minimap-level-name');
+const minimapPositionEl = document.getElementById('minimap-position');
+
+function renderPyramid() {
+  verticalContainer.innerHTML = '';
+
+  PYRAMID_LEVELS.forEach((level, levelIdx) => {
+    const section = document.createElement('section');
+    section.className = 'pyramid-level';
+    section.dataset.levelIndex = String(levelIdx);
+    section.setAttribute('aria-label', level.fullTitle);
+
+    const track = document.createElement('div');
+    track.className = 'level-track';
+    track.dataset.levelIndex = String(levelIdx);
+
+    level.entities.forEach((entity, entityIdx) => {
+      const slide = document.createElement('article');
+      slide.className = 'entity-slide';
+      if (levelIdx === 0 && entityIdx === 0) {
+        slide.classList.add('is-active');
+      }
+      slide.dataset.levelIndex = String(levelIdx);
+      slide.dataset.entityIndex = String(entityIdx);
+      slide.dataset.entityId = entity.id;
+
+      slide.innerHTML = `
+        <div class="entity-card">
+          <div class="w-full flex items-center justify-center mb-3 md:mb-4">
+            <span class="text-[11px] md:text-xs uppercase tracking-widest font-semibold opacity-75 text-center truncate">
+              ${level.shortTitle} • ${entity.trono}
+            </span>
+          </div>
+
+          <h1 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-snug mb-3 md:mb-4">
+            ${entity.name}
+          </h1>
+
+          <div class="my-2 sm:my-3 md:my-4 flex items-center justify-center">
+            ${createSacredSVG(entity.svgType)}
+          </div>
+
+          <p class="text-sm sm:text-base md:text-lg italic opacity-85 mt-3 md:mt-4 mb-5 md:mb-7">
+            “${entity.greeting}”
+          </p>
+
+          <button
+            type="button"
+            data-read-entity="${entity.id}"
+            class="w-full sm:w-auto px-5 py-3 md:px-8 md:py-3.5 rounded-2xl border text-sm sm:text-base md:text-lg font-medium tracking-wide cursor-pointer hover:opacity-90 active:scale-[0.98] transition shadow-sm"
+            style="border-color: var(--surface-border); background: var(--surface-hover);"
+          >
+            leia sobre <span class="underline underline-offset-4 font-semibold">${entity.name}</span> aqui
+          </button>
+        </div>
+      `;
+
+      track.appendChild(slide);
+    });
+
+    section.appendChild(track);
+    verticalContainer.appendChild(section);
+  });
+}
+
+function setupObservers() {
+  let verticalTimer = null;
+  verticalContainer.addEventListener(
+    'scroll',
+    () => {
+      clearTimeout(verticalTimer);
+      verticalTimer = setTimeout(() => {
+        const levelHeight = verticalContainer.clientHeight || window.innerHeight;
+        const newLevelIdx = Math.min(
+          PYRAMID_LEVELS.length - 1,
+          Math.max(0, Math.round(verticalContainer.scrollTop / levelHeight))
+        );
+        const currentEntityIdx = state.activeEntityIndexByLevel[newLevelIdx] || 0;
+        applyActiveEntity(newLevelIdx, currentEntityIdx);
+      }, 55);
+    },
+    { passive: true }
+  );
+
+  document.querySelectorAll('.level-track').forEach((track) => {
+    const levelIdx = Number(track.dataset.levelIndex);
+    let horizontalTimer = null;
+
+    track.addEventListener(
+      'scroll',
+      () => {
+        clearTimeout(horizontalTimer);
+        horizontalTimer = setTimeout(() => {
+          const slideWidth = track.clientWidth || window.innerWidth;
+          const maxIdx = PYRAMID_LEVELS[levelIdx].entities.length - 1;
+          const newEntityIdx = Math.min(
+            maxIdx,
+            Math.max(0, Math.round(track.scrollLeft / slideWidth))
+          );
+          state.activeEntityIndexByLevel[levelIdx] = newEntityIdx;
+
+          if (state.activeLevelIndex === levelIdx) {
+            applyActiveEntity(levelIdx, newEntityIdx);
+          } else {
+            renderMinimap();
+          }
+        }, 55);
+      },
+      { passive: true }
+    );
+  });
+}
+
+function navigateTo(levelIdx, entityIdx, openModalAfter = false) {
+  const clampedLevel = Math.min(PYRAMID_LEVELS.length - 1, Math.max(0, levelIdx));
+  const maxEntity = PYRAMID_LEVELS[clampedLevel].entities.length - 1;
+  const clampedEntity = Math.min(maxEntity, Math.max(0, entityIdx));
+
+  const levelSection = verticalContainer.querySelector(`.pyramid-level[data-level-index="${clampedLevel}"]`);
+  const track = levelSection ? levelSection.querySelector('.level-track') : null;
+
+  if (levelSection) {
+    verticalContainer.scrollTo({
+      top: levelSection.offsetTop,
+      behavior: 'smooth'
+    });
+  }
+
+  if (track) {
+    const targetSlide = track.querySelector(`.entity-slide[data-entity-index="${clampedEntity}"]`);
+    if (targetSlide) {
+      track.scrollTo({
+        left: targetSlide.offsetLeft,
+        behavior: 'smooth'
+      });
+    }
+  }
+
+  applyActiveEntity(clampedLevel, clampedEntity);
+
+  if (openModalAfter) {
+    const entity = PYRAMID_LEVELS[clampedLevel].entities[clampedEntity];
+    setTimeout(() => openEntityModal(entity), 280);
+  }
+}
+
+function applyActiveEntity(levelIdx, entityIdx) {
+  state.activeLevelIndex = levelIdx;
+  state.activeEntityIndexByLevel[levelIdx] = entityIdx;
+
+  const entity = PYRAMID_LEVELS[levelIdx].entities[entityIdx];
+  state.currentEntity = entity;
+
+  document.documentElement.style.setProperty('--bg-color', entity.bgColor);
+  atualizarCorNavegador(entity.bgColor);
+
+  if (state.lastAppliedEntityId !== entity.id) {
+    if (state.lastAppliedEntityId === null) {
+      bgLayerA.style.background = entity.bgGradient;
+      bgLayerA.classList.add('is-visible');
+      bgLayerB.classList.remove('is-visible');
+      state.activeBgSlot = 'a';
+    } else if (state.activeBgSlot === 'a') {
+      bgLayerB.style.background = entity.bgGradient;
+      bgLayerB.classList.add('is-visible');
+      bgLayerA.classList.remove('is-visible');
+      state.activeBgSlot = 'b';
+    } else {
+      bgLayerA.style.background = entity.bgGradient;
+      bgLayerA.classList.add('is-visible');
+      bgLayerB.classList.remove('is-visible');
+      state.activeBgSlot = 'a';
+    }
+    state.lastAppliedEntityId = entity.id;
+  }
+
+  if (entity.isLight) {
+    document.body.classList.remove('theme-dark');
+    document.body.classList.add('theme-light');
+  } else {
+    document.body.classList.remove('theme-light');
+    document.body.classList.add('theme-dark');
+  }
+
+  document.querySelectorAll('.entity-slide').forEach((slide) => {
+    const sLevel = Number(slide.dataset.levelIndex);
+    const sEntity = Number(slide.dataset.entityIndex);
+    if (sLevel === levelIdx && sEntity === entityIdx) {
+      slide.classList.add('is-active');
+    } else {
+      slide.classList.remove('is-active');
+    }
+  });
+
+  renderMinimap();
+}
+
+function renderMinimap() {
+  if (!minimapEl) return;
+
+  const activeLevelIdx = state.activeLevelIndex;
+  const activeEntityIdx = state.activeEntityIndexByLevel[activeLevelIdx] || 0;
+  const activeLevel = PYRAMID_LEVELS[activeLevelIdx];
+  const activeEntity = activeLevel.entities[activeEntityIdx];
+
+  minimapEl.innerHTML = '';
+
+  PYRAMID_LEVELS.forEach((level, lIdx) => {
+    const row = document.createElement('div');
+    row.className = 'flex items-center justify-center gap-1';
+
+    level.entities.forEach((entity, eIdx) => {
+      const isCurrent = lIdx === activeLevelIdx && eIdx === activeEntityIdx;
+      const isLevelSaved = lIdx !== activeLevelIdx && state.activeEntityIndexByLevel[lIdx] === eIdx;
+
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.title = `${level.shortTitle}: ${entity.name}`;
+      dot.setAttribute('aria-label', `${level.shortTitle}: ${entity.name}`);
+      dot.setAttribute('aria-selected', String(isCurrent));
+      dot.className = `rounded-full transition-all duration-200 cursor-pointer ${
+        isCurrent
+          ? 'w-3.5 h-1.5 sm:w-4 sm:h-1.5 opacity-100 scale-110'
+          : isLevelSaved
+          ? 'w-2 h-1.5 opacity-60 hover:opacity-95'
+          : 'w-1.5 h-1.5 opacity-30 hover:opacity-80'
+      }`;
+      dot.style.backgroundColor = 'currentColor';
+      dot.addEventListener('click', () => navigateTo(lIdx, eIdx));
+
+      row.appendChild(dot);
+    });
+
+    minimapEl.appendChild(row);
+  });
+
+  if (minimapLevelNameEl) {
+    minimapLevelNameEl.textContent = activeLevel.shortTitle;
+  }
+  if (minimapPositionEl) {
+    minimapPositionEl.textContent = `${activeEntity.name} (${activeEntityIdx + 1}/${activeLevel.entities.length})`;
+  }
+
+  const navUp = document.getElementById('nav-up');
+  const navDown = document.getElementById('nav-down');
+  const navLeft = document.getElementById('nav-left');
+  const navRight = document.getElementById('nav-right');
+
+  if (navUp) navUp.disabled = activeLevelIdx === 0;
+  if (navDown) navDown.disabled = activeLevelIdx === PYRAMID_LEVELS.length - 1;
+  if (navLeft) navLeft.style.opacity = activeEntityIdx === 0 ? '0.35' : '1';
+  if (navRight) navRight.style.opacity = activeEntityIdx === activeLevel.entities.length - 1 ? '0.35' : '1';
+}
+
+const ambientCanvas = document.getElementById('ambient-canvas');
+const ambientCtx = ambientCanvas.getContext('2d');
+const SYMBOL_TYPES = ['orb', 'orb', 'orb', 'star', 'crescent', 'spiral', 'wave', 'triangle', 'cross-dot'];
+let particles = [];
+let ambientRafId = null;
+let canvasWidth = 0;
+let canvasHeight = 0;
+
+function resizeAmbientCanvas() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvasWidth = window.innerWidth;
+  canvasHeight = Math.max(window.innerHeight, ambientCanvas.offsetHeight || window.innerHeight + 80);
+  ambientCanvas.width = Math.floor(canvasWidth * dpr);
+  ambientCanvas.height = Math.floor(canvasHeight * dpr);
+  ambientCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function createParticle(randomY = true) {
+  const kind = SYMBOL_TYPES[Math.floor(Math.random() * SYMBOL_TYPES.length)];
+  const isOrb = kind === 'orb';
+  return {
+    kind,
+    x: Math.random() * (canvasWidth || window.innerWidth),
+    y: randomY ? Math.random() * (canvasHeight || window.innerHeight + 80) : (canvasHeight || window.innerHeight + 80) + 24,
+    size: isOrb ? 2.2 + Math.random() * 4.2 : 5.5 + Math.random() * 5.0,
+    speedY: 0.16 + Math.random() * 0.34,
+    swayAmp: 0.25 + Math.random() * 0.65,
+    swayFreq: 0.004 + Math.random() * 0.008,
+    phase: Math.random() * Math.PI * 2,
+    rotation: Math.random() * Math.PI * 2,
+    rotSpeed: (Math.random() - 0.5) * 0.008,
+    alpha: isOrb ? 0.08 + Math.random() * 0.10 : 0.05 + Math.random() * 0.07
+  };
+}
+
+function initAmbientParticles() {
+  resizeAmbientCanvas();
+  const count = window.innerWidth < 640 ? 22 : 32;
+  particles = Array.from({ length: count }, () => createParticle(true));
+}
+
+function drawAmbientSymbol(ctx, p, isLightTheme) {
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  ctx.rotate(p.rotation);
+
+  const strokeColor = isLightTheme
+    ? `rgba(146, 102, 24, ${p.alpha})`
+    : `rgba(255, 255, 255, ${p.alpha})`;
+
+  const glowInner = isLightTheme
+    ? `rgba(245, 158, 11, ${Math.min(0.24, p.alpha + 0.07)})`
+    : `rgba(255, 255, 255, ${Math.min(0.28, p.alpha + 0.09)})`;
+
+  const glowOuter = isLightTheme
+    ? 'rgba(245, 158, 11, 0)'
+    : 'rgba(255, 255, 255, 0)';
+
+  ctx.strokeStyle = strokeColor;
+  ctx.fillStyle = strokeColor;
+  ctx.lineWidth = 1.1;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  const s = p.size;
+
+  switch (p.kind) {
+    case 'orb': {
+      const grad = ctx.createRadialGradient(0, 0, 0, 0, 0, s * 2.2);
+      grad.addColorStop(0, glowInner);
+      grad.addColorStop(1, glowOuter);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(0, 0, s * 2.2, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+    case 'star': {
+      ctx.beginPath();
+      ctx.moveTo(0, -s);
+      ctx.quadraticCurveTo(0, 0, s, 0);
+      ctx.quadraticCurveTo(0, 0, 0, s);
+      ctx.quadraticCurveTo(0, 0, -s, 0);
+      ctx.quadraticCurveTo(0, 0, 0, -s);
+      ctx.stroke();
+      break;
+    }
+    case 'crescent': {
+      ctx.beginPath();
+      ctx.arc(0, 0, s * 0.85, 0.35 * Math.PI, 1.65 * Math.PI);
+      ctx.stroke();
+      break;
+    }
+    case 'spiral': {
+      ctx.beginPath();
+      for (let a = 0; a < Math.PI * 3.2; a += 0.35) {
+        const r = (a / (Math.PI * 3.2)) * s;
+        const sx = Math.cos(a) * r;
+        const sy = Math.sin(a) * r;
+        if (a === 0) ctx.moveTo(sx, sy);
+        else ctx.lineTo(sx, sy);
+      }
+      ctx.stroke();
+      break;
+    }
+    case 'wave': {
+      ctx.beginPath();
+      ctx.moveTo(-s, 0);
+      ctx.quadraticCurveTo(-s * 0.5, -s * 0.55, 0, 0);
+      ctx.quadraticCurveTo(s * 0.5, s * 0.55, s, 0);
+      ctx.stroke();
+      break;
+    }
+    case 'triangle': {
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 0.85);
+      ctx.lineTo(s * 0.78, s * 0.65);
+      ctx.lineTo(-s * 0.78, s * 0.65);
+      ctx.closePath();
+      ctx.stroke();
+      break;
+    }
+    case 'cross-dot': {
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 0.8);
+      ctx.lineTo(0, s * 0.8);
+      ctx.moveTo(-s * 0.8, 0);
+      ctx.lineTo(s * 0.8, 0);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(0, 0, 1.2, 0, Math.PI * 2);
+      ctx.fill();
+      break;
+    }
+  }
+
+  ctx.restore();
+}
+
+function animateAmbient() {
+  if (!state.ambientEnabled || document.hidden) {
+    ambientRafId = null;
+    return;
+  }
+
+  ambientCtx.clearRect(0, 0, canvasWidth, canvasHeight);
+  const isLightTheme = state.currentEntity ? state.currentEntity.isLight : true;
+
+  for (let i = 0; i < particles.length; i++) {
+    const p = particles[i];
+    p.y -= p.speedY;
+    p.phase += p.swayFreq;
+    p.x += Math.sin(p.phase) * p.swayAmp;
+    p.rotation += p.rotSpeed;
+
+    if (p.y < -28) {
+      particles[i] = createParticle(false);
+      continue;
+    }
+    if (p.x < -28) p.x = canvasWidth + 24;
+    if (p.x > canvasWidth + 28) p.x = -24;
+
+    drawAmbientSymbol(ambientCtx, p, isLightTheme);
+  }
+
+  ambientRafId = window.requestAnimationFrame(animateAmbient);
+}
+
+function startAmbientAnimation() {
+  if (!state.ambientEnabled || document.hidden) return;
+  if (!ambientRafId) {
+    ambientRafId = window.requestAnimationFrame(animateAmbient);
+  }
+}
+
+function stopAmbientAnimation() {
+  if (ambientRafId) {
+    window.cancelAnimationFrame(ambientRafId);
+    ambientRafId = null;
+  }
+}
+
+function updateAmbientToggleUI() {
+  const btn = document.getElementById('btn-toggle-ambient');
+  const icon = document.getElementById('ambient-toggle-icon');
+  const slash = document.getElementById('ambient-off-slash');
+  if (!btn) return;
+  btn.setAttribute('aria-pressed', String(state.ambientEnabled));
+  btn.title = state.ambientEnabled
+    ? 'Luzes e brilho de fundo: ativados'
+    : 'Luzes e brilho de fundo: desativados';
+  if (icon) {
+    icon.classList.toggle('opacity-50', !state.ambientEnabled);
+  }
+  if (slash) {
+    slash.classList.toggle('hidden', state.ambientEnabled);
+  }
+}
+
+let currentUtterance = null;
+
+function stripHtmlCodes(rawHtml) {
+  const tempDiv = document.createElement('div');
+  tempDiv.innerHTML = String(rawHtml || '');
+  const cleanText = tempDiv.textContent || tempDiv.innerText || '';
+  return cleanText
+    .replace(/\s*•\s*/g, '. ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function updateNarrationButtonUI(isPlaying) {
+  const btn = document.getElementById('btn-narrate-entity');
+  const playIcon = document.getElementById('narrate-icon-play');
+  const stopIcon = document.getElementById('narrate-icon-stop');
+  const label = document.getElementById('narrate-btn-label');
+  if (!btn || !label) return;
+
+  btn.setAttribute('aria-pressed', String(isPlaying));
+  if (playIcon) playIcon.classList.toggle('hidden', isPlaying);
+  if (stopIcon) stopIcon.classList.toggle('hidden', !isPlaying);
+  label.textContent = isPlaying ? 'Parar leitura' : 'Ouvir texto';
+}
+
+function stopNarration() {
+  if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+  currentUtterance = null;
+  state.isNarrating = false;
+  updateNarrationButtonUI(false);
+}
+
+function startNarration(entity) {
+  if (!('speechSynthesis' in window)) {
+    const label = document.getElementById('narrate-btn-label');
+    if (label) label.textContent = 'Indisponível neste navegador';
+    return;
+  }
+
+  stopNarration();
+
+  const fullSpeechText = [
+    `${stripHtmlCodes(entity.name)}.`,
+    `${stripHtmlCodes(entity.trono)}.`,
+    `Saudação: ${stripHtmlCodes(entity.greeting)}.`,
+    `Fundamento e Trono: ${stripHtmlCodes(entity.fundamento)}.`,
+    `Características e Arquétipo: ${stripHtmlCodes(entity.caracteristicas)}.`,
+    `Atuação Espiritual: ${stripHtmlCodes(entity.atuacao)}.`,
+    `Elementos e Pontos de Força: ${stripHtmlCodes(entity.elementos)}.`
+  ].join(' ');
+
+  const utterance = new SpeechSynthesisUtterance(fullSpeechText);
+  currentUtterance = utterance;
+  utterance.lang = 'pt-BR';
+  utterance.rate = 1.0;
+
+  utterance.onstart = () => {
+    state.isNarrating = true;
+    updateNarrationButtonUI(true);
+  };
+
+  utterance.onend = () => {
+    currentUtterance = null;
+    state.isNarrating = false;
+    updateNarrationButtonUI(false);
+  };
+
+  utterance.onerror = () => {
+    currentUtterance = null;
+    state.isNarrating = false;
+    updateNarrationButtonUI(false);
+  };
+
+  state.isNarrating = true;
+  updateNarrationButtonUI(true);
+  window.speechSynthesis.speak(utterance);
+}
+
+const detailModal = document.getElementById('detail-modal');
+
+function findEntityById(id) {
+  for (let l = 0; l < PYRAMID_LEVELS.length; l++) {
+    const foundIdx = PYRAMID_LEVELS[l].entities.findIndex((e) => e.id === id);
+    if (foundIdx !== -1) {
+      return { level: PYRAMID_LEVELS[l], entity: PYRAMID_LEVELS[l].entities[foundIdx] };
+    }
+  }
+  return null;
+}
+
+function openEntityModal(entityOrId) {
+  let data = null;
+  if (typeof entityOrId === 'string') {
+    data = findEntityById(entityOrId);
+  } else {
+    data = findEntityById(entityOrId.id);
+  }
+  if (!data) return;
+
+  const { level, entity } = data;
+
+  stopNarration();
+
+  document.getElementById('modal-level-badge').textContent = `${level.shortTitle} • ${entity.trono}`;
+  document.getElementById('modal-entity-title').textContent = entity.name;
+  document.getElementById('modal-greeting').textContent = `Saudação: “${entity.greeting}”`;
+
+  const miniSvgContainer = document.getElementById('modal-mini-svg');
+  miniSvgContainer.innerHTML = createSacredSVG(entity.svgType);
+  const svgEl = miniSvgContainer.querySelector('svg');
+  if (svgEl) {
+    svgEl.setAttribute('class', 'w-9 h-9');
+  }
+
+  const elementosHtml = entity.elementos
+    .split(/\s*•\s*/)
+    .map((item) => item.replace(/^•\s*/, '').trim())
+    .filter(Boolean)
+    .map((item) => `<p class="text-xs sm:text-sm opacity-95 font-medium leading-relaxed">• ${item}</p>`)
+    .join('');
+
+  const modalBody = document.getElementById('modal-body');
+  modalBody.innerHTML = `
+    <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm" style="border-color: var(--surface-border); background: var(--surface-hover);">
+      <span class="opacity-80 font-medium">Prefere ouvir?</span>
+      <button
+        id="btn-narrate-entity"
+        type="button"
+        aria-pressed="false"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-semibold cursor-pointer hover:opacity-85 active:scale-95 transition"
+        style="border-color: var(--surface-border); background: var(--surface-glass);"
+      >
+        <svg id="narrate-icon-play" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polygon points="6 4 20 12 6 20 6 4" stroke-linejoin="round" />
+        </svg>
+        <svg id="narrate-icon-stop" class="w-3.5 h-3.5 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="6" y="6" width="12" height="12" rx="2" />
+        </svg>
+        <span id="narrate-btn-label">Ouvir texto</span>
+      </button>
+    </div>
+
+    <div class="space-y-1.5">
+      <h3 class="text-xs uppercase tracking-widest font-bold opacity-70">Fundamento & Trono</h3>
+      <p class="opacity-95">${entity.fundamento}</p>
+    </div>
+
+    <div class="space-y-1.5">
+      <h3 class="text-xs uppercase tracking-widest font-bold opacity-70">Características & Arquétipo</h3>
+      <p class="opacity-95">${entity.caracteristicas}</p>
+    </div>
+
+    <div class="space-y-1.5">
+      <h3 class="text-xs uppercase tracking-widest font-bold opacity-70">Atuação Espiritual</h3>
+      <p class="opacity-95">${entity.atuacao}</p>
+    </div>
+
+    <div class="p-4 rounded-2xl border space-y-1.5" style="border-color: var(--surface-border); background: var(--surface-hover);">
+      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Elementos e Pontos de Força</h3>
+      <div class="space-y-1">
+        ${elementosHtml}
+      </div>
+    </div>
+  `;
+
+  const narrateBtn = document.getElementById('btn-narrate-entity');
+  if (narrateBtn) {
+    narrateBtn.addEventListener('click', () => {
+      if (state.isNarrating) {
+        stopNarration();
+      } else {
+        startNarration(entity);
+      }
+    });
+  }
+
+  document.getElementById('modal-color-label').innerHTML = `
+    <span class="inline-block w-3.5 h-3.5 rounded-full border" style="background: ${entity.bgGradient}; border-color: var(--surface-border);"></span>
+    Irradiação: ${entity.colorName}
+  `;
+
+  modalBody.scrollTop = 0;
+  detailModal.classList.remove('hidden');
+  detailModal.classList.add('flex');
+  window.requestAnimationFrame(() => {
+    modalBody.scrollTop = 0;
+  });
+}
+
+function closeEntityModal() {
+  stopNarration();
+  detailModal.classList.add('hidden');
+  detailModal.classList.remove('flex');
+}
+
+const searchOverlay = document.getElementById('search-overlay');
+const searchInput = document.getElementById('search-input');
+const searchResultsEl = document.getElementById('search-results');
+const btnClearSearch = document.getElementById('btn-clear-search');
+
+function normalizeText(str) {
+  return str
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+function openSearchOverlay() {
+  searchOverlay.classList.remove('hidden');
+  searchOverlay.classList.add('flex');
+  renderSearchResults(searchInput.value);
+  setTimeout(() => searchInput.focus(), 60);
+}
+
+function closeSearchOverlay() {
+  searchInput.blur();
+  searchOverlay.classList.add('hidden');
+  searchOverlay.classList.remove('flex');
+}
+
+function getMatchSnippet(entity, normQuery) {
+  const fields = [
+    { label: 'Trono/Linha', text: entity.trono },
+    { label: 'Saudação', text: entity.greeting },
+    { label: 'Fundamento', text: entity.fundamento },
+    { label: 'Características', text: entity.caracteristicas },
+    { label: 'Atuação', text: entity.atuacao },
+    { label: 'Elementos', text: entity.elementos }
+  ];
+
+  for (const f of fields) {
+    const normField = normalizeText(f.text);
+    const idx = normField.indexOf(normQuery);
+    if (idx !== -1) {
+      const start = Math.max(0, idx - 32);
+      const end = Math.min(f.text.length, idx + normQuery.length + 58);
+      const prefix = start > 0 ? '...' : '';
+      const suffix = end < f.text.length ? '...' : '';
+      return `${f.label}: ${prefix}${f.text.slice(start, end)}${suffix}`;
+    }
+  }
+  return `${entity.trono} • “${entity.greeting}”`;
+}
+
+function renderSearchResults(rawQuery) {
+  const query = rawQuery.trim();
+  btnClearSearch.classList.toggle('hidden', query.length === 0);
+  const normQuery = normalizeText(query);
+
+  const matches = [];
+  PYRAMID_LEVELS.forEach((level, lIdx) => {
+    level.entities.forEach((entity, eIdx) => {
+      const searchablePool = normalizeText(
+        `${entity.name} ${level.shortTitle} ${entity.trono} ${entity.greeting} ${entity.colorName} ${entity.fundamento} ${entity.caracteristicas} ${entity.atuacao} ${entity.elementos}`
+      );
+
+      if (!normQuery || searchablePool.includes(normQuery)) {
+        matches.push({
+          level,
+          entity,
+          lIdx,
+          eIdx,
+          snippet: normQuery ? getMatchSnippet(entity, normQuery) : `${entity.trono} • “${entity.greeting}”`
+        });
+      }
+    });
+  });
+
+  if (matches.length === 0) {
+    searchResultsEl.innerHTML = `
+      <div class="p-8 text-center opacity-75 text-sm">
+        Nenhuma força espiritual encontrada para “<strong>${query}</strong>”. Tente termos como <em>fé, amor, justiça, ervas, tempo, cura</em> ou o nome de um Orixá.
+      </div>
+    `;
+    return;
+  }
+
+  searchResultsEl.innerHTML = matches
+    .map(
+      (item) => `
+      <button
+        type="button"
+        data-jump-level="${item.lIdx}"
+        data-jump-entity="${item.eIdx}"
+        class="w-full text-left px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer"
+      >
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full shrink-0 border" style="background-color: ${item.entity.bgColor}; border-color: var(--surface-border);"></span>
+            <span class="font-display font-bold text-sm sm:text-base truncate">${item.entity.name}</span>
+            <span class="text-[11px] uppercase tracking-wider opacity-65 shrink-0">• ${item.level.shortTitle}</span>
+          </div>
+          <p class="text-xs opacity-80 mt-1 line-clamp-2">${item.snippet}</p>
+        </div>
+        <span class="text-xs font-semibold opacity-70 shrink-0">Ir →</span>
+      </button>
+    `
+    )
+    .join('');
+}
+
+function bindEvents() {
+  document.getElementById('btn-toggle-ambient').addEventListener('click', () => {
+    state.ambientEnabled = !state.ambientEnabled;
+    updateAmbientToggleUI();
+    if (state.ambientEnabled) {
+      startAmbientAnimation();
+    } else {
+      stopAmbientAnimation();
+      ambientCtx.clearRect(0, 0, canvasWidth, canvasHeight);
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      stopAmbientAnimation();
+    } else {
+      startAmbientAnimation();
+    }
+  });
+
+  window.addEventListener('resize', resizeAmbientCanvas, { passive: true });
+
+  document.getElementById('btn-open-search-header').addEventListener('click', openSearchOverlay);
+  document.getElementById('btn-close-search').addEventListener('click', closeSearchOverlay);
+
+  searchOverlay.addEventListener('click', (e) => {
+    if (e.target === searchOverlay) closeSearchOverlay();
+  });
+
+  searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
+
+  btnClearSearch.addEventListener('click', () => {
+    searchInput.value = '';
+    renderSearchResults('');
+    searchInput.focus();
+  });
+
+  document.querySelectorAll('.quick-chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      searchInput.value = chip.dataset.quickTerm;
+      renderSearchResults(searchInput.value);
+      searchInput.focus();
+    });
+  });
+
+  searchResultsEl.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-jump-level]');
+    if (!btn) return;
+    const lIdx = Number(btn.dataset.jumpLevel);
+    const eIdx = Number(btn.dataset.jumpEntity);
+    closeSearchOverlay();
+    navigateTo(lIdx, eIdx, true);
+  });
+
+  verticalContainer.addEventListener('click', (e) => {
+    const readBtn = e.target.closest('[data-read-entity]');
+    if (readBtn) {
+      openEntityModal(readBtn.dataset.readEntity);
+    }
+  });
+
+  window.addEventListener('beforeunload', stopNarration);
+
+  document.getElementById('btn-close-modal').addEventListener('click', closeEntityModal);
+  detailModal.addEventListener('click', (e) => {
+    if (e.target === detailModal) closeEntityModal();
+  });
+
+  document.getElementById('nav-up').addEventListener('click', () => {
+    const prevLevel = Math.max(0, state.activeLevelIndex - 1);
+    navigateTo(prevLevel, state.activeEntityIndexByLevel[prevLevel]);
+  });
+
+  document.getElementById('nav-down').addEventListener('click', () => {
+    const nextLevel = Math.min(PYRAMID_LEVELS.length - 1, state.activeLevelIndex + 1);
+    navigateTo(nextLevel, state.activeEntityIndexByLevel[nextLevel]);
+  });
+
+  document.getElementById('nav-left').addEventListener('click', () => {
+    const lIdx = state.activeLevelIndex;
+    const prevEntity = Math.max(0, state.activeEntityIndexByLevel[lIdx] - 1);
+    navigateTo(lIdx, prevEntity);
+  });
+
+  document.getElementById('nav-right').addEventListener('click', () => {
+    const lIdx = state.activeLevelIndex;
+    const maxE = PYRAMID_LEVELS[lIdx].entities.length - 1;
+    const nextEntity = Math.min(maxE, state.activeEntityIndexByLevel[lIdx] + 1);
+    navigateTo(lIdx, nextEntity);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeSearchOverlay();
+      closeEntityModal();
+      return;
+    }
+
+    const isModalOpen = !searchOverlay.classList.contains('hidden') || !detailModal.classList.contains('hidden');
+    if (isModalOpen) return;
+
+    if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      const prevLevel = Math.max(0, state.activeLevelIndex - 1);
+      navigateTo(prevLevel, state.activeEntityIndexByLevel[prevLevel]);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      const nextLevel = Math.min(PYRAMID_LEVELS.length - 1, state.activeLevelIndex + 1);
+      navigateTo(nextLevel, state.activeEntityIndexByLevel[nextLevel]);
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      const lIdx = state.activeLevelIndex;
+      navigateTo(lIdx, Math.max(0, state.activeEntityIndexByLevel[lIdx] - 1));
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      const lIdx = state.activeLevelIndex;
+      const maxE = PYRAMID_LEVELS[lIdx].entities.length - 1;
+      navigateTo(lIdx, Math.min(maxE, state.activeEntityIndexByLevel[lIdx] + 1));
+    }
+  });
+}
+
+renderPyramid();
+setupObservers();
+applyActiveEntity(0, 0);
+initAmbientParticles();
+updateAmbientToggleUI();
+startAmbientAnimation();
+bindEvents();
