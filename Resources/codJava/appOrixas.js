@@ -29,7 +29,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'No ápice da pirâmide sagrada reside a irradiação pura da luz branca primordial de Olorum (Deus Supremo), manifestada através dos Orixás Funfuns (senhores do branco e da criação, como Obatalá e Oxalufã) em união eterna com a Mãe Divina, o princípio gerador e acolhedor de toda a existência.',
         caracteristicas: 'Representam a paz absoluta, a pureza espiritual, a concepção da vida, o silêncio criador e o equilíbrio original antes de qualquer divisão. São a síntese de todas as cores e vibrações que se desdobram nos níveis inferiores da pirâmide.',
         atuacao: 'Irradiam serenidade, harmonia cósmica, amparo maternal e paternal divino, sustentando toda a estrutura espiritual dos espaços e elevando a consciência humana rumo à luz e à caridade.',
-        elementos: 'Cor: Branco Puro • Elemento: Éter / Luz Primordial • Ponto de Força: O infinito dos céus e o altar (Congá) • Dia: Sexta-feira'
+        elementos: 'Cor: Branco Puro • Elemento: Éter / Luz Primordial • Ponto de Força: O infinito dos céus e o altar • Dia: Sexta-feira'
       }
     ]
   },
@@ -663,9 +663,14 @@ function renderPyramid() {
             ${createSacredSVG(entity.svgType)}
           </div>
 
-          <p class="text-sm sm:text-base md:text-lg italic opacity-85 mt-2 md:mt-4 mb-3.5 md:mb-7">
-            “${entity.greeting}”
-          </p>
+          <div class="mt-2 md:mt-4 mb-3.5 md:mb-7 flex flex-col items-center">
+            <span class="text-[11px] sm:text-xs uppercase tracking-widest font-semibold opacity-70 mb-1">
+              Saudação:
+            </span>
+            <p class="text-sm sm:text-base md:text-lg italic opacity-90">
+              “${entity.greeting}”
+            </p>
+          </div>
 
           <button
             type="button"
