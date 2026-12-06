@@ -131,6 +131,25 @@ img { -webkit-user-drag: none; }
     .has-submenu.open .submenu { display: flex; }
     .arrow-icon { transition: transform 0.3s ease; }
     .has-submenu.open .arrow-icon { transform: rotate(180deg); }
+    #menu-links .menu-item {
+        width: 100%;
+        text-align: center;
+        padding: 0.65rem 1rem;
+        border-radius: 0.75rem;
+        transition: background-color 0.25s ease, color 0.25s ease;
+    }
+    #menu-links .menu-item:active,
+    #menu-links .menu-item:focus-visible,
+    #menu-links .menu-item.menu-ativo,
+    #menu-links .has-submenu.open > .submenu-trigger {
+        background-color: #1a2316;
+        color: #E9EDC9;
+        font-weight: 500;
+    }
+    #menu-links .submenu a.menu-item {
+        padding: 0.5rem 1rem;
+        font-size: 0.7rem;
+    }
 }
 
 @media (max-width: 640px) {
