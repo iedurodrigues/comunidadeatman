@@ -143,7 +143,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: calc(5.25rem + env(safe-area-inset-top, 0px)) 1.25rem calc(5.25rem + env(safe-area-inset-bottom, 0px)) 1.25rem;
+      padding: calc(5.75rem + env(safe-area-inset-top, 0px)) 1.25rem calc(5.25rem + env(safe-area-inset-bottom, 0px)) 1.25rem;
     }
 
     .entity-card {
@@ -294,19 +294,19 @@
   <canvas id="ambient-canvas" aria-hidden="true"></canvas>
 
   <header
-    style="padding-top: calc(1.5rem + env(safe-area-inset-top, 0px));"
+    style="padding-top: calc(2.25rem + env(safe-area-inset-top, 0px));"
     class="fixed top-0 left-0 right-0 z-30 pointer-events-none px-4 sm:px-6 flex items-center justify-between gap-2"
   >
     <a
       href="index.html"
+      title="Voltar para a página inicial"
       aria-label="Voltar para a página inicial"
-      class="pointer-events-auto glass-pill rounded-full px-3 sm:px-3.5 py-2 flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium shadow-sm cursor-pointer shrink-0"
+      class="pointer-events-auto glass-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center shadow-sm cursor-pointer shrink-0"
     >
-      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M3 10.5L12 3l9 7.5" stroke-linecap="round" stroke-linejoin="round" />
         <path d="M5 9.5V19a1 1 0 001 1h12a1 1 0 001-1V9.5" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
-      <span class="opacity-90">Início</span>
     </a>
 
     <div class="flex items-center gap-2 sm:gap-2.5">
@@ -314,37 +314,37 @@
         id="btn-toggle-ambient"
         type="button"
         aria-pressed="true"
-        title="Alternar brilho e símbolos flutuantes no fundo"
+        title="Luzes e brilho de fundo: ativados"
         aria-label="Alternar brilho e símbolos flutuantes no fundo"
-        class="pointer-events-auto glass-pill rounded-full px-3 sm:px-3.5 py-2 flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium shadow-sm cursor-pointer shrink-0"
+        class="pointer-events-auto glass-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center shadow-sm cursor-pointer shrink-0"
       >
-        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+        <svg id="ambient-toggle-icon" class="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0 transition-opacity duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
           <path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z" stroke-linejoin="round" />
           <circle cx="18.5" cy="17.5" r="1.5" />
           <circle cx="6" cy="17" r="1" />
+          <line id="ambient-off-slash" x1="4" y1="20" x2="20" y2="4" stroke-width="2" stroke-linecap="round" class="hidden" />
         </svg>
-        <span id="ambient-toggle-label" class="opacity-90">Luzes: On</span>
       </button>
 
       <button
         id="btn-open-search-header"
         type="button"
+        title="Buscar força ou característica"
         aria-label="Abrir busca de Orixás, Entidades e Características"
-        class="pointer-events-auto glass-pill rounded-full px-3 sm:px-3.5 py-2 flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium shadow-sm cursor-pointer shrink-0"
+        class="pointer-events-auto glass-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center shadow-sm cursor-pointer shrink-0"
       >
-        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="7" />
           <line x1="20" y1="20" x2="16.2" y2="16.2" stroke-linecap="round" />
         </svg>
-        <span class="hidden sm:inline opacity-85">Buscar força ou característica...</span>
-        <span class="sm:hidden opacity-85">Buscar</span>
       </button>
     </div>
   </header>
 
   <div
     id="search-overlay"
-    class="fixed inset-0 z-50 hidden items-start justify-center pt-16 sm:pt-20 px-4 bg-black/50 backdrop-blur-md transition-opacity"
+    style="padding-top: calc(6rem + env(safe-area-inset-top, 0px));"
+    class="fixed inset-0 z-50 hidden items-start justify-center px-4 bg-black/50 backdrop-blur-md transition-opacity"
     role="dialog"
     aria-modal="true"
     aria-labelledby="search-dialog-title"
@@ -1584,10 +1584,19 @@
 
     function updateAmbientToggleUI() {
       const btn = document.getElementById('btn-toggle-ambient');
-      const label = document.getElementById('ambient-toggle-label');
-      if (!btn || !label) return;
+      const icon = document.getElementById('ambient-toggle-icon');
+      const slash = document.getElementById('ambient-off-slash');
+      if (!btn) return;
       btn.setAttribute('aria-pressed', String(state.ambientEnabled));
-      label.textContent = state.ambientEnabled ? 'Luzes: On' : 'Luzes: Off';
+      btn.title = state.ambientEnabled
+        ? 'Luzes e brilho de fundo: ativados'
+        : 'Luzes e brilho de fundo: desativados';
+      if (icon) {
+        icon.classList.toggle('opacity-50', !state.ambientEnabled);
+      }
+      if (slash) {
+        slash.classList.toggle('hidden', state.ambientEnabled);
+      }
     }
 
     let currentUtterance = null;
