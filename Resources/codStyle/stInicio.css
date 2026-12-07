@@ -19,9 +19,16 @@ img { -webkit-user-drag: none; }
 
 .bg-nature {
     background: linear-gradient(rgba(45, 58, 39, 0.7), rgba(74, 55, 40, 0.7)),
-                url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80');
+                url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1920&q=85');
     background-size: cover;
     background-position: center;
+    background-attachment: scroll;
+}
+
+@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
+    .bg-nature {
+        background-attachment: fixed;
+    }
 }
 
 .card-nature {
