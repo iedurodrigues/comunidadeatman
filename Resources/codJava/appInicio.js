@@ -577,10 +577,12 @@ function abrirModal(titulo, conteudoHtml, opcoes = {}) {
 
 function abrirModalSobre() {
     abrirModal('Sobre o Atman', `
-        <p class='mb-4'><b>DADOS JURÍDICOS </b><hr><b>CNPJ:</b> 59.569.266/0001-00 <br><b>CNAE:</b> 94.91-0-00 <br><small>Atividades de organizações religiosas ou filosóficas </small><br><br></p>
-        <p class='mb-4'><b>SOBRE ESTE RECURSO </b><hr>Desenvolvemos este canal para facilitar o acesso aos trabalhos que realizamos e ao material que disponibilizamos.</p>
-        <p class='mb-4'>Você pode instalar o aplicativo salvando esta página na tela inicial do seu dispositivo Windows, Android, iOS e macOS.<hr>
-        <b><small>Compilação: 33.0, de 01 de Dezembro de 2026</small></b>
+        <div class='titulo-secao'>DADOS JURÍDICOS</div>
+        <p class='mb-4'><b>CNPJ:</b> 59.569.266/0001-00<br><b>CNAE:</b> 94.91-0-00<br><small>Atividades de organizações religiosas ou filosóficas</small></p><br>
+        <div class='titulo-secao'>SOBRE ESTE RECURSO</div>
+        <p class='mb-4'>Desenvolvemos este canal para facilitar o acesso aos trabalhos que realizamos e ao material que disponibilizamos.</p>
+        <p class='mb-4'>Você pode instalar o aplicativo salvando esta página na tela inicial do seu dispositivo Windows, Android, iOS e macOS.</p><br>
+        <div class='posicoes-astrologicas'><b>Compilação:</b> 33.0, de 01 de Dezembro de 2026</div>
     `, {
         categoria: 'Institucional'
     });
