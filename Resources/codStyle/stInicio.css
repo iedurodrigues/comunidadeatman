@@ -245,8 +245,8 @@ img { -webkit-user-drag: none; }
 .atman-modal-card {
     max-width: 42rem;
     max-height: 100%;
-    background: rgba(254, 250, 224, 0.96);
-    border-color: rgba(45, 58, 39, 0.16);
+    background: rgba(253, 253, 251, 0.97);
+    border-color: rgba(45, 58, 39, 0.14);
     color: #4A3728;
 }
 
