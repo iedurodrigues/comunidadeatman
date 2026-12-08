@@ -535,7 +535,9 @@ function createSacredSVG(type) {
     `,
     'omolu': `
       <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="2 5" class="svg-orbit-cw" opacity="0.65"/>
-      <rect x="64" y="64" width="72" height="72" rx="12" transform="rotate(45 100 100)" stroke-width="1.8" class="svg-pulse"/>
+      <g transform="rotate(45 100 100)">
+        <rect x="64" y="64" width="72" height="72" rx="12" stroke-width="1.8" class="svg-pulse"/>
+      </g>
       <line x1="100" y1="44" x2="100" y2="156" stroke-width="2"/>
       <line x1="66" y1="84" x2="134" y2="84" stroke-width="2"/>
     `,
@@ -558,7 +560,9 @@ function createSacredSVG(type) {
     `,
     'boiadeiros': `
       <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="6 4" class="svg-orbit-cw" opacity="0.6"/>
-      <ellipse cx="100" cy="84" rx="46" ry="26" transform="rotate(-18 100 84)" stroke-width="2.2" class="svg-pulse"/>
+      <g transform="rotate(-18 100 84)">
+        <ellipse cx="100" cy="84" rx="46" ry="26" stroke-width="2.2" class="svg-pulse"/>
+      </g>
       <path d="M74 104 C64 134, 92 156, 128 152" stroke-width="2" stroke-linecap="round"/>
     `,
     'baianos': `
