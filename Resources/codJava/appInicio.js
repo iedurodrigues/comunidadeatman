@@ -5,6 +5,9 @@ let globalRevealObserver;
 let textoAtualParaLeitura = "";
 let executandoAudio = false;
 let audioPausado = false;
+let filaLeituraAudio = [];
+let indiceLeituraAudio = 0;
+let timerPausaAudio = null;
 
 let listaFotosGaleria = [];
 let indexFotoAtual = -1;
@@ -512,13 +515,23 @@ function atualizarBotaoAudioModal(estado) {
     }
 }
 
-function abrirModal(titulo, conteudoHtml, opcoes = {}) {
+function pararLeituraAudio() {
+    if (timerPausaAudio) {
+        clearTimeout(timerPausaAudio);
+        timerPausaAudio = null;
+    }
     if (window.speechSynthesis) {
         window.speechSynthesis.cancel();
     }
-    textoAtualParaLeitura = `${titulo}. ${conteudoHtml}`;
+    filaLeituraAudio = [];
+    indiceLeituraAudio = 0;
     executandoAudio = false;
     audioPausado = false;
+}
+
+function abrirModal(titulo, conteudoHtml, opcoes = {}) {
+    pararLeituraAudio();
+    textoAtualParaLeitura = `${titulo}. ${conteudoHtml}`;
 
     const categoriaEl = document.getElementById('modal-categoria');
     const subtituloEl = document.getElementById('modal-subtitulo');
@@ -574,12 +587,8 @@ function abrirModalSobre() {
 }
 
 function abrirModalFoto(urlFoto) {
-    if (window.speechSynthesis) {
-        window.speechSynthesis.cancel();
-    }
+    pararLeituraAudio();
     textoAtualParaLeitura = "";
-    executandoAudio = false;
-    audioPausado = false;
 
     document.getElementById('modal-categoria').classList.add('hidden');
     document.getElementById('modal-subtitulo').classList.add('hidden');
@@ -611,11 +620,7 @@ function navegarFoto(direcao) {
 }
 
 function fecharModal() {
-    if (window.speechSynthesis) {
-        window.speechSynthesis.cancel();
-    }
-    executandoAudio = false;
-    audioPausado = false;
+    pararLeituraAudio();
     atualizarBotaoAudioModal('parado');
 
     const galeriaWrapper = document.getElementById('modal-galeria-wrapper');
@@ -632,6 +637,81 @@ function fecharModal() {
     indexFotoAtual = -1;
 }
 
+function limparTextoBlocoAudio(textoHtml) {
+    const semTags = textoHtml
+        .replace(/<br\s*\/?>/gi, '. ')
+        .replace(/<[^>]*>/g, ' ');
+    const decodificador = document.createElement('textarea');
+    decodificador.innerHTML = semTags;
+    return decodificador.value
+        .replace(/["“”«»]/g, '')
+        .replace(/\.\s*\./g, '.')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function extrairBlocosLeituraModal() {
+    const blocos = [];
+    const tituloEl = document.getElementById('modal-titulo');
+    const corpoEl = document.getElementById('modal-texto');
+
+    if (tituloEl && tituloEl.innerText.trim()) {
+        blocos.push(tituloEl.innerText.trim());
+    }
+
+    if (corpoEl) {
+        const clone = corpoEl.cloneNode(true);
+        const nosBloco = clone.querySelectorAll('p, div, li');
+
+        if (nosBloco.length > 0) {
+            nosBloco.forEach(no => {
+                const limpo = limparTextoBlocoAudio(no.innerHTML);
+                if (limpo) blocos.push(limpo);
+            });
+        } else {
+            const limpo = limparTextoBlocoAudio(clone.innerHTML);
+            if (limpo) blocos.push(limpo);
+        }
+    }
+
+    return blocos;
+}
+
+function falarProximoBlocoAudio() {
+    if (!executandoAudio || indiceLeituraAudio >= filaLeituraAudio.length) {
+        pararLeituraAudio();
+        atualizarBotaoAudioModal('parado');
+        return;
+    }
+
+    const fala = new SpeechSynthesisUtterance(filaLeituraAudio[indiceLeituraAudio]);
+    fala.lang = 'pt-BR';
+    fala.rate = 1.0;
+
+    fala.onend = () => {
+        if (!executandoAudio) return;
+        indiceLeituraAudio++;
+        if (indiceLeituraAudio >= filaLeituraAudio.length) {
+            pararLeituraAudio();
+            atualizarBotaoAudioModal('parado');
+            return;
+        }
+        timerPausaAudio = setTimeout(() => {
+            timerPausaAudio = null;
+            if (executandoAudio && !audioPausado) {
+                falarProximoBlocoAudio();
+            }
+        }, 500);
+    };
+
+    fala.onerror = () => {
+        pararLeituraAudio();
+        atualizarBotaoAudioModal('parado');
+    };
+
+    window.speechSynthesis.speak(fala);
+}
+
 function controlarAudio() {
     if (!window.speechSynthesis) {
         alert("Desculpe, o seu dispositivo não suporta a leitura de texto em voz alta.");
@@ -639,54 +719,38 @@ function controlarAudio() {
     }
 
     if (executandoAudio && !audioPausado) {
-        window.speechSynthesis.pause();
+        if (timerPausaAudio) {
+            clearTimeout(timerPausaAudio);
+            timerPausaAudio = null;
+        } else {
+            window.speechSynthesis.pause();
+        }
         audioPausado = true;
         atualizarBotaoAudioModal('pausado');
         return;
     }
 
     if (executandoAudio && audioPausado) {
-        window.speechSynthesis.resume();
         audioPausado = false;
         atualizarBotaoAudioModal('tocando');
+        if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+        } else {
+            falarProximoBlocoAudio();
+        }
         return;
     }
 
-    window.speechSynthesis.cancel();
-    let textoTratado = textoAtualParaLeitura
-        .replace(/<\/p>/gi, '. ')
-        .replace(/<br\s*\/?>/gi, '. ')
-        .replace(/<hr\s*\/?>/gi, '. ');
+    pararLeituraAudio();
+    filaLeituraAudio = extrairBlocosLeituraModal();
 
-    textoTratado = textoTratado.replace(/<[^>]*>/g, ' ');
-    const decodificador = document.createElement('textarea');
-    decodificador.innerHTML = textoTratado;
-    let textoPuro = decodificador.value;
+    if (filaLeituraAudio.length === 0) return;
 
-    textoPuro = textoPuro
-        .replace(/["“”«»]/g, '')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-    const fala = new SpeechSynthesisUtterance(textoPuro);
-    fala.lang = 'pt-BR';
-    fala.rate = 1.0;
-
-    fala.onend = () => {
-        executandoAudio = false;
-        audioPausado = false;
-        atualizarBotaoAudioModal('parado');
-    };
-    fala.onerror = () => {
-        executandoAudio = false;
-        audioPausado = false;
-        atualizarBotaoAudioModal('parado');
-    };
-
-    window.speechSynthesis.speak(fala);
+    indiceLeituraAudio = 0;
     executandoAudio = true;
     audioPausado = false;
     atualizarBotaoAudioModal('tocando');
+    falarProximoBlocoAudio();
 }
 
 function copyPix() {
