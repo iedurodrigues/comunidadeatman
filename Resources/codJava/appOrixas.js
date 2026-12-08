@@ -4,11 +4,12 @@ function atualizarCorNavegador(corHex) {
   ultimaCorAplicada = corHex;
   document.documentElement.style.backgroundColor = corHex;
   document.body.style.backgroundColor = corHex;
-  document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => tag.remove());
+  const antigas = document.querySelectorAll('meta[name="theme-color"]');
   const meta = document.createElement('meta');
   meta.name = 'theme-color';
   meta.content = corHex;
   document.head.appendChild(meta);
+  antigas.forEach((tag) => tag.remove());
 }
 
 const PYRAMID_LEVELS = [
@@ -796,18 +797,25 @@ function applyActiveEntity(levelIdx, entityIdx) {
   document.documentElement.style.setProperty('--bg-color', entity.bgColor);
   atualizarCorNavegador(entity.bgColor);
 
-  if (state.lastAppliedEntityId !== entity.id) {
+if (state.lastAppliedEntityId !== entity.id) {
     if (bgLayerA && bgLayerB) {
       const incoming = activeBgSlot === 'a' ? bgLayerB : bgLayerA;
       const outgoing = activeBgSlot === 'a' ? bgLayerA : bgLayerB;
+      incoming.style.transition = 'none';
+      incoming.style.opacity = '0';
       incoming.style.zIndex = '1';
       outgoing.style.zIndex = '0';
       incoming.style.background = entity.bgGradient;
+      void incoming.offsetWidth;
+      incoming.style.transition = '';
+      incoming.style.opacity = '1';
       incoming.classList.add('is-visible');
       clearTimeout(state.bgCleanupTimer);
       state.bgCleanupTimer = setTimeout(() => {
         outgoing.classList.remove('is-visible');
+        outgoing.style.opacity = '0';
       }, 680);
+
       activeBgSlot = activeBgSlot === 'a' ? 'b' : 'a';
     }
     state.lastAppliedEntityId = entity.id;
