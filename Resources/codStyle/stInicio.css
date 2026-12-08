@@ -336,6 +336,10 @@ img { -webkit-user-drag: none; }
     color: #2D3A27;
 }
 
+.posicoes-astrologicas + p {
+    margin-top: 2.25rem;
+}
+
 .posicoes-astrologicas b {
     text-transform: uppercase;
     font-size: 0.72rem;
