@@ -296,3 +296,25 @@ html, body {
     transition: none !important;
   }
 }
+
+body.low-effects {
+  --surface-glass: rgba(255, 255, 255, 0.86);
+}
+
+body.theme-dark.low-effects {
+  --surface-glass: rgba(23, 23, 23, 0.78);
+}
+
+body.low-effects .entity-card,
+body.low-effects .glass-pill,
+body.low-effects #search-overlay,
+body.low-effects #detail-modal {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+body.low-effects .svg-orbit-cw,
+body.low-effects .svg-orbit-ccw,
+body.low-effects .svg-pulse {
+  animation: none !important;
+}
