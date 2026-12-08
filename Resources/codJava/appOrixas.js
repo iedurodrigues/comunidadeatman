@@ -607,12 +607,15 @@ function createSacredSVG(type) {
   return commonWrapperStart + (shapes[type] || shapes['apex-crown']) + commonWrapperEnd;
 }
 
+const savedAmbient = localStorage.getItem('atman_ambient_enabled');
 const state = {
   activeLevelIndex: 0,
   activeEntityIndexByLevel: [0, 0, 0, 0],
   currentEntity: PYRAMID_LEVELS[0].entities[0],
   lastAppliedEntityId: null,
-  ambientEnabled: !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  ambientEnabled: savedAmbient !== null
+    ? savedAmbient === 'true'
+    : !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   isNarrating: false,
 };
 
@@ -1388,8 +1391,9 @@ function renderSearchResults(rawQuery) {
 }
 
 function bindEvents() {
-  document.getElementById('btn-toggle-ambient').addEventListener('click', () => {
+    document.getElementById('btn-toggle-ambient').addEventListener('click', () => {
     state.ambientEnabled = !state.ambientEnabled;
+    localStorage.setItem('atman_ambient_enabled', String(state.ambientEnabled)); 
     updateAmbientToggleUI();
     if (state.ambientEnabled) {
       startAmbientAnimation();
