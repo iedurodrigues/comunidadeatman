@@ -37,7 +37,7 @@ html, body {
   font-family: 'Inter', sans-serif;
   background-color: var(--bg-color);
   color: var(--text-primary);
-  transition: color 0.55s ease, background-color 0.65s ease;
+  transition: color 0.35s ease;
 }
 
 .bg-gradient-layer {
