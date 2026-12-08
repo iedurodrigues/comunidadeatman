@@ -1070,11 +1070,12 @@ function updateAmbientToggleUI() {
   const btn = document.getElementById('btn-toggle-ambient');
   const icon = document.getElementById('ambient-toggle-icon');
   const slash = document.getElementById('ambient-off-slash');
+  document.body.classList.toggle('low-effects', !state.ambientEnabled);
   if (!btn) return;
   btn.setAttribute('aria-pressed', String(state.ambientEnabled));
   btn.title = state.ambientEnabled
-    ? 'Luzes e brilho de fundo: ativados'
-    : 'Luzes e brilho de fundo: desativados';
+    ? 'Efeitos visuais e brilho: ativados'
+    : 'Efeitos visuais e brilho: desativados (modo leve)';
   if (icon) {
     icon.classList.toggle('opacity-50', !state.ambientEnabled);
   }
