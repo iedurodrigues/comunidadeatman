@@ -129,6 +129,7 @@ function aplicarCoresDoBannerAyahuasca() {
 
 async function carregarPrevisoes() {
     const container = document.getElementById('container-previsoes');
+    if (!container) return;
 
     try {
         const res = await fetch(`Resources/codJson/previsoes.json?t=${Date.now()}`);
@@ -153,6 +154,7 @@ function renderizarPrevisaoSelecionada(index, rolarParaSecao = true) {
     indiceMesPrevisao = index;
     const container = document.getElementById('container-previsoes');
     const subtitulo = document.getElementById('previsoes-subtitulo');
+    if (!container || !subtitulo) return;
 
     const estilosTema = {
         amber: { bgIcon: 'bg-amber-50 text-amber-700', btn: 'text-amber-700 hover:text-amber-900 hover:bg-amber-100/70' },
@@ -190,7 +192,8 @@ function renderizarPrevisaoSelecionada(index, rolarParaSecao = true) {
     renderizarBotoesHistorico();
 
     if (rolarParaSecao) {
-        document.getElementById('previsoes').scrollIntoView({ behavior: 'smooth' });
+        const secao = document.getElementById('previsoes');
+        if (secao) secao.scrollIntoView({ behavior: 'smooth' });
     }
 }
 
@@ -230,6 +233,8 @@ function abrirModalPrevisao(mesIndex, cardIndex) {
 
 async function carregarProfissionais() {
     const container = document.getElementById('container-profissionais');
+    if (!container) return;
+
     try {
         const res = await fetch(`Resources/codJson/profissionais.json?t=${Date.now()}`);
         if (!res.ok) throw new Error('Arquivo profissionais.json não encontrado');
@@ -244,6 +249,8 @@ async function carregarProfissionais() {
 
 function renderizarProfissionais() {
     const container = document.getElementById('container-profissionais');
+    if (!container) return;
+
     container.innerHTML = '';
     const inicio = paginaAtualProfissionais * ITENS_POR_PAGINA_PROF;
     const fim = inicio + ITENS_POR_PAGINA_PROF;
@@ -264,18 +271,21 @@ function renderizarProfissionais() {
         `;
         container.appendChild(div);
         if (globalRevealObserver) globalRevealObserver.observe(div);
+        else div.classList.add('revelado-scroll');
     });
 
     const blocoBotao = document.getElementById('bloco-botao-profissionais');
     const btnAnt = document.getElementById('btn-prof-ant');
     const btnProx = document.getElementById('btn-prof-prox');
 
-    if (profissionaisData.length > ITENS_POR_PAGINA_PROF) {
-        blocoBotao.classList.remove('hidden');
-        btnAnt.disabled = (paginaAtualProfissionais === 0);
-        btnProx.disabled = (fim >= profissionaisData.length);
-    } else {
-        blocoBotao.classList.add('hidden');
+    if (blocoBotao && btnAnt && btnProx) {
+        if (profissionaisData.length > ITENS_POR_PAGINA_PROF) {
+            blocoBotao.classList.remove('hidden');
+            btnAnt.disabled = (paginaAtualProfissionais === 0);
+            btnProx.disabled = (fim >= profissionaisData.length);
+        } else {
+            blocoBotao.classList.add('hidden');
+        }
     }
 }
 
@@ -301,6 +311,7 @@ function abrirModalPerfil(index) {
 async function carregarEstudosDoGitHub() {
     const path = 'Resources/codJson/estAtman';
     const container = document.getElementById('container-estudos');
+    if (!container) return;
 
     try {
         const urlAPI = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${path}?t=${Date.now()}`;
@@ -353,6 +364,8 @@ async function carregarEstudosDoGitHub() {
 
 function renderizarEstudos() {
     const container = document.getElementById('container-estudos');
+    if (!container) return;
+
     container.innerHTML = '';
     const inicio = paginaAtualEstudos * ITENS_POR_PAGINA_ESTUDOS;
     const fim = inicio + ITENS_POR_PAGINA_ESTUDOS;
@@ -378,18 +391,21 @@ function renderizarEstudos() {
         `;
         container.appendChild(card);
         if (globalRevealObserver) globalRevealObserver.observe(card);
+        else card.classList.add('revelado-scroll');
     });
 
     const blocoBotao = document.getElementById('bloco-botao-estudos');
     const btnRecentes = document.getElementById('btn-estudos-recentes');
     const btnAnteriores = document.getElementById('btn-estudos-anteriores');
 
-    if (estudosCarregados.length > ITENS_POR_PAGINA_ESTUDOS) {
-        blocoBotao.classList.remove('hidden');
-        btnRecentes.disabled = (paginaAtualEstudos === 0);
-        btnAnteriores.disabled = (fim >= estudosCarregados.length);
-    } else {
-        blocoBotao.classList.add('hidden');
+    if (blocoBotao && btnRecentes && btnAnteriores) {
+        if (estudosCarregados.length > ITENS_POR_PAGINA_ESTUDOS) {
+            blocoBotao.classList.remove('hidden');
+            btnRecentes.disabled = (paginaAtualEstudos === 0);
+            btnAnteriores.disabled = (fim >= estudosCarregados.length);
+        } else {
+            blocoBotao.classList.add('hidden');
+        }
     }
 }
 
@@ -417,6 +433,7 @@ function mudarPaginaEstudos(direcao) {
 async function loadGallery() {
     const path = 'Resources/arqvIMG/Fotografias';
     const galleryContainer = document.getElementById('github-gallery');
+    if (!galleryContainer) return;
 
     try {
         const response = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${path}?t=${Date.now()}`);
@@ -466,10 +483,12 @@ async function loadGallery() {
 
 function controlarCarrossel(direcao) {
     const wrapper = document.getElementById('carousel-wrapper');
-    wrapper.scrollBy({
-        left: 274 * direcao,
-        behavior: 'smooth'
-    });
+    if (wrapper) {
+        wrapper.scrollBy({
+            left: 274 * direcao,
+            behavior: 'smooth'
+        });
+    }
 }
 
 function atualizarBotaoAudioModal(estado) {
@@ -506,20 +525,24 @@ function abrirModal(titulo, conteudoHtml, opcoes = {}) {
     const galeriaWrapper = document.getElementById('modal-galeria-wrapper');
     const corpoScroll = document.getElementById('modal-corpo-scroll');
 
-    if (opcoes.categoria) {
-        categoriaEl.innerText = opcoes.categoria;
-        categoriaEl.classList.remove('hidden');
-    } else {
-        categoriaEl.innerText = '';
-        categoriaEl.classList.add('hidden');
+    if (categoriaEl) {
+        if (opcoes.categoria) {
+            categoriaEl.innerText = opcoes.categoria;
+            categoriaEl.classList.remove('hidden');
+        } else {
+            categoriaEl.innerText = '';
+            categoriaEl.classList.add('hidden');
+        }
     }
 
-    if (opcoes.subtitulo) {
-        subtituloEl.innerText = opcoes.subtitulo;
-        subtituloEl.classList.remove('hidden');
-    } else {
-        subtituloEl.innerText = '';
-        subtituloEl.classList.add('hidden');
+    if (subtituloEl) {
+        if (opcoes.subtitulo) {
+            subtituloEl.innerText = opcoes.subtitulo;
+            subtituloEl.classList.remove('hidden');
+        } else {
+            subtituloEl.innerText = '';
+            subtituloEl.classList.add('hidden');
+        }
     }
 
     document.getElementById('btn-modal-prev').classList.add('hidden');
@@ -722,10 +745,14 @@ function mudarNomeGratidao() {
     }, 1000);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-    document.getElementById('modal-previsao').addEventListener('click', function (e) {
-        if (e.target === this) fecharModal();
-    });
+function inicializarAppInicio() {
+    const modalEl = document.getElementById('modal-previsao');
+    if (modalEl) {
+        modalEl.addEventListener('click', function (e) {
+            if (e.target === this) fecharModal();
+        });
+    }
+
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') fecharModal();
     });
@@ -745,16 +772,18 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    menuBtn.addEventListener('click', () => {
-        menuBtn.classList.toggle('btn-active');
-        menuLinks.classList.toggle('menu-open');
-    });
+    if (menuBtn && menuLinks) {
+        menuBtn.addEventListener('click', () => {
+            menuBtn.classList.toggle('btn-active');
+            menuLinks.classList.toggle('menu-open');
+        });
+    }
 
     links.forEach(link => {
         link.addEventListener('click', () => {
             marcarItemMenuAtivo(link.getAttribute('href'));
-            menuBtn.classList.remove('btn-active');
-            menuLinks.classList.remove('menu-open');
+            if (menuBtn) menuBtn.classList.remove('btn-active');
+            if (menuLinks) menuLinks.classList.remove('menu-open');
             document.querySelectorAll('.has-submenu').forEach(el => el.classList.remove('open'));
         });
     });
@@ -767,21 +796,35 @@ document.addEventListener("DOMContentLoaded", () => {
                 document.querySelectorAll('.has-submenu').forEach(item => {
                     if (item !== parent) item.classList.remove('open');
                 });
-                parent.classList.toggle('open');
+                if (parent) parent.classList.toggle('open');
             }
         });
     });
 
-    globalRevealObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('revelado-scroll');
-                globalRevealObserver.unobserve(entry.target);
+    if ('IntersectionObserver' in window) {
+        globalRevealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revelado-scroll');
+                    globalRevealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.05 });
+
+        document.querySelectorAll('.oculto-scroll').forEach((el) => globalRevealObserver.observe(el));
+    } else {
+        document.querySelectorAll('.oculto-scroll').forEach((el) => el.classList.add('revelado-scroll'));
+    }
+
+    setTimeout(() => {
+        document.querySelectorAll('.oculto-scroll').forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight && rect.bottom > 0) {
+                el.classList.add('revelado-scroll');
             }
         });
-    }, { threshold: 0.10 });
+    }, 600);
 
-    document.querySelectorAll('.oculto-scroll').forEach((el) => globalRevealObserver.observe(el));
     const headerText = document.getElementById("header-text");
     const secoesTexto = {
         "inicio": " ",
@@ -796,24 +839,26 @@ document.addEventListener("DOMContentLoaded", () => {
         "contato": "Contato"
     };
 
-    const sectionObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                const idSecao = entry.target.id;
-                headerText.style.opacity = "0";
-                setTimeout(() => {
-                    if (secoesTexto[idSecao]) headerText.innerText = secoesTexto[idSecao];
-                    marcarItemMenuAtivo(idSecao === "inicio" ? null : `#${idSecao}`);
-                    headerText.style.opacity = "1";
-                }, 300);
-            }
-        });
-    }, { root: null, threshold: 0.5 });
+    if ('IntersectionObserver' in window && headerText) {
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    const idSecao = entry.target.id;
+                    headerText.style.opacity = "0";
+                    setTimeout(() => {
+                        if (secoesTexto[idSecao]) headerText.innerText = secoesTexto[idSecao];
+                        marcarItemMenuAtivo(idSecao === "inicio" ? null : `#${idSecao}`);
+                        headerText.style.opacity = "1";
+                    }, 300);
+                }
+            });
+        }, { root: null, threshold: 0.35 });
 
-    Object.keys(secoesTexto).forEach((id) => {
-        const elemento = document.getElementById(id);
-        if (elemento) sectionObserver.observe(elemento);
-    });
+        Object.keys(secoesTexto).forEach((id) => {
+            const elemento = document.getElementById(id);
+            if (elemento) sectionObserver.observe(elemento);
+        });
+    }
 
     aplicarCoresDoBannerAyahuasca();
     loadGallery();
@@ -822,8 +867,13 @@ document.addEventListener("DOMContentLoaded", () => {
     carregarProfissionais();
     setInterval(mudarNomeGratidao, 3000);
     mudarNomeGratidao();
+}
 
-});
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', inicializarAppInicio);
+} else {
+    inicializarAppInicio();
+}
 
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
@@ -879,4 +929,3 @@ async function enviarFormularioContato(event) {
         btn.innerText = 'Enviar Mensagem';
     }
 }
-```[cite: 1]
