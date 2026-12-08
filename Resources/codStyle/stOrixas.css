@@ -316,5 +316,5 @@ body.low-effects #detail-modal {
 body.low-effects .svg-orbit-cw,
 body.low-effects .svg-orbit-ccw,
 body.low-effects .svg-pulse {
-  animation: none !important;
+  animation-play-state: paused !important;
 }
