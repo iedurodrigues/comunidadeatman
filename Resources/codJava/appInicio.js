@@ -221,7 +221,10 @@ function abrirModalPrevisao(mesIndex, cardIndex) {
     const mes = historicoPrevisoes[mesIndex];
     const item = mes && mes.cards ? mes.cards[cardIndex] : null;
     if (item) {
-        abrirModal(`${item.titulo}`, item.conteudoHtml);
+        abrirModal(item.titulo, item.conteudoHtml, {
+            categoria: `Previsões • ${mes.mesTitulo || ''}`.replace(/\s•\s$/, ''),
+            subtitulo: item.periodo || ''
+        });
     }
 }
 
@@ -287,7 +290,12 @@ function mudarPaginaProfissionais(direcao) {
 
 function abrirModalPerfil(index) {
     const prof = profissionaisData[index];
-    if (prof) abrirModal(prof.nome, prof.resumo);
+    if (prof) {
+        abrirModal(prof.nome, prof.resumo, {
+            categoria: 'Profissionais',
+            subtitulo: prof.especialidade || ''
+        });
+    }
 }
 
 async function carregarEstudosDoGitHub() {
@@ -389,8 +397,12 @@ function abrirModalEstudoPorIndice(index) {
     const artigo = estudosCarregados[index];
     if (!artigo) return;
     const titulo = artigo.titulo || artigo.Title || artigo.Título || "Artigo sem Título";
+    const autor = artigo.autor || artigo.Autor || "Comunidade Atman";
     const conteudo = artigo.conteudo || artigo.Conteudo || "";
-    abrirModal(titulo, conteudo);
+    abrirModal(titulo, conteudo, {
+        categoria: 'Estudos e Reflexões',
+        subtitulo: `Por: ${autor}`
+    });
 }
 
 function mudarPaginaEstudos(direcao) {
@@ -460,20 +472,71 @@ function controlarCarrossel(direcao) {
     });
 }
 
-function abrirModal(titulo, conteudoHtml) {
+function atualizarBotaoAudioModal(estado) {
+    const label = document.getElementById('audio-btn-label');
+    const iconPlay = document.getElementById('audio-icon-play');
+    const iconPause = document.getElementById('audio-icon-pause');
+    if (!label) return;
+
+    if (estado === 'tocando') {
+        label.innerText = 'Pausar';
+        if (iconPlay) iconPlay.classList.add('hidden');
+        if (iconPause) iconPause.classList.remove('hidden');
+    } else if (estado === 'pausado') {
+        label.innerText = 'Retomar';
+        if (iconPlay) iconPlay.classList.remove('hidden');
+        if (iconPause) iconPause.classList.add('hidden');
+    } else {
+        label.innerText = 'Ouvir texto';
+        if (iconPlay) iconPlay.classList.remove('hidden');
+        if (iconPause) iconPause.classList.add('hidden');
+    }
+}
+
+function abrirModal(titulo, conteudoHtml, opcoes = {}) {
+    if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+    }
     textoAtualParaLeitura = `${titulo}. ${conteudoHtml}`;
     executandoAudio = false;
+    audioPausado = false;
+
+    const categoriaEl = document.getElementById('modal-categoria');
+    const subtituloEl = document.getElementById('modal-subtitulo');
+    const galeriaWrapper = document.getElementById('modal-galeria-wrapper');
+    const corpoScroll = document.getElementById('modal-corpo-scroll');
+
+    if (opcoes.categoria) {
+        categoriaEl.innerText = opcoes.categoria;
+        categoriaEl.classList.remove('hidden');
+    } else {
+        categoriaEl.innerText = '';
+        categoriaEl.classList.add('hidden');
+    }
+
+    if (opcoes.subtitulo) {
+        subtituloEl.innerText = opcoes.subtitulo;
+        subtituloEl.classList.remove('hidden');
+    } else {
+        subtituloEl.innerText = '';
+        subtituloEl.classList.add('hidden');
+    }
+
     document.getElementById('btn-modal-prev').classList.add('hidden');
     document.getElementById('btn-modal-next').classList.add('hidden');
     document.getElementById('modal-imagem').classList.add('hidden');
+    galeriaWrapper.classList.add('hidden');
+    galeriaWrapper.classList.remove('flex');
+
     document.getElementById('modal-titulo').innerText = titulo;
     document.getElementById('modal-texto').innerHTML = conteudoHtml;
-    document.getElementById('modal-texto').classList.remove('hidden');
     document.getElementById('modal-audio-container').classList.remove('hidden');
-    document.getElementById('btn-audio-player').innerHTML = '<span>Ouvir</span>';
+    corpoScroll.classList.remove('hidden');
+    atualizarBotaoAudioModal('parado');
+
     document.getElementById('modal-previsao').classList.remove('hidden');
     document.body.style.overflow = 'hidden';
-    document.getElementById('modal-texto').scrollTop = 0;
+    corpoScroll.scrollTop = 0;
 }
 
 function abrirModalSobre() {
@@ -482,16 +545,28 @@ function abrirModalSobre() {
         <p class='mb-4'><b>SOBRE ESTE RECURSO </b><hr>Desenvolvemos este canal para facilitar o acesso aos trabalhos que realizamos e ao material que disponibilizamos.</p>
         <p class='mb-4'>Você pode instalar o aplicativo salvando esta página na tela inicial do seu dispositivo Windows, Android, iOS e macOS.<hr>
         <b><small>Compilação: 33.0, de 01 de Dezembro de 2026</small></b>
-    `);
+    `, {
+        categoria: 'Institucional'
+    });
 }
 
 function abrirModalFoto(urlFoto) {
+    if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+    }
     textoAtualParaLeitura = "";
     executandoAudio = false;
-    document.getElementById('modal-texto').classList.add('hidden');
-    document.getElementById('modal-audio-container').classList.add('hidden');
+    audioPausado = false;
+
+    document.getElementById('modal-categoria').classList.add('hidden');
+    document.getElementById('modal-subtitulo').classList.add('hidden');
+    document.getElementById('modal-corpo-scroll').classList.add('hidden');
     document.getElementById('modal-titulo').innerText = 'Memórias';
     indexFotoAtual = listaFotosGaleria.indexOf(urlFoto);
+
+    const galeriaWrapper = document.getElementById('modal-galeria-wrapper');
+    galeriaWrapper.classList.remove('hidden');
+    galeriaWrapper.classList.add('flex');
 
     const imgModal = document.getElementById('modal-imagem');
     imgModal.src = urlFoto;
@@ -518,8 +593,13 @@ function fecharModal() {
     }
     executandoAudio = false;
     audioPausado = false;
-    const btnAudio = document.getElementById('btn-audio-player');
-    if (btnAudio) btnAudio.innerHTML = '<span>Ouvir</span>';
+    atualizarBotaoAudioModal('parado');
+
+    const galeriaWrapper = document.getElementById('modal-galeria-wrapper');
+    if (galeriaWrapper) {
+        galeriaWrapper.classList.add('hidden');
+        galeriaWrapper.classList.remove('flex');
+    }
 
     document.getElementById('modal-imagem').classList.add('hidden');
     document.getElementById('btn-modal-prev').classList.add('hidden');
@@ -530,8 +610,6 @@ function fecharModal() {
 }
 
 function controlarAudio() {
-    const btnAudio = document.getElementById('btn-audio-player');
-
     if (!window.speechSynthesis) {
         alert("Desculpe, o seu dispositivo não suporta a leitura de texto em voz alta.");
         return;
@@ -540,14 +618,14 @@ function controlarAudio() {
     if (executandoAudio && !audioPausado) {
         window.speechSynthesis.pause();
         audioPausado = true;
-        btnAudio.innerHTML = '<span>Retomar</span>';
+        atualizarBotaoAudioModal('pausado');
         return;
     }
 
     if (executandoAudio && audioPausado) {
         window.speechSynthesis.resume();
         audioPausado = false;
-        btnAudio.innerHTML = '<span>Pausar</span>';
+        atualizarBotaoAudioModal('tocando');
         return;
     }
 
@@ -571,13 +649,21 @@ function controlarAudio() {
     fala.lang = 'pt-BR';
     fala.rate = 1.0;
 
-    fala.onend = () => { executandoAudio = false; audioPausado = false; btnAudio.innerHTML = '<span>Ouvir</span>'; };
-    fala.onerror = () => { executandoAudio = false; audioPausado = false; btnAudio.innerHTML = '<span>Ouvir</span>'; };
+    fala.onend = () => {
+        executandoAudio = false;
+        audioPausado = false;
+        atualizarBotaoAudioModal('parado');
+    };
+    fala.onerror = () => {
+        executandoAudio = false;
+        audioPausado = false;
+        atualizarBotaoAudioModal('parado');
+    };
 
     window.speechSynthesis.speak(fala);
     executandoAudio = true;
     audioPausado = false;
-    btnAudio.innerHTML = '<span>Pausar</span>';
+    atualizarBotaoAudioModal('tocando');
 }
 
 function copyPix() {
@@ -793,3 +879,4 @@ async function enviarFormularioContato(event) {
         btn.innerText = 'Enviar Mensagem';
     }
 }
+```[cite: 1]
