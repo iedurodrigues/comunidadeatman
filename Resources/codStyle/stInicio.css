@@ -344,15 +344,15 @@ img { -webkit-user-drag: none; }
 .posicoes-astrologicas {
     margin-top: 0.85rem;
     padding: 0.45rem 0.85rem;
-    border-left: 2px solid rgba(74, 55, 40, 0.3);
-    background-color: rgba(74, 55, 40, 0.035);
+    border-left: 2px solid rgba(45, 58, 39, 0.35);
+    background-color: rgba(45, 58, 39, 0.05);
     border-radius: 0 0.4rem 0.4rem 0;
     font-size: 0.84rem;
     line-height: 1.5;
-    color: rgba(74, 55, 40, 0.85);
+    color: #2D3A27;
 }
 
 .posicoes-astrologicas b {
-    color: #4A3728;
+    color: #2D3A27;
     font-weight: 600;
 }
