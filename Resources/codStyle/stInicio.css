@@ -313,3 +313,13 @@ img { -webkit-user-drag: none; }
     background-color: #FEFAE0;
     color: #2D3A27;
 }
+
+.animacao-pausada .aura-anel-externo,
+.animacao-pausada .aura-anel-interno,
+.animacao-pausada .anim-respirar,
+.animacao-pausada .banner-estrelas,
+.animacao-pausada .banner-luzes-douradas,
+.animacao-pausada .card-ayahuasca-bg,
+.animacao-pausada .galeria-horizontal-infinita {
+    animation-play-state: paused !important;
+}
