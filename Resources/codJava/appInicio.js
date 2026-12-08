@@ -661,17 +661,16 @@ function extrairBlocosLeituraModal() {
 
     if (corpoEl) {
         const clone = corpoEl.cloneNode(true);
-        const nosBloco = clone.querySelectorAll('p, div, li');
+        clone.querySelectorAll('script, style, button, input, select, textarea').forEach(el => el.remove());
 
-        if (nosBloco.length > 0) {
-            nosBloco.forEach(no => {
-                const limpo = limparTextoBlocoAudio(no.innerHTML);
-                if (limpo) blocos.push(limpo);
-            });
-        } else {
-            const limpo = limparTextoBlocoAudio(clone.innerHTML);
+        const htmlComMarcadores = clone.innerHTML
+            .replace(/<\/(p|div|li|blockquote|h[1-6]|label|legend)>/gi, '||BLOCO||')
+            .replace(/<hr\s*\/?>/gi, '||BLOCO||');
+
+        htmlComMarcadores.split('||BLOCO||').forEach(parte => {
+            const limpo = limparTextoBlocoAudio(parte);
             if (limpo) blocos.push(limpo);
-        }
+        });
     }
 
     return blocos;
