@@ -295,3 +295,14 @@ img { -webkit-user-drag: none; }
     background: rgba(45, 58, 39, 0.25);
     border-radius: 9999px;
 }
+
+#modal-previsao:not(.hidden) {
+    display: flex;
+}
+
+#select-historico-previsoes option {
+    letter-spacing: normal;
+    text-transform: none;
+    background-color: #FEFAE0;
+    color: #2D3A27;
+}
