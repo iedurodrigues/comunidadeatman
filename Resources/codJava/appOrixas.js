@@ -1,7 +1,9 @@
+let ultimaCorAplicada = '';
 function atualizarCorNavegador(corHex) {
+  if (ultimaCorAplicada === corHex) return;
+  ultimaCorAplicada = corHex;
   document.documentElement.style.backgroundColor = corHex;
   document.body.style.backgroundColor = corHex;
-
   document.querySelectorAll('meta[name="theme-color"]').forEach((tag) => tag.remove());
   const meta = document.createElement('meta');
   meta.name = 'theme-color';
