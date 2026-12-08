@@ -225,7 +225,7 @@ function abrirModalPrevisao(mesIndex, cardIndex) {
     const item = mes && mes.cards ? mes.cards[cardIndex] : null;
     if (item) {
         abrirModal(item.titulo, item.conteudoHtml, {
-            categoria: `Previsões • ${mes.mesTitulo || ''}`.replace(/\s•\s$/, ''),
+            categoria: `${mes.mesTitulo || ''}`.replace(/\s•\s$/, ''),
             subtitulo: item.periodo || ''
         });
     }
@@ -812,6 +812,18 @@ function inicializarAppInicio() {
         }, { threshold: 0.05 });
 
         document.querySelectorAll('.oculto-scroll').forEach((el) => globalRevealObserver.observe(el));
+
+        const secoesAnimadas = ['inicio', 'ayahuasca', 'memorias', 'contribua']
+            .map(id => document.getElementById(id))
+            .filter(Boolean);
+
+        const pausaAnimacaoObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                entry.target.classList.toggle('animacao-pausada', !entry.isIntersecting);
+            });
+        }, { threshold: 0.02 });
+
+        secoesAnimadas.forEach(secao => pausaAnimacaoObserver.observe(secao));
     } else {
         document.querySelectorAll('.oculto-scroll').forEach((el) => el.classList.add('revelado-scroll'));
     }
