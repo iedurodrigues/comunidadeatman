@@ -197,12 +197,14 @@
                 <label for="select-historico-previsoes" class="block text-[11px] uppercase tracking-[0.25em] text-[#4A3728]/75 mb-3 font-medium">
                     Período:
                 </label>
-                <div class="relative inline-block">
-                    <select id="select-historico-previsoes" onchange="renderizarPrevisaoSelecionada(Number(this.value), true)" class="appearance-none bg-white/80 text-[#2D3A27] border border-[#2D3A27]/25 rounded-full pl-8 pr-10 py-2.5 text-xs uppercase tracking-[0.2em] text-center [text-align-last:center] cursor-pointer focus:outline-none focus:border-[#2D3A27] shadow-sm">
+                <div class="relative inline-flex items-center">
+                    <select id="select-historico-previsoes"
+                            onchange="renderizarPrevisaoSelecionada(Number(this.value), true)"
+                            class="appearance-none bg-white/80 text-[#2D3A27] border border-[#2D3A27]/25 rounded-full pl-5 pr-9 py-2 text-xs uppercase tracking-[0.15em] font-medium leading-normal cursor-pointer focus:outline-none focus:border-[#2D3A27] shadow-sm">
                     </select>
-                    <span class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[10px] text-[#2D3A27]/70">
-                        &#9662;
-                    </span>
+                    <svg class="pointer-events-none absolute right-3.5 w-3.5 h-3.5 text-[#2D3A27]/70" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                    </svg>
                 </div>
             </div>
         </div>
