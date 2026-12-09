@@ -944,6 +944,72 @@ function inicializarAppInicio() {
     carregarProfissionais();
     setInterval(mudarNomeGratidao, 3000);
     mudarNomeGratidao();
+    gerenciarAvisoOffline();
+}
+
+function gerenciarAvisoOffline() {
+    const CHAVE_ULTIMA_ATUALIZACAO = 'atman_ultima_atualizacao';
+
+    function formatarDataHora(isoString) {
+        const data = new Date(isoString);
+        if (isNaN(data.getTime())) return '';
+        const dia = String(data.getDate()).padStart(2, '0');
+        const mes = String(data.getMonth() + 1).padStart(2, '0');
+        const ano = data.getFullYear();
+        const hora = String(data.getHours()).padStart(2, '0');
+        const min = String(data.getMinutes()).padStart(2, '0');
+        return `${dia}/${mes}/${ano} às ${hora}:${min}`;
+    }
+
+    function criarOuObterBanner() {
+        let banner = document.getElementById('banner-modo-offline');
+        if (!banner) {
+            banner = document.createElement('div');
+            banner.id = 'banner-modo-offline';
+            banner.setAttribute('role', 'status');
+            banner.setAttribute('aria-live', 'polite');
+            banner.style.cssText = [
+                'position: fixed',
+                'bottom: calc(1rem + env(safe-area-inset-bottom, 0px))',
+                'left: 50%',
+                'transform: translateX(-50%)',
+                'z-index: 60',
+                'background: rgba(45, 58, 39, 0.94)',
+                'color: #FEFAE0',
+                'border: 1px solid rgba(233, 237, 201, 0.25)',
+                'backdrop-filter: blur(8px)',
+                '-webkit-backdrop-filter: blur(8px)',
+                'padding: 0.55rem 1.1rem',
+                'border-radius: 9999px',
+                'font-size: 0.75rem',
+                'letter-spacing: 0.03em',
+                'box-shadow: 0 8px 24px rgba(0,0,0,0.35)',
+                'text-align: center',
+                'max-width: 92vw',
+                'display: none'
+            ].join(';');
+            document.body.appendChild(banner);
+        }
+        return banner;
+    }
+
+    function atualizarStatusConexao() {
+        const banner = criarOuObterBanner();
+
+        if (navigator.onLine) {
+            localStorage.setItem(CHAVE_ULTIMA_ATUALIZACAO, new Date().toISOString());
+            banner.style.display = 'none';
+        } else {
+            const salvo = localStorage.getItem(CHAVE_ULTIMA_ATUALIZACAO);
+            const dataFormatada = salvo ? formatarDataHora(salvo) : 'data indisponível';
+            banner.textContent = `Você está no modo off-line • última atualização em ${dataFormatada}`;
+            banner.style.display = 'block';
+        }
+    }
+
+    window.addEventListener('online', atualizarStatusConexao);
+    window.addEventListener('offline', atualizarStatusConexao);
+    atualizarStatusConexao();
 }
 
 if (document.readyState === 'loading') {
@@ -997,4 +1063,11 @@ async function enviarFormularioContato(event) {
         btn.disabled = false;
         btn.innerText = 'Enviar Mensagem';
     }
+}
+
+if ('serviceWorker' in navigator && !navigator.serviceWorker.controller) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./OneSignalSDKWorker.js')
+            .catch(err => console.error('Erro ao registrar Service Worker:', err));
+    });
 }
