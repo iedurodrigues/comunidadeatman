@@ -1076,7 +1076,7 @@ function gerenciarAvisoOffline() {
             const salvo = localStorage.getItem(CHAVE_ULTIMA_ATUALIZACAO);
             const dataFormatada = salvo ? formatarDataHora(salvo) : 'data indisponível';
             if (textoSpan) {
-                textoSpan.textContent = `Modo off-line • última atualização em ${dataFormatada}`;
+                textoSpan.textContent = `Modo off-line • Atualizado em ${dataFormatada}`;
             }
             wrapper.style.display = 'inline-flex';
             definirEstadoBanner(true);
