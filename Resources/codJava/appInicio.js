@@ -23,6 +23,8 @@ const ITENS_POR_PAGINA_PROF = 3;
 let historicoPrevisoes = [];
 let indiceMesPrevisao = 0;
 
+let estaRealmenteOnline = navigator.onLine;
+
 function rgbParaHsl(r, g, b) {
     r /= 255;
     g /= 255;
@@ -575,8 +577,7 @@ function abrirModal(titulo, conteudoHtml, opcoes = {}) {
     corpoScroll.scrollTop = 0;
 }
 
-function abrirModalSobre() {
-    const online = navigator.onLine;
+function formatarBadgeStatusConexao(online) {
     const ultimaAtualizacao = localStorage.getItem('atman_ultima_atualizacao');
     let textoSincronizacao = '';
 
@@ -591,9 +592,21 @@ function abrirModalSobre() {
         }
     }
 
-    const badgeStatus = online
-        ? `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#2D3A27]/15 text-[#2D3A27]">● Online${textoSincronizacao}</span>`
-        : `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-900/15 text-amber-900">● Modo Off-line ativo${textoSincronizacao}</span>`;
+    if (online) {
+        return {
+            classe: 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#2D3A27]/15 text-[#2D3A27]',
+            texto: `● Online${textoSincronizacao}`
+        };
+    }
+
+    return {
+        classe: 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-900/15 text-amber-900',
+        texto: `● Modo Off-line ativo${textoSincronizacao}`
+    };
+}
+
+function abrirModalSobre() {
+    const statusInicial = formatarBadgeStatusConexao(estaRealmenteOnline);
 
     abrirModal('Sobre o Atman', `
         <div class='titulo-secao'>SOBRE ESTE RECURSO</div>
@@ -603,7 +616,7 @@ function abrirModalSobre() {
         <div class='p-4 rounded-2xl bg-[#2D3A27]/[0.05] border border-[#2D3A27]/15 mb-4'>
             <div class='flex flex-wrap items-center justify-between gap-2 mb-2'>
                 <strong class='text-[#2D3A27] text-sm'>Consulta sem conexão</strong>
-                ${badgeStatus}
+                <span id='modal-sobre-status-conexao' class='${statusInicial.classe}'>${statusInicial.texto}</span>
             </div>
             <p class='text-xs sm:text-sm text-[#4A3728]/90 leading-relaxed'>
                 Os conteúdos e páginas previamente carregados permanecem acessíveis mesmo sem internet. Quando a conexão cair, um indicador discreto no canto inferior esquerdo mostra o modo off-line e o horário da última sincronização.
@@ -640,6 +653,10 @@ function abrirModalSobre() {
     `, {
         categoria: 'Institucional'
     });
+
+    if (typeof window.verificarConexaoAtman === 'function') {
+        window.verificarConexaoAtman();
+    }
 }
 
 function abrirModalFoto(urlFoto) {
@@ -1005,207 +1022,9 @@ function gerenciarAvisoOffline() {
     const CHAVE_ULTIMA_ATUALIZACAO = 'atman_ultima_atualizacao';
     let bannerExpandido = true;
     let ultimoScrollY = window.scrollY;
+    let verificacaoEmAndamento = false;
 
     function formatarDataHora(isoString) {
         const data = new Date(isoString);
         if (isNaN(data.getTime())) return '';
-        const dia = String(data.getDate()).padStart(2, '0');
-        const mes = String(data.getMonth() + 1).padStart(2, '0');
-        const hora = String(data.getHours()).padStart(2, '0');
-        const min = String(data.getMinutes()).padStart(2, '0');
-        return `${dia}/${mes} às ${hora}:${min}`;
-    }
-
-    function criarOuObterWidget() {
-        let wrapper = document.getElementById('widget-modo-offline');
-        if (!wrapper) {
-            wrapper = document.createElement('div');
-            wrapper.id = 'widget-modo-offline';
-            wrapper.setAttribute('role', 'status');
-            wrapper.setAttribute('aria-live', 'polite');
-            wrapper.style.cssText = [
-                'position: fixed',
-                'bottom: calc(1rem + env(safe-area-inset-bottom, 0px))',
-                'left: 1rem',
-                'z-index: 60',
-                'display: none',
-                'align-items: center',
-                'background: rgba(45, 58, 39, 0.94)',
-                'color: #FEFAE0',
-                'border: 1px solid rgba(233, 237, 201, 0.28)',
-                'backdrop-filter: blur(10px)',
-                '-webkit-backdrop-filter: blur(10px)',
-                'border-radius: 9999px',
-                'box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35)',
-                'max-width: calc(100vw - 2rem)',
-                'overflow: hidden',
-                'transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
-            ].join(';');
-
-            const btnAviao = document.createElement('button');
-            btnAviao.type = 'button';
-            btnAviao.id = 'btn-aviao-offline';
-            btnAviao.setAttribute('aria-label', 'Alternar aviso de modo off-line');
-            btnAviao.style.cssText = [
-                'width: 2.5rem',
-                'height: 2.5rem',
-                'display: flex',
-                'align-items: center',
-                'justify-content: center',
-                'flex-shrink: 0',
-                'background: transparent',
-                'border: none',
-                'color: #E9EDC9',
-                'cursor: pointer',
-                'padding: 0'
-            ].join(';');
-
-            btnAviao.innerHTML = `
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
-                </svg>
-            `;
-
-            const textoSpan = document.createElement('span');
-            textoSpan.id = 'texto-modo-offline';
-            textoSpan.style.cssText = [
-                'font-size: 0.75rem',
-                'letter-spacing: 0.02em',
-                'line-height: 1.35',
-                'white-space: nowrap',
-                'overflow: hidden',
-                'text-overflow: ellipsis',
-                'max-width: 75vw',
-                'padding-right: 1rem',
-                'opacity: 1',
-                'transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, padding 0.35s ease'
-            ].join(';');
-
-            btnAviao.addEventListener('click', () => {
-                definirEstadoBanner(!bannerExpandido);
-            });
-
-            textoSpan.addEventListener('click', () => {
-                if (bannerExpandido) definirEstadoBanner(false);
-            });
-
-            wrapper.appendChild(btnAviao);
-            wrapper.appendChild(textoSpan);
-            document.body.appendChild(wrapper);
-        }
-        return wrapper;
-    }
-
-    function definirEstadoBanner(expandir) {
-        const textoSpan = document.getElementById('texto-modo-offline');
-        const btnAviao = document.getElementById('btn-aviao-offline');
-        if (!textoSpan || !btnAviao) return;
-
-        bannerExpandido = expandir;
-
-        if (expandir) {
-            textoSpan.style.maxWidth = '75vw';
-            textoSpan.style.paddingRight = '1rem';
-            textoSpan.style.opacity = '1';
-            btnAviao.setAttribute('aria-expanded', 'true');
-            btnAviao.title = 'Recolher aviso off-line';
-        } else {
-            textoSpan.style.maxWidth = '0px';
-            textoSpan.style.paddingRight = '0px';
-            textoSpan.style.opacity = '0';
-            btnAviao.setAttribute('aria-expanded', 'false');
-            btnAviao.title = 'Você está no modo off-line (clique para ver detalhes)';
-        }
-    }
-
-    function atualizarStatusConexao() {
-        const wrapper = criarOuObterWidget();
-        const textoSpan = document.getElementById('texto-modo-offline');
-
-        if (navigator.onLine) {
-            localStorage.setItem(CHAVE_ULTIMA_ATUALIZACAO, new Date().toISOString());
-            wrapper.style.display = 'none';
-        } else {
-            const salvo = localStorage.getItem(CHAVE_ULTIMA_ATUALIZACAO);
-            const dataFormatada = salvo ? formatarDataHora(salvo) : 'data indisponível';
-            if (textoSpan) {
-                textoSpan.textContent = salvo
-                    ? `Modo off-line • Atualizado em ${dataFormatada}`
-                    : 'Modo off-line • Atualização indisponível';
-            }
-            wrapper.style.display = 'inline-flex';
-            definirEstadoBanner(true);
-        }
-    }
-
-    window.addEventListener('scroll', () => {
-        if (!navigator.onLine && bannerExpandido && Math.abs(window.scrollY - ultimoScrollY) > 25) {
-            definirEstadoBanner(false);
-        }
-        ultimoScrollY = window.scrollY;
-    }, { passive: true });
-
-    window.addEventListener('online', atualizarStatusConexao);
-    window.addEventListener('offline', atualizarStatusConexao);
-    atualizarStatusConexao();
-}
-
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', inicializarAppInicio);
-} else {
-    inicializarAppInicio();
-}
-
-const URL_APPS_SCRIPT_CONTATO = 'https://script.google.com/macros/s/AKfycbyfZOdKY0LK29WaI4vvWGvj7eDyuCjwIxZJcF7UhZD6mhipSKYuLvvCbzDg51Eg8tjQ/exec';
-
-async function enviarFormularioContato(event) {
-    event.preventDefault();
-
-    const form = document.getElementById('form-contato');
-    const btn = document.getElementById('btn-enviar-contato');
-    const feedback = document.getElementById('contato-feedback');
-
-    const payload = {
-        nome: document.getElementById('contato-nome').value.trim(),
-        email: document.getElementById('contato-email').value.trim(),
-        assunto: document.getElementById('contato-assunto').value,
-        mensagem: document.getElementById('contato-mensagem').value.trim(),
-        empresa: document.getElementById('contato-empresa').value
-    };
-
-    btn.disabled = true;
-    btn.innerText = 'Enviando...';
-    feedback.classList.add('hidden');
-
-    try {
-        const response = await fetch(URL_APPS_SCRIPT_CONTATO, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-        });
-
-        const resultado = await response.json();
-
-        if (resultado.status === 'ok') {
-            feedback.className = 'text-sm text-center rounded-2xl px-4 py-3 bg-[#E9EDC9]/15 text-[#E9EDC9] border border-[#E9EDC9]/30';
-            feedback.innerText = 'Mensagem enviada, em breve te retornaremos.';
-            form.reset();
-        } else {
-            throw new Error(resultado.mensagem || 'Erro no envio');
-        }
-    } catch (erro) {
-        console.error('Erro ao enviar formulário:', erro);
-        feedback.className = 'text-sm text-center rounded-2xl px-4 py-3 bg-red-950/50 text-red-200 border border-red-400/30';
-        feedback.innerHTML = 'Não foi possível enviar pelo formulário agora. Se preferir, envie para <a href="mailto:contato@comunidadeatman.org" class="underline font-semibold">contato@comunidadeatman.org</a>.';
-    } finally {
-        btn.disabled = false;
-        btn.innerText = 'Enviar Mensagem';
-    }
-}
-
-if ('serviceWorker' in navigator && !navigator.serviceWorker.controller) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./OneSignalSDKWorker.js')
-            .catch(err => console.error('Erro ao registrar Service Worker:', err));
-    });
-}
+        const dia = String(data.get
