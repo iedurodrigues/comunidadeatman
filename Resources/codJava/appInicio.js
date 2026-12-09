@@ -957,10 +957,9 @@ function gerenciarAvisoOffline() {
         if (isNaN(data.getTime())) return '';
         const dia = String(data.getDate()).padStart(2, '0');
         const mes = String(data.getMonth() + 1).padStart(2, '0');
-        const ano = data.getFullYear();
         const hora = String(data.getHours()).padStart(2, '0');
         const min = String(data.getMinutes()).padStart(2, '0');
-        return `${dia}/${mes}/${ano} às ${hora}:${min}`;
+        return `${dia}/${mes} às ${hora}:${min}`;
     }
 
     function criarOuObterWidget() {
@@ -1076,14 +1075,15 @@ function gerenciarAvisoOffline() {
             const salvo = localStorage.getItem(CHAVE_ULTIMA_ATUALIZACAO);
             const dataFormatada = salvo ? formatarDataHora(salvo) : 'data indisponível';
             if (textoSpan) {
-                textoSpan.textContent = `Modo off-line • Atualizado em ${dataFormatada}`;
+                textoSpan.textContent = salvo
+                    ? `Modo off-line • Atualizado em ${dataFormatada}`
+                    : 'Modo off-line • Atualização indisponível';
             }
             wrapper.style.display = 'inline-flex';
             definirEstadoBanner(true);
         }
     }
 
-    // Recolhe o texto para dentro do ícone de avião assim que o usuário rolar a página
     window.addEventListener('scroll', () => {
         if (!navigator.onLine && bannerExpandido && Math.abs(window.scrollY - ultimoScrollY) > 25) {
             definirEstadoBanner(false);
