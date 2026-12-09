@@ -318,3 +318,11 @@ body.low-effects .svg-orbit-ccw,
 body.low-effects .svg-pulse {
   animation-play-state: paused !important;
 }
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
