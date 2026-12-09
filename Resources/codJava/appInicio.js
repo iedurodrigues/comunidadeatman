@@ -1,4 +1,3 @@
-```javascript
 const GITHUB_USER = 'iedurodrigues';
 const GITHUB_REPO = 'comunidadeatman';
 
