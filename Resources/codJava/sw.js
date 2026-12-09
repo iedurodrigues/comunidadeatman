@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atman-v5';
+const CACHE_NAME = 'atman-v6';
 
 const STATIC_ASSETS = [
   './',
@@ -18,7 +18,12 @@ const STATIC_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(STATIC_ASSETS))
+    caches.open(CACHE_NAME).then(async (cache) => {
+      // Salva cada arquivo individualmente: se algum nome não existir, não cancela os demais
+      await Promise.allSettled(
+        STATIC_ASSETS.map((url) => cache.add(url).catch(() => null))
+      );
+    })
   );
   self.skipWaiting();
 });
@@ -51,6 +56,19 @@ self.addEventListener('fetch', (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req, { ignoreSearch: true }))
+      .catch(async () => {
+        const cached = await caches.match(req, { ignoreSearch: true });
+        if (cached) return cached;
+
+        if (req.mode === 'navigate') {
+          const fallbackPage = await caches.match('./index.html');
+          if (fallbackPage) return fallbackPage;
+        }
+
+        return new Response('Sem conexão no momento.', {
+          status: 503,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+        });
+      })
   );
 });
