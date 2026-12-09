@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atman-v7';
+const CACHE_NAME = 'atman-v8';
 
 const STATIC_ASSETS = [
   './',
@@ -16,14 +16,19 @@ const STATIC_ASSETS = [
   './Resources/arqvIMG/ico512.png'
 ];
 
-// Remove a flag "redirected" exigida pelo Safari iOS
-async function limparRedirecionamento(response) {
-  if (!response || !response.redirected) return response;
-  const body = await response.blob();
-  return new Response(body, {
-    status: response.status,
-    statusText: response.statusText,
-    headers: response.headers
+async function criarRespostaLimpa(response) {
+  if (!response) return response;
+  if (!response.redirected && response.status === 200) return response;
+
+  const buffer = await response.arrayBuffer();
+  const headers = new Headers();
+  const contentType = response.headers.get('Content-Type');
+  if (contentType) headers.set('Content-Type', contentType);
+
+  return new Response(buffer, {
+    status: 200,
+    statusText: 'OK',
+    headers
   });
 }
 
@@ -33,9 +38,9 @@ self.addEventListener('install', (event) => {
       await Promise.allSettled(
         STATIC_ASSETS.map(async (url) => {
           try {
-            const res = await fetch(url);
-            if (res && res.status === 200) {
-              const cleanRes = await limparRedirecionamento(res);
+            const res = await fetch(url, { redirect: 'follow' });
+            if (res && res.ok) {
+              const cleanRes = await criarRespostaLimpa(res);
               await cache.put(url, cleanRes);
             }
           } catch (e) {}
@@ -68,22 +73,23 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     fetch(req)
       .then(async (res) => {
-        if (res && res.status === 200) {
-          const cleanRes = await limparRedirecionamento(res.clone());
+        if (res && res.ok) {
+          const cleanRes = await criarRespostaLimpa(res.clone());
           caches.open(CACHE_NAME).then((cache) => cache.put(req, cleanRes));
         }
         return res;
       })
       .catch(async () => {
-        const cached = await caches.match(req, { ignoreSearch: true });
-        if (cached) return limparRedirecionamento(cached);
-
         if (req.mode === 'navigate') {
           const fallbackPage =
+            (await caches.match(req, { ignoreSearch: true })) ||
             (await caches.match('./index.html')) ||
             (await caches.match('./'));
-          if (fallbackPage) return limparRedirecionamento(fallbackPage);
+          if (fallbackPage) return criarRespostaLimpa(fallbackPage);
         }
+
+        const cached = await caches.match(req, { ignoreSearch: true });
+        if (cached) return criarRespostaLimpa(cached);
 
         return new Response('Sem conexão no momento.', {
           status: 503,
