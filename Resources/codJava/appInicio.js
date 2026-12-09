@@ -952,14 +952,6 @@ if (document.readyState === 'loading') {
     inicializarAppInicio();
 }
 
-if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('Resources/codJava/sw.js')
-            .then(reg => reg.update())
-            .catch(err => console.error('Erro ao registrar Service Worker:', err));
-    });
-}
-
 const URL_APPS_SCRIPT_CONTATO = 'https://script.google.com/macros/s/AKfycbyfZOdKY0LK29WaI4vvWGvj7eDyuCjwIxZJcF7UhZD6mhipSKYuLvvCbzDg51Eg8tjQ/exec';
 
 async function enviarFormularioContato(event) {
