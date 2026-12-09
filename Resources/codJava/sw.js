@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atman-v8';
+const CACHE_NAME = 'atman-v9';
 
 const STATIC_ASSETS = [
   './',
@@ -11,10 +11,19 @@ const STATIC_ASSETS = [
   './Resources/codJava/appInicio.js',
   './Resources/codJava/appOrixas.js',
   './Resources/codJava/appGeometrias.js',
+  './Resources/codJson/previsoes.json',
+  './Resources/codJson/profissionais.json',
   './Resources/arqvIMG/LogoCirc.png',
   './Resources/arqvIMG/ico192.png',
   './Resources/arqvIMG/ico512.png'
 ];
+
+// Remove apenas o parâmetro ?t= (cache-buster) para padronizar a chave no cache
+function normalizarUrlCache(requestUrl) {
+  const url = new URL(requestUrl);
+  url.searchParams.delete('t');
+  return url.toString();
+}
 
 async function criarRespostaLimpa(response) {
   if (!response) return response;
@@ -70,26 +79,33 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  const cacheKey = normalizarUrlCache(req.url);
+
   event.respondWith(
     fetch(req)
       .then(async (res) => {
-        if (res && res.ok) {
-          const cleanRes = await criarRespostaLimpa(res.clone());
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, cleanRes));
+        if (res && (res.status === 200 || res.type === 'opaque')) {
+          const clone = res.clone();
+          const toStore = res.type === 'opaque' ? clone : await criarRespostaLimpa(clone);
+          caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, toStore));
         }
         return res;
       })
       .catch(async () => {
         if (req.mode === 'navigate') {
           const fallbackPage =
-            (await caches.match(req, { ignoreSearch: true })) ||
+            (await caches.match(cacheKey)) ||
             (await caches.match('./index.html')) ||
             (await caches.match('./'));
           if (fallbackPage) return criarRespostaLimpa(fallbackPage);
         }
 
-        const cached = await caches.match(req, { ignoreSearch: true });
-        if (cached) return criarRespostaLimpa(cached);
+        const cached =
+          (await caches.match(cacheKey)) ||
+          (await caches.match(req, { ignoreSearch: true }));
+        if (cached) {
+          return cached.type === 'opaque' ? cached : criarRespostaLimpa(cached);
+        }
 
         return new Response('Sem conexão no momento.', {
           status: 503,
