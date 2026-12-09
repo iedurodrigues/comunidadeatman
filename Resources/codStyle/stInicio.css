@@ -47,15 +47,30 @@ img { -webkit-user-drag: none; }
 .card-ayahuasca-bg {
     position: relative;
     z-index: 2;
+    isolation: isolate;
+    background: linear-gradient(
+        135deg,
+        var(--aya-cor-1, #09173D) 0%,
+        var(--aya-cor-3, #112140) 100%
+    );
+}
+
+.card-ayahuasca-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
     background: linear-gradient(
         -45deg,
-        var(--aya-cor-1, #09173D),
-        var(--aya-cor-2, #631C1C),
-        var(--aya-cor-3, #112140),
-        var(--aya-cor-1, #09173D)
+        var(--aya-cor-2, #631C1C) 0%,
+        var(--aya-cor-1, #09173D) 55%,
+        var(--aya-cor-2, #631C1C) 100%
     );
-    background-size: 300% 300%;
-    animation: animacaoCoresAyahuasca 12s ease infinite;
+    will-change: opacity;
+    transform: translateZ(0);
+    animation: animacaoCoresAyahuasca 6s ease-in-out infinite alternate;
+    pointer-events: none;
 }
 
 .btn-copy { background-color: var(--verde-claro); color: var(--verde-floresta); transition: all 0.3s ease; }
@@ -67,7 +82,7 @@ img { -webkit-user-drag: none; }
 
 @keyframes girarLento { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 @keyframes girarReverso { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
-@keyframes animacaoCoresAyahuasca { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes animacaoCoresAyahuasca { 0% { opacity: 0.15; } 100% { opacity: 0.95; } }
 @keyframes rolagemHorizontal { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes girarBorda { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
@@ -78,7 +93,12 @@ img { -webkit-user-drag: none; }
 .aura-anel-interno { opacity: 0.25; filter: drop-shadow(0 0 4px rgba(254, 250, 224, 0.2)); animation: girarReverso 45s linear infinite; }
 .fade-in { animation: fadeIn 0.4s ease-in-out; }
 .anim-respirar { animation: respiracao 6s ease-in-out infinite; }
-.oculto-scroll { opacity: 0; transform: translateY(40px); transition: all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.oculto-scroll {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
 .revelado-scroll { opacity: 1; transform: translateY(0); }
 
 .galeria-horizontal-infinita { display: flex; gap: 1.5rem; width: max-content; animation: rolagemHorizontal 30s linear infinite; }
@@ -193,6 +213,8 @@ img { -webkit-user-drag: none; }
         radial-gradient(1px 1px at 68% 76%, rgba(255, 255, 255, 0.55) 50%, transparent 100%),
         radial-gradient(1px 1px at 79% 25%, rgba(254, 250, 224, 0.65) 50%, transparent 100%),
         radial-gradient(1.5px 1.5px at 91% 64%, rgba(233, 237, 201, 0.6) 50%, transparent 100%);
+    will-change: opacity;
+    transform: translateZ(0);
     animation: piscarEstrelas 5s ease-in-out infinite alternate;
 }
 
@@ -215,6 +237,8 @@ img { -webkit-user-drag: none; }
         radial-gradient(1.5px 1.5px at 73% 74%, rgba(217, 119, 6, 0.45) 50%, transparent 100%),
         radial-gradient(2px 2px at 85% 28%, rgba(202, 138, 4, 0.55) 50%, transparent 100%),
         radial-gradient(2.5px 2.5px at 93% 68%, rgba(180, 83, 9, 0.45) 50%, transparent 100%);
+    will-change: opacity;
+    transform: translateZ(0);
     animation: piscarEstrelas 6s ease-in-out infinite alternate;
 }
 
@@ -224,7 +248,6 @@ img { -webkit-user-drag: none; }
 }
 
 .portal-pill {
-    backdrop-filter: blur(4px);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
 }
 
@@ -235,7 +258,8 @@ img { -webkit-user-drag: none; }
 
 @media (prefers-reduced-motion: reduce) {
     .banner-estrelas,
-    .banner-luzes-douradas {
+    .banner-luzes-douradas,
+    .card-ayahuasca-bg::before {
         animation: none;
         opacity: 0.7;
     }
@@ -319,7 +343,7 @@ img { -webkit-user-drag: none; }
 .animacao-pausada .anim-respirar,
 .animacao-pausada .banner-estrelas,
 .animacao-pausada .banner-luzes-douradas,
-.animacao-pausada .card-ayahuasca-bg,
+.animacao-pausada .card-ayahuasca-bg::before,
 .animacao-pausada .galeria-horizontal-infinita {
     animation-play-state: paused !important;
 }
