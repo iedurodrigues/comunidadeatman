@@ -22,7 +22,7 @@
 
     <script src="https://cdn.tailwindcss.com"></script>
 	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="Resources/codStyle/stOrixas.css">
+    <link rel="stylesheet" href="/stOrixas.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com" />
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
@@ -135,15 +135,15 @@
           </button>
         </div>
 
-        <div class="flex flex-wrap gap-1.5 mt-3">
-          <button type="button" data-quick-term="Fé" class="quick-chip text-xs px-2.5 py-1 rounded-full border cursor-pointer opacity-80 hover:opacity-100" style="border-color: var(--surface-border);">Fé</button>
-          <button type="button" data-quick-term="Justiça" class="quick-chip text-xs px-2.5 py-1 rounded-full border cursor-pointer opacity-80 hover:opacity-100" style="border-color: var(--surface-border);">Justiça</button>
-          <button type="button" data-quick-term="Cura" class="quick-chip text-xs px-2.5 py-1 rounded-full border cursor-pointer opacity-80 hover:opacity-100" style="border-color: var(--surface-border);">Cura</button>
-          <button type="button" data-quick-term="Tempo" class="quick-chip text-xs px-2.5 py-1 rounded-full border cursor-pointer opacity-80 hover:opacity-100" style="border-color: var(--surface-border);">Tempo</button>
-          <button type="button" data-quick-term="Ervas" class="quick-chip text-xs px-2.5 py-1 rounded-full border cursor-pointer opacity-80 hover:opacity-100" style="border-color: var(--surface-border);">Ervas</button>
-          <button type="button" data-quick-term="Encruzilhada" class="quick-chip text-xs px-2.5 py-1 rounded-full border cursor-pointer opacity-80 hover:opacity-100" style="border-color: var(--surface-border);">Encruzilhada</button>
-          <button type="button" data-quick-term="Prosperidade" class="quick-chip text-xs px-2.5 py-1 rounded-full border cursor-pointer opacity-80 hover:opacity-100" style="border-color: var(--surface-border);">Prosperidade</button>
-        </div>
+		<div class="flex flex-wrap items-center gap-1.5 px-4 py-2.5 border-b text-xs" style="border-color: var(--surface-border);">
+		  <button type="button" data-quick-term="Mãe" class="quick-chip px-2.5 py-1 rounded-full border cursor-pointer hover:opacity-80 transition" style="border-color: var(--surface-border);">Mãe</button>
+		  <button type="button" data-quick-term="Pai" class="quick-chip px-2.5 py-1 rounded-full border cursor-pointer hover:opacity-80 transition" style="border-color: var(--surface-border);">Pai</button>
+		  <button type="button" data-quick-term="Justiça" class="quick-chip px-2.5 py-1 rounded-full border cursor-pointer hover:opacity-80 transition" style="border-color: var(--surface-border);">Justiça</button>
+		  <button type="button" data-quick-term="Amor" class="quick-chip px-2.5 py-1 rounded-full border cursor-pointer hover:opacity-80 transition" style="border-color: var(--surface-border);">Amor</button>
+		  <button type="button" data-quick-term="Prosperidade" class="quick-chip px-2.5 py-1 rounded-full border cursor-pointer hover:opacity-80 transition" style="border-color: var(--surface-border);">Prosperidade</button>
+		  <button type="button" data-quick-term="Ervas" class="quick-chip px-2.5 py-1 rounded-full border cursor-pointer hover:opacity-80 transition" style="border-color: var(--surface-border);">Ervas</button>
+		  <button type="button" data-quick-term="Vela" class="quick-chip px-2.5 py-1 rounded-full border cursor-pointer hover:opacity-80 transition" style="border-color: var(--surface-border);">Vela</button>
+		</div>
       </div>
 
       <div id="search-results" class="max-h-80 overflow-y-auto modal-scroll divide-y" style="border-color: var(--surface-border);">
@@ -218,8 +218,8 @@
 
   <nav
     aria-label="Navegação Hierárquica em Pirâmide"
-    style="bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));"
-    class="fixed left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 sm:gap-4 px-3.5 py-2 rounded-3xl glass-pill shadow-lg max-w-[95vw]"
+    style="bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)); background: var(--surface-glass); border: 1px solid var(--surface-border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--text-primary);"
+    class="fixed left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 sm:gap-4 px-3.5 py-2 rounded-3xl shadow-lg max-w-[95vw]"
   >
     <button
       id="nav-up"
@@ -257,7 +257,7 @@
   <main id="pyramid-vertical" aria-label="Conteúdo da Pirâmide da Umbanda">
   </main>
 
-  <script src="Resources/codJava/appOrixas.js" defer></script>
+<script src="/appOrixas.js" defer></script>
 
 </body>
 </html>
