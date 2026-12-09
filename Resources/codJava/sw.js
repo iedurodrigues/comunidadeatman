@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atman-v6';
+const CACHE_NAME = 'atman-v7';
 
 const STATIC_ASSETS = [
   './',
@@ -16,12 +16,30 @@ const STATIC_ASSETS = [
   './Resources/arqvIMG/ico512.png'
 ];
 
+// Remove a flag "redirected" exigida pelo Safari iOS
+async function limparRedirecionamento(response) {
+  if (!response || !response.redirected) return response;
+  const body = await response.blob();
+  return new Response(body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers
+  });
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      // Salva cada arquivo individualmente: se algum nome não existir, não cancela os demais
       await Promise.allSettled(
-        STATIC_ASSETS.map((url) => cache.add(url).catch(() => null))
+        STATIC_ASSETS.map(async (url) => {
+          try {
+            const res = await fetch(url);
+            if (res && res.status === 200) {
+              const cleanRes = await limparRedirecionamento(res);
+              await cache.put(url, cleanRes);
+            }
+          } catch (e) {}
+        })
       );
     })
   );
@@ -49,20 +67,22 @@ self.addEventListener('fetch', (event) => {
 
   event.respondWith(
     fetch(req)
-      .then((res) => {
+      .then(async (res) => {
         if (res && res.status === 200) {
-          const clone = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+          const cleanRes = await limparRedirecionamento(res.clone());
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, cleanRes));
         }
         return res;
       })
       .catch(async () => {
         const cached = await caches.match(req, { ignoreSearch: true });
-        if (cached) return cached;
+        if (cached) return limparRedirecionamento(cached);
 
         if (req.mode === 'navigate') {
-          const fallbackPage = await caches.match('./index.html');
-          if (fallbackPage) return fallbackPage;
+          const fallbackPage =
+            (await caches.match('./index.html')) ||
+            (await caches.match('./'));
+          if (fallbackPage) return limparRedirecionamento(fallbackPage);
         }
 
         return new Response('Sem conexão no momento.', {
