@@ -949,6 +949,8 @@ function inicializarAppInicio() {
 
 function gerenciarAvisoOffline() {
     const CHAVE_ULTIMA_ATUALIZACAO = 'atman_ultima_atualizacao';
+    let bannerExpandido = true;
+    let ultimoScrollY = window.scrollY;
 
     function formatarDataHora(isoString) {
         const data = new Date(isoString);
@@ -961,51 +963,133 @@ function gerenciarAvisoOffline() {
         return `${dia}/${mes}/${ano} às ${hora}:${min}`;
     }
 
-    function criarOuObterBanner() {
-        let banner = document.getElementById('banner-modo-offline');
-        if (!banner) {
-            banner = document.createElement('div');
-            banner.id = 'banner-modo-offline';
-            banner.setAttribute('role', 'status');
-            banner.setAttribute('aria-live', 'polite');
-            banner.style.cssText = [
+    function criarOuObterWidget() {
+        let wrapper = document.getElementById('widget-modo-offline');
+        if (!wrapper) {
+            wrapper = document.createElement('div');
+            wrapper.id = 'widget-modo-offline';
+            wrapper.setAttribute('role', 'status');
+            wrapper.setAttribute('aria-live', 'polite');
+            wrapper.style.cssText = [
                 'position: fixed',
                 'bottom: calc(1rem + env(safe-area-inset-bottom, 0px))',
-                'left: 50%',
-                'transform: translateX(-50%)',
+                'left: 1rem',
                 'z-index: 60',
+                'display: none',
+                'align-items: center',
                 'background: rgba(45, 58, 39, 0.94)',
                 'color: #FEFAE0',
-                'border: 1px solid rgba(233, 237, 201, 0.25)',
-                'backdrop-filter: blur(8px)',
-                '-webkit-backdrop-filter: blur(8px)',
-                'padding: 0.55rem 1.1rem',
+                'border: 1px solid rgba(233, 237, 201, 0.28)',
+                'backdrop-filter: blur(10px)',
+                '-webkit-backdrop-filter: blur(10px)',
                 'border-radius: 9999px',
-                'font-size: 0.75rem',
-                'letter-spacing: 0.03em',
-                'box-shadow: 0 8px 24px rgba(0,0,0,0.35)',
-                'text-align: center',
-                'max-width: 92vw',
-                'display: none'
+                'box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35)',
+                'max-width: calc(100vw - 2rem)',
+                'overflow: hidden',
+                'transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
             ].join(';');
-            document.body.appendChild(banner);
+
+            const btnAviao = document.createElement('button');
+            btnAviao.type = 'button';
+            btnAviao.id = 'btn-aviao-offline';
+            btnAviao.setAttribute('aria-label', 'Alternar aviso de modo off-line');
+            btnAviao.style.cssText = [
+                'width: 2.5rem',
+                'height: 2.5rem',
+                'display: flex',
+                'align-items: center',
+                'justify-content: center',
+                'flex-shrink: 0',
+                'background: transparent',
+                'border: none',
+                'color: #E9EDC9',
+                'cursor: pointer',
+                'padding: 0'
+            ].join(';');
+
+            btnAviao.innerHTML = `
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+                </svg>
+            `;
+
+            const textoSpan = document.createElement('span');
+            textoSpan.id = 'texto-modo-offline';
+            textoSpan.style.cssText = [
+                'font-size: 0.75rem',
+                'letter-spacing: 0.02em',
+                'line-height: 1.35',
+                'white-space: nowrap',
+                'overflow: hidden',
+                'text-overflow: ellipsis',
+                'max-width: 75vw',
+                'padding-right: 1rem',
+                'opacity: 1',
+                'transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, padding 0.35s ease'
+            ].join(';');
+
+            btnAviao.addEventListener('click', () => {
+                definirEstadoBanner(!bannerExpandido);
+            });
+
+            textoSpan.addEventListener('click', () => {
+                if (bannerExpandido) definirEstadoBanner(false);
+            });
+
+            wrapper.appendChild(btnAviao);
+            wrapper.appendChild(textoSpan);
+            document.body.appendChild(wrapper);
         }
-        return banner;
+        return wrapper;
+    }
+
+    function definirEstadoBanner(expandir) {
+        const textoSpan = document.getElementById('texto-modo-offline');
+        const btnAviao = document.getElementById('btn-aviao-offline');
+        if (!textoSpan || !btnAviao) return;
+
+        bannerExpandido = expandir;
+
+        if (expandir) {
+            textoSpan.style.maxWidth = '75vw';
+            textoSpan.style.paddingRight = '1rem';
+            textoSpan.style.opacity = '1';
+            btnAviao.setAttribute('aria-expanded', 'true');
+            btnAviao.title = 'Recolher aviso off-line';
+        } else {
+            textoSpan.style.maxWidth = '0px';
+            textoSpan.style.paddingRight = '0px';
+            textoSpan.style.opacity = '0';
+            btnAviao.setAttribute('aria-expanded', 'false');
+            btnAviao.title = 'Você está no modo off-line (clique para ver detalhes)';
+        }
     }
 
     function atualizarStatusConexao() {
-        const banner = criarOuObterBanner();
+        const wrapper = criarOuObterWidget();
+        const textoSpan = document.getElementById('texto-modo-offline');
 
         if (navigator.onLine) {
             localStorage.setItem(CHAVE_ULTIMA_ATUALIZACAO, new Date().toISOString());
-            banner.style.display = 'none';
+            wrapper.style.display = 'none';
         } else {
             const salvo = localStorage.getItem(CHAVE_ULTIMA_ATUALIZACAO);
             const dataFormatada = salvo ? formatarDataHora(salvo) : 'data indisponível';
-            banner.textContent = `Você está no modo off-line • última atualização em ${dataFormatada}`;
-            banner.style.display = 'block';
+            if (textoSpan) {
+                textoSpan.textContent = `Modo off-line • última atualização em ${dataFormatada}`;
+            }
+            wrapper.style.display = 'inline-flex';
+            definirEstadoBanner(true);
         }
     }
+
+    // Recolhe o texto para dentro do ícone de avião assim que o usuário rolar a página
+    window.addEventListener('scroll', () => {
+        if (!navigator.onLine && bannerExpandido && Math.abs(window.scrollY - ultimoScrollY) > 25) {
+            definirEstadoBanner(false);
+        }
+        ultimoScrollY = window.scrollY;
+    }, { passive: true });
 
     window.addEventListener('online', atualizarStatusConexao);
     window.addEventListener('offline', atualizarStatusConexao);
