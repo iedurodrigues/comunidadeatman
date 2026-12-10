@@ -166,7 +166,7 @@ const PYRAMID_LEVELS = [
       {
         id: 'olookun',
         name: 'Olóòkun',
-        trono: 'Mistérios',
+        trono: 'Mistério',
         greeting: 'Ìbà Olóòkun!',
         colorName: 'Branco Perolado, Azul Profundo & Prata Abissal',
         bgColor: '#0A192F',
