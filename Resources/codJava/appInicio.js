@@ -613,12 +613,11 @@ function abrirModalSobre() {
         <p class='mb-4'>Desenvolvemos este canal para facilitar o acesso aos trabalhos que realizamos, previsões astrológicas, reflexões e materiais de estudo. Você pode instalar o aplicativo salvando esta página na tela inicial ou Dock do seu dispositivo macOS, Windows, Android e iOS.</p>
 
         <div class='titulo-secao'>DADOS JURÍDICOS</div>
-        <p class='mb-4'><b>CNPJ:</b> 59.569.266/0001-00<br><b>CNAE:</b> 94.91-0-00<br><small>Atividades de organizações religiosas ou filosóficas</small></p>
+        <p class='mb-4'><b>CNPJ:</b> 59.569.266/0001-00<br><b>Natureza:</b> Atividades de organizações religiosas ou filosóficas</p>
 
-        <div class='titulo-secao'>MODO OFF-LINE</div>
         <div class='p-4 rounded-2xl bg-[#2D3A27]/[0.05] border border-[#2D3A27]/15 mb-4'>
             <div class='flex flex-wrap items-center justify-between gap-2 mb-2'>
-                <strong class='text-[#2D3A27] text-sm'>Consulta sem conexão</strong>
+                <strong class='text-[#2D3A27] text-sm'>Conexão</strong>
                 <span id='modal-sobre-status-conexao' class='${statusInicial.classe}'>${statusInicial.texto}</span>
             </div>
             <p class='text-xs sm:text-sm text-[#4A3728]/90 leading-relaxed'>
@@ -626,7 +625,7 @@ function abrirModalSobre() {
             </p>
         </div>
 
-        <div class='posicoes-astrologicas'><b>Compilação:</b> 33.0, de 01 de Dezembro de 2026</div>
+        <hr><small><b>Compilação:</b> 33.0, de 01 de Dezembro de 2026</small>
     `, {
         categoria: 'Institucional'
     });
