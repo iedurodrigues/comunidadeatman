@@ -326,3 +326,20 @@ body.low-effects .svg-pulse {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+body.is-overlay-open #pyramid-vertical {
+  pointer-events: none !important;
+  touch-action: none !important;
+}
+
+body.is-overlay-open .level-track {
+  overflow-x: hidden !important;
+  touch-action: none !important;
+  overscroll-behavior: none !important;
+}
+
+#detail-modal,
+#search-overlay {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
