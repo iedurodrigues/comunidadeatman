@@ -610,7 +610,10 @@ function abrirModalSobre() {
 
     abrirModal('Sobre o Atman', `
         <div class='titulo-secao'>SOBRE ESTE RECURSO</div>
-        <p class='mb-3'>Desenvolvemos este canal para facilitar o acesso aos trabalhos que realizamos, previsões astrológicas, reflexões e materiais de estudo. Você pode instalar o aplicativo salvando esta página na tela inicial ou Dock do seu dispositivo macOS, Windows, Android e iOS.</p>
+        <p class='mb-4'>Desenvolvemos este canal para facilitar o acesso aos trabalhos que realizamos, previsões astrológicas, reflexões e materiais de estudo. Você pode instalar o aplicativo salvando esta página na tela inicial ou Dock do seu dispositivo macOS, Windows, Android e iOS.</p>
+
+        <div class='titulo-secao'>DADOS JURÍDICOS</div>
+        <p class='mb-4'><b>CNPJ:</b> 59.569.266/0001-00<br><b>CNAE:</b> 94.91-0-00<br><small>Atividades de organizações religiosas ou filosóficas</small></p>
 
         <div class='titulo-secao'>MODO OFF-LINE</div>
         <div class='p-4 rounded-2xl bg-[#2D3A27]/[0.05] border border-[#2D3A27]/15 mb-4'>
@@ -622,32 +625,6 @@ function abrirModalSobre() {
                 Os conteúdos e páginas previamente carregados permanecem acessíveis mesmo sem internet. Quando a conexão cair, um indicador discreto no canto inferior esquerdo mostra o modo off-line e o horário da última sincronização.
             </p>
         </div>
-
-        <div class='titulo-secao'>PÁGINAS DE ESTUDO</div>
-        <div class='grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4'>
-            <a href='./orixas.html' class='block p-4 rounded-2xl bg-white/85 hover:bg-[#E9EDC9]/60 border border-[#2D3A27]/15 transition-all group'>
-                <div class='flex items-center justify-between mb-1'>
-                    <strong class='text-[#2D3A27] font-serif text-base'>✧ Orixás</strong>
-                    <span class='text-[#2D3A27] text-xs group-hover:translate-x-1 transition-transform'>&rarr;</span>
-                </div>
-                <p class='text-xs text-[#4A3728]/85 leading-relaxed'>
-                    Arquétipos, elementos da natureza, correspondências e fundamentos simbólicos organizados para consulta.
-                </p>
-            </a>
-
-            <a href='./geometrias.html' class='block p-4 rounded-2xl bg-white/85 hover:bg-[#E9EDC9]/60 border border-[#2D3A27]/15 transition-all group'>
-                <div class='flex items-center justify-between mb-1'>
-                    <strong class='text-[#2D3A27] font-serif text-base'>✧ Geometrias</strong>
-                    <span class='text-[#2D3A27] text-xs group-hover:translate-x-1 transition-transform'>&rarr;</span>
-                </div>
-                <p class='text-xs text-[#4A3728]/85 leading-relaxed'>
-                    Estudo visual das formas sagradas, proporções e estruturas geométricas aplicadas ao autoconhecimento.
-                </p>
-            </a>
-        </div>
-
-        <div class='titulo-secao'>DADOS JURÍDICOS</div>
-        <p class='mb-4'><b>CNPJ:</b> 59.569.266/0001-00<br><b>CNAE:</b> 94.91-0-00<br><small>Atividades de organizações religiosas ou filosóficas</small></p>
 
         <div class='posicoes-astrologicas'><b>Compilação:</b> 33.0, de 01 de Dezembro de 2026</div>
     `, {
