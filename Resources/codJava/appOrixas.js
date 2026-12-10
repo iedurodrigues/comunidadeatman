@@ -166,7 +166,7 @@ const PYRAMID_LEVELS = [
       {
         id: 'olookun',
         name: 'Olóòkun',
-        trono: 'Profundidade e Mistério Oceânico',
+        trono: 'Mistérios',
         greeting: 'Ìbà Olóòkun!',
         colorName: 'Branco Perolado, Azul Profundo & Prata Abissal',
         bgColor: '#0A192F',
@@ -174,7 +174,7 @@ const PYRAMID_LEVELS = [
         isLight: false,
         svgType: 'olookun',
         fundamento: 'Olóòkun é a divindade primordial das profundezas abissais dos oceanos, representando o mistério insondável da Criação, a origem oculta da vida nas águas e a riqueza infinita guardada no fundo do mar.',
-        caracteristicas: 'Profundidade incomensurável, sabedoria ancestral silenciosa, prosperidade oculta, mistério, serenidade abissal e sustentação invisível de toda a superfície oceânica.',
+        caracteristicas: 'Profundidade incomensurável, sabedoria ancestral silenciosa, prosperidade oculta, mistério, serenidade sóbria e sustentação invisível de toda a superfície oceânica.',
         atuacao: 'Acolhe e dissolve dores ocultas no inconsciente profundo, desperta a sabedoria interior, traz prosperidade estrutural e sustenta o equilíbrio das marés emocionais e espirituais.',
         elementos: 'Dia: Sábado / Segunda-feira • Chakras: Sacro (profundidade emocional) e Estrela da Terra (ancoragem abissal) • Cor: Branco / Azul Profundo • Vela: Branca ou Azul Marinho • Ponto de força: Alto-mar e fossas oceânicas • Ervas: Algas marinhas, alfazema, colônia, folha-da-costa',
         mitologiaEgipcia: 'Nun (Oceano Primordial)',
