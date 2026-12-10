@@ -365,14 +365,6 @@ img { -webkit-user-drag: none; }
     font-size: 0.95rem;
 }
 
-#modal-texto .titulo-secao {
-    margin-inline: -1.25rem;
-}
-
-#modal-texto > .titulo-secao:first-child {
-    margin-top: 0;
-}
-
 .posicoes-astrologicas {
     margin-top: 0.85rem;
     padding: 0.45rem 0.85rem;
