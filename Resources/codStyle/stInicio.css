@@ -348,10 +348,6 @@ img { -webkit-user-drag: none; }
     animation-play-state: paused !important;
 }
 
-#modal-texto {
-    padding-inline: 1.25rem;
-}
-
 .posicoes-astrologicas {
     margin-top: 0.85rem;
     padding: 0.45rem 0.85rem;
