@@ -32,7 +32,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'No ápice da pirâmide sagrada reside a irradiação pura da luz branca primordial de Olorum (Deus Supremo), manifestada através dos Orixás Funfuns (senhores do branco e da criação, como Obatalá e Oxalufã) em união eterna com a Mãe Divina, o princípio gerador e acolhedor de toda a existência.',
         caracteristicas: 'Representam a paz absoluta, a pureza espiritual, a concepção da vida, o silêncio criador e o equilíbrio original antes de qualquer divisão. São a síntese de todas as cores e vibrações que se desdobram nos níveis inferiores da pirâmide.',
         atuacao: 'Irradiam serenidade, harmonia cósmica, amparo maternal e paternal divino, sustentando toda a estrutura espiritual dos espaços e elevando a consciência humana rumo à luz e à caridade.',
-        elementos: 'Dia: Sexta-feira • Cor: Branco Puro • Vela: Branca • Ponto de força: O infinito dos céus e o altar • Elemento: Éter / Luz Primordial',
+        elementos: 'Dia: Sexta-feira • Chakras: Coronário (luz primordial) e Estrela da Alma (unidade) • Cor: Branco Puro • Vela: Branca • Ponto de força: O infinito dos céus e o altar • Elemento: Éter / Luz Primordial',
         mitologiaEgipcia: 'Ptah e Nut',
         mitologiaGrega: 'Urano e Gaia'
       }
@@ -42,7 +42,7 @@ const PYRAMID_LEVELS = [
     id: 'nivel-2',
     shortTitle: 'Orixás Universais',
     fullTitle: 'Orixás Universais • Irradiação e Expansão',
-    description: 'Os sete Tronos da Criação que irradiam e expandem as qualidades divinas no cosmos.',
+    description: 'Os Tronos da Criação que irradiam e expandem as qualidades divinas no cosmos.',
     entities: [
       {
         id: 'oxala',
@@ -57,7 +57,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'Oxalá é o Trono Masculino da Fé, o grande pai da humanidade e regente da religiosidade, da paz e da congregação espiritual. Sua irradiação cristalina sustenta a crença no Criador e desperta a espiritualidade em todos os seres.',
         caracteristicas: 'Serenidade, paciência, sabedoria ancestral, misericórdia, pureza de intenções e firmeza silenciosa. Manifesta-se tanto na jovialidade luminosa de Oxaguiã quanto na sabedoria pausada de Oxalufã.',
         atuacao: 'Acalma mentes aflitas, fortalece a fé vacilante, promove a reconciliação, limpa energias densas com sua luz branca e guia os passos na senda do bem e da retidão.',
-        elementos: 'Dia: Sexta-feira • Cor: Branco • Vela: Branca • Ponto de força: Campos abertos e montes elevados • Ervas: Boldo (Tapete de Oxalá), manjericão branco, alecrim',
+        elementos: 'Dia: Sexta-feira • Chakras: Coronário (fé e conexão divina) • Cor: Branco • Vela: Branca • Ponto de força: Campos abertos e montes elevados • Ervas: Boldo (Tapete de Oxalá), manjericão branco, alecrim',
         mitologiaEgipcia: 'Atum-Rá',
         mitologiaGrega: 'Zeus (Soberania)'
       },
@@ -74,7 +74,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'Mamãe Oxum rege o Trono Feminino do Amor Divino, da união, da sensibilidade e da fertilidade espiritual e material. É a senhora das águas doces que nutrem a vida.',
         caracteristicas: 'Doçura, acolhimento, beleza interior, diplomacia, intuição aguçada, prosperidade afetiva e delicadeza que dissolve durezas sem precisar de violência.',
         atuacao: 'Harmoniza relacionamentos e famílias, cura feridas emocionais profundas, desperta o amor-próprio, abençoa a gestação de projetos e vidas e traz abundância.',
-        elementos: 'Dia: Sábado • Cor: Rosa / Dourado • Vela: Rosa, Amarela ou Branca • Ponto de força: Cachoeiras e rios de água doce • Ervas: Erva-doce, camomila, calêndula, pétalas de rosa',
+        elementos: 'Dia: Sábado • Chakras: Cardíaco (afeto) • Cor: Rosa / Dourado • Vela: Rosa, Amarela ou Branca • Ponto de força: Cachoeiras e rios de água doce • Ervas: Erva-doce, camomila, calêndula, pétalas de rosa',
         mitologiaEgipcia: 'Hathor (Amor)',
         mitologiaGrega: 'Afrodite (Amor)'
       },
@@ -91,8 +91,8 @@ const PYRAMID_LEVELS = [
         fundamento: 'Pai Oxóssi é o Trono Masculino do Conhecimento, o caçador de uma flecha só que busca a verdade, o aprendizado, a expansão da consciência e o sustento da vida.',
         caracteristicas: 'Foco, precisão, curiosidade intelectual, agilidade, fartura, conexão profunda com a natureza e respeito às ervas sagradas.',
         atuacao: 'Abre caminhos para os estudos, inspira pesquisadores e buscadores da verdade, traz fartura para o lar e ensina o poder curativo das folhas e matas.',
-        elementos: 'Dia: Quinta-feira • Cor: Verde • Vela: Verde • Ponto de força: Matas e florestas virgens • Ervas: Jurema, samambaia, guiné, eucalipto, abre-caminho',
-        mitologiaEgipcia: 'Neith (Caça) e Tot (Conhecimento)',
+        elementos: 'Dia: Quinta-feira • Chakras: Frontal (foco e discernimento) • Cor: Verde • Vela: Verde • Ponto de força: Matas e florestas virgens • Ervas: Jurema, samambaia, guiné, eucalipto, abre-caminho',
+        mitologiaEgipcia: 'Neith (Caça) e Thoth (Conhecimento)',
         mitologiaGrega: 'Ártemis e Apolo'
       },
       {
@@ -108,7 +108,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'Pai Xangô é o Trono Masculino da Justiça Divina, da razão, do equilíbrio cármico e da retidão moral. Com seu machado de dois gumes (Oxê), pesa cada ato com imparcialidade.',
         caracteristicas: 'Nobreza, liderança justa, discernimento, senso de responsabilidade, coragem diante da verdade e estabilidade inabalável como as pedreiras.',
         atuacao: 'Equilibra situações injustas, traz clareza para decisões difíceis, cobra responsabilidade espiritual e sustenta quem age com honestidade e honra.',
-        elementos: 'Dia: Quarta-feira • Cor: Marrom • Vela: Marrom ou Branca • Ponto de força: Pedreiras e montanhas • Ervas: Levante, quebra-pedra, folha da fortuna, manjericão roxo',
+        elementos: 'Dia: Quarta-feira • Chakras: Cardíaco (firmeza) • Cor: Marrom • Vela: Marrom ou Branca • Ponto de força: Pedreiras e montanhas • Ervas: Levante, quebra-pedra, folha da fortuna, manjericão roxo',
         mitologiaEgipcia: 'Maat e Osíris (Julgamento)',
         mitologiaGrega: 'Zeus (Ordem) e Têmis'
       },
@@ -125,7 +125,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'Pai Ogum é o Trono Masculino da Lei Divina, o comandante das milícias celestes que ordena os caminhos, protege os justos e corta as demandas contrárias à ordem cósmica.',
         caracteristicas: 'Determinação, coragem, retidão, espírito desbravador, disciplina, lealdade e iniciativa para vencer obstáculos.',
         atuacao: 'Abre estradas fechadas, defende contra ataques espirituais, impulsiona o trabalho e a conquista de objetivos e mantém a ordem dentro e fora dos espaços.',
-        elementos: 'Dia: Terça-feira • Cor: Azul Royal / Vermelho • Vela: Azul Escuro ou Vermelha • Ponto de força: Estradas, caminhos e campos abertos • Ervas: Espada-de-São-Jorge, aroeira, vence-demanda, carqueja',
+        elementos: 'Dia: Terça-feira • Chakras: Plexo Solar (ação e vontade) • Cor: Azul Royal / Vermelho • Vela: Azul Escuro ou Vermelha • Ponto de força: Estradas, caminhos e campos abertos • Ervas: Espada-de-São-Jorge, aroeira, vence-demanda, carqueja',
         mitologiaEgipcia: 'Hórus',
         mitologiaGrega: 'Ares e Atena (Estratégia)'
       },
@@ -142,7 +142,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'Pai Obaluaê é o Trono Masculino da Evolução e da Transmutação, o senhor da passagem entre planos, da cura profunda do corpo e do espírito e do amadurecimento da alma.',
         caracteristicas: 'Sabedoria silenciosa, compaixão pelo sofrimento humano, resiliência, profundidade espiritual e poder de transformar dor em aprendizado.',
         atuacao: 'Auxilia na cura de enfermidades físicas e espirituais, transmuta cargas densas, ampara os espíritos em transição e guia o crescimento evolutivo.',
-        elementos: 'Dia: Segunda-feira • Cor: Violeta / Branco e Preto • Vela: Violeta ou Bicolor Branca e Preta • Ponto de força: Cruzeiro das almas e terra úmida • Ervas: Sabugueiro, erva-de-bicho, velame, barbatimão',
+        elementos: 'Dia: Segunda-feira • Chakras: Básico (cura celular e vitalidade) • Cor: Violeta / Branco e Preto • Vela: Violeta ou Bicolor Branca e Preta • Ponto de força: Cruzeiro das almas e terra úmida • Ervas: Sabugueiro, erva-de-bicho, velame, barbatimão',
         mitologiaEgipcia: 'Anúbis e Imhotep',
         mitologiaGrega: 'Asclépio'
       },
@@ -159,9 +159,26 @@ const PYRAMID_LEVELS = [
         fundamento: 'Mãe Iemanjá é o Trono Feminino da Geração da Vida e da Criatividade Divina. Rainha do mar, simboliza o útero universal onde todas as formas de existência são geradas e acalentadas.',
         caracteristicas: 'Maternidade universal, generosidade, amplitude emocional, proteção familiar, criatividade fecunda e movimento constante como as ondas do oceano.',
         atuacao: 'Protege os lares e as famílias, estimula a criatividade e a geração de novos ciclos, lava as angústias emocionais e fortalece a autoestima.',
-        elementos: 'Dia: Sábado • Cor: Azul Bebê / Cristal • Vela: Azul Clara ou Branca • Ponto de força: Praias e águas do mar • Ervas: Alfazema, pata-de-vaca, lágrima-de-Nossa-Senhora, rosas brancas',
+        elementos: 'Dia: Sábado • Chakras: Sacro (gestação e criatividade) • Cor: Azul Bebê / Cristal • Vela: Azul Clara ou Branca • Ponto de força: Praias e águas do mar • Ervas: Alfazema, pata-de-vaca, lágrima-de-Nossa-Senhora, rosas brancas',
         mitologiaEgipcia: 'Ísis',
         mitologiaGrega: 'Tétis e Anfitrite'
+      },
+      {
+        id: 'olookun',
+        name: 'Olóòkun',
+        trono: 'Profundidade e Mistério Oceânico',
+        greeting: 'Ìbà Olóòkun!',
+        colorName: 'Branco Perolado, Azul Profundo & Prata Abissal',
+        bgColor: '#0A192F',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(56, 189, 248, 0.24) 0%, rgba(30, 58, 138, 0.32) 55%, transparent 85%), linear-gradient(135deg, #020617 0%, #0A192F 52%, #1E3A8A 100%)',
+        isLight: false,
+        svgType: 'olookun',
+        fundamento: 'Olóòkun é a divindade primordial das profundezas abissais dos oceanos, representando o mistério insondável da Criação, a origem oculta da vida nas águas e a riqueza infinita guardada no fundo do mar.',
+        caracteristicas: 'Profundidade incomensurável, sabedoria ancestral silenciosa, prosperidade oculta, mistério, serenidade abissal e sustentação invisível de toda a superfície oceânica.',
+        atuacao: 'Acolhe e dissolve dores ocultas no inconsciente profundo, desperta a sabedoria interior, traz prosperidade estrutural e sustenta o equilíbrio das marés emocionais e espirituais.',
+        elementos: 'Dia: Sábado / Segunda-feira • Chakras: Sacro (profundidade emocional) e Estrela da Terra (ancoragem abissal) • Cor: Branco / Azul Profundo • Vela: Branca ou Azul Marinho • Ponto de força: Alto-mar e fossas oceânicas • Ervas: Algas marinhas, alfazema, colônia, folha-da-costa',
+        mitologiaEgipcia: 'Nun (Oceano Primordial)',
+        mitologiaGrega: 'Oceano e Ponto'
       }
     ]
   },
@@ -184,8 +201,8 @@ const PYRAMID_LEVELS = [
         fundamento: 'Mãe Logunan, também reverenciada como Oiá-Tempo, atua no polo cósmico da Fé. É a senhora do tempo espiritual, dos ciclos cronológicos e do espaço infinito onde tudo se reorganiza.',
         caracteristicas: 'Imparcialidade cósmica, fluidez temporal, capacidade de acelerar ou desacelerar processos espirituais e dissolver fanatismos ou estagnações na fé.',
         atuacao: 'Coloca cada acontecimento em seu devido tempo, recolhe energias desequilibradas do campo mental e renova o sentido espiritual da existência. A nível de comparação, Logunan opera na faixa negra da Mãe Divina, sendo a mesma faixa de Kali (também conhecida como Shakti, ou Kundalini Armada). Adeptos com maturidade o suficiente para despertar Kundalini em prol de renúncia de desejos operam diretamente com essa Falange.',
-        elementos: 'Dia: Sexta-feira • Cor: Prata / Branco Cristal • Vela: Branca ou Prateada • Ponto de força: Campos abertos sob o céu e o vento do tempo • Ervas: Cipó-mil-homens, eucalipto prateado, sálvia',
-        mitologiaEgipcia: 'Neftis',
+        elementos: 'Dia: Sexta-feira • Chakras: Coronário (transcendência temporal) • Cor: Prata / Branco Cristal • Vela: Branca ou Prateada • Ponto de força: Campos abertos sob o céu e o vento do tempo • Ervas: Cipó-mil-homens, eucalipto prateado, sálvia',
+        mitologiaEgipcia: 'Néftis',
         mitologiaGrega: 'Cronos e Nix'
       },
       {
@@ -201,7 +218,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'Pai Oxumaré atua no polo cósmico do Amor e da Renovação Contínua. Simbolizado pelo arco-íris e pela serpente sagrada, liga o céu à terra e promove a fluidez constante da vida.',
         caracteristicas: 'Dinamismo, transformação constante, alegria renovadora, prosperidade circulante, flexibilidade diante das mudanças e harmonia entre opostos.',
         atuacao: 'Dilui bloqueios afetivos e emocionais, renova energias estagnadas, favorece mudanças positivas e traz movimento próspero para a vida.',
-        elementos: 'Dia: Terça-feira / Sábado • Cor: Azul Celeste / Arco-Íris • Vela: Azul Celeste ou Sete Cores • Ponto de força: Encontro das águas com o céu e cachoeiras • Ervas: Erva-de-Santa-Luzia, folha-da-costa, girassol',
+        elementos: 'Dia: Terça-feira / Sábado • Chakras: Cardíaco (renovação afetiva) e Kundalini (fluxo vital) • Cor: Azul Celeste / Arco-Íris • Vela: Azul Celeste ou Sete Cores • Ponto de força: Encontro das águas com o céu e cachoeiras • Ervas: Erva-de-Santa-Luzia, folha-da-costa, girassol',
         mitologiaEgipcia: 'Mehen e Hapi (Fluidez)',
         mitologiaGrega: 'Íris'
       },
@@ -218,7 +235,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'Mãe Obá é o Trono Feminino Cósmico do Conhecimento, a senhora da terra firme, da concentração mental e do saber que fixa, estrutura e consolida o aprendizado.',
         caracteristicas: 'Firmeza de propósito, determinação guerreira, foco absoluto, lealdade, senso prático e capacidade de transformar teoria em realização concreta.',
         atuacao: 'Combate a dispersão mental, fortalece a concentração nos estudos e no trabalho, estabiliza emoções turbulentas e ensina o valor do esforço digno.',
-        elementos: 'Dia: Quarta-feira • Cor: Magenta / Terracota • Vela: Magenta, Rosa Escuro ou Terracota • Ponto de força: Matas fechadas e terra firme • Ervas: Folha de manga, catinga-de-mulata, manjerona',
+        elementos: 'Dia: Quarta-feira • Chakras: Frontal (assimilação e concentração) • Cor: Magenta / Terracota • Vela: Magenta, Rosa Escuro ou Terracota • Ponto de força: Matas fechadas e terra firme • Ervas: Folha de manga, catinga-de-mulata, manjerona',
         mitologiaEgipcia: 'Seshat',
         mitologiaGrega: 'Atena (Sabedoria)'
       },
@@ -235,7 +252,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'Mãe Egunitá é o Trono Feminino Cósmico da Justiça, senhora do fogo purificador cósmico que consome os desequilíbrios, o orgulho e as injustiças ocultas.',
         caracteristicas: 'Intensidade luminosa, coragem purificadora, clareza moral, ardor pela verdade e força transformadora que não admite meias-verdades.',
         atuacao: 'Purifica ambientes e campos áuricos carregados, desfaz injustiças ocultas, reequilibra excessos emocionais e desperta a dignidade espiritual.',
-        elementos: 'Dia: Quarta-feira • Cor: Laranja / Dourado Flamejante • Vela: Laranja • Ponto de força: Pedreiras sob o sol e fogueiras sagradas • Ervas: Pitangueira, calêndula, casca de laranja, cravo',
+        elementos: 'Dia: Quarta-feira • Chakras: Plexo Solar (purificação) • Cor: Laranja / Dourado Flamejante • Vela: Laranja • Ponto de força: Pedreiras sob o sol e fogueiras sagradas • Ervas: Pitangueira, calêndula, casca de laranja, cravo',
         mitologiaEgipcia: 'Sekhmet (Fogo Purificador)',
         mitologiaGrega: 'Héstia (Fogo Sagrado) e Nêmesis'
       },
@@ -252,7 +269,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'Mãe Iansã (Oyá) é o Trono Feminino Cósmico da Lei, senhora dos ventos, dos raios e das tempestades que movimentam o ar parado e direcionam os espíritos na lei divina.',
         caracteristicas: 'Coragem destemida, autenticidade, agilidade mental, independência, paixão pela liberdade e poder de varrer qualquer estagnação.',
         atuacao: 'Direciona espíritos desorientados para a luz, dissipa miasmas e energias pesadas com seus ventos, traz coragem para decisões rápidas e protege os caminhos.',
-        elementos: 'Dia: Quarta-feira • Cor: Amarelo Ouro / Coral • Vela: Amarela ou Vermelha • Ponto de força: Campos abertos, ventanias e bambuzais • Ervas: Espada-de-Santa-Bárbara, bambu, para-raio, folha de louro',
+        elementos: 'Dia: Quarta-feira • Chakras: Laríngeo (direção e expressão) • Cor: Amarelo Ouro / Coral • Vela: Amarela ou Vermelha • Ponto de força: Campos abertos, ventanias e bambuzais • Ervas: Espada-de-Santa-Bárbara, bambu, para-raio, folha de louro',
         mitologiaEgipcia: 'Tefnut',
         mitologiaGrega: 'Éolo e Belona'
       },
@@ -269,7 +286,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'Mãe Nanã Buruquê é o Trono Feminino Cósmico da Evolução, a mais antiga das Yabás, senhora da lama primordial de onde se molda a vida e das águas paradas da sabedoria.',
         caracteristicas: 'Paciência milenar, serenidade profunda, maturidade emocional, acolhimento ancestral, decantação de mágoas e sabedoria que transcende o tempo.',
         atuacao: 'Decanta traumas e dores antigas da alma, prepara o espírito para novos renascimentos e ciclos evolutivos e traz paz aos idosos e aos que buscam sabedoria.',
-        elementos: 'Dia: Segunda-feira / Sábado • Cor: Lilás • Vela: Lilás • Ponto de força: Lagos serenos, mangues e encontros da água com a terra • Ervas: Quaresmeira, alfazema, cipreste, erva-cidreira',
+        elementos: 'Dia: Segunda-feira / Sábado • Chakras: Frontal (sabedoria ancestral e decantação) • Cor: Lilás • Vela: Lilás • Ponto de força: Lagos serenos, mangues e encontros da água com a terra • Ervas: Quaresmeira, alfazema, cipreste, erva-cidreira',
         mitologiaEgipcia: 'Nunet e Neith (Águas Primordiais)',
         mitologiaGrega: 'Reia e Deméter'
       },
@@ -286,7 +303,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'Pai Omolu atua no polo cósmico da Geração e da Sustentação da Vida. Senhor da terra profunda e do mistério da morte e do renascimento, guarda o portal entre o plano físico e o espiritual.',
         caracteristicas: 'Seriedade sagrada, rigor amoroso, proteção contra pestes espirituais, estabilidade telúrica e profundo respeito pelas leis da encarnação e desencarnação.',
         atuacao: 'Protege o corpo físico e o perispírito, estabiliza a saúde energética, guarda os campos santos e sustenta a passagem digna das almas.',
-        elementos: 'Dia: Segunda-feira • Cor: Roxo / Preto e Branco • Vela: Roxa ou Preta e Branca • Ponto de força: Terra profunda e calunga • Ervas: Mamona, canela-de-velho, picão-preto, manjericão roxo',
+        elementos: 'Dia: Segunda-feira • Chakras: Básico (transmutação telúrica e sustentação) • Cor: Roxo / Preto e Branco • Vela: Roxa ou Preta e Branca • Ponto de força: Terra profunda e calunga • Ervas: Mamona, canela-de-velho, picão-preto, manjericão roxo',
         mitologiaEgipcia: 'Osíris (Renascimento)',
         mitologiaGrega: 'Hades'
       }
@@ -311,7 +328,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'Os Caboclos são espíritos de elevada luz ligados à irradiação de Oxóssi e Ogum, trazendo a sabedoria ancestral dos povos originários das matas e a força pura da natureza.',
         caracteristicas: 'Altivez, franqueza, simplicidade, conexão com os elementos naturais, firmeza moral e profundo domínio sobre o poder medicinal e energético das ervas.',
         atuacao: 'Realizam passes de limpeza profunda, receitam banhos e chás de ervas, orientam com palavras diretas e elevam o padrão vibratório dos consulentes.',
-        elementos: 'Dia: Quinta-feira • Cor: Verde Mata • Vela: Verde • Ponto de força: Matas e cachoeiras • Ervas: Jurema, samambaia, guiné, eucalipto • Elementos: Penas, arco e flecha, água de fonte',
+        elementos: 'Dia: Quinta-feira • Chakras: Cardíaco (cura natural) e Frontal (sabedoria das matas) • Cor: Verde Mata • Vela: Verde • Ponto de força: Matas e cachoeiras • Ervas: Jurema, samambaia, guiné, eucalipto • Elementos: Penas, arco e flecha, água de fonte',
         mitologiaEgipcia: 'Onúris',
         mitologiaGrega: 'Quíron e Pã'
       },
@@ -328,7 +345,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'Os Pretos-Velhos e Pretas-Velhas manifestam-se sob a irradiação de Obaluaê, Nanã e Oxalá, representando o triunfo do amor, do perdão e da fé sobre qualquer dor do passado.',
         caracteristicas: 'Humildade genuína, paciência infinita, escuta acolhedora, sabedoria prática de vida, mansidão e força silenciosa na oração.',
         atuacao: 'Aconselham corações aflitos, desmancham demandas com benzimentos, arruda e guiné, trazem consolo familiar e ensinam a resiliência espiritual.',
-        elementos: 'Dia: Segunda-feira • Cor: Preto e Branco / Cinza • Vela: Branca ou Bicolor Preta e Branca • Ponto de força: Cruzeiro das almas e banquinho de trabalho • Ervas: Arruda, guiné, alecrim, alfazema • Elementos: Terço, cachimbo, café sem açúcar',
+        elementos: 'Dia: Segunda-feira • Chakras: Coronário (humildade) e Cardíaco (acolhimento) • Cor: Preto e Branco / Cinza • Vela: Branca ou Bicolor Preta e Branca • Ponto de força: Cruzeiro das almas e banquinho de trabalho • Ervas: Arruda, guiné, alecrim, alfazema • Elementos: Terço, cachimbo, café sem açúcar',
         mitologiaEgipcia: 'Ptah-Hotep',
         mitologiaGrega: 'Nestor e Héstia (Acolhimento)'
       },
@@ -345,7 +362,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'A Linha das Crianças (Ibejada e Erês) vibra na irradiação da pureza de Oxalá, Oxum e Iemanjá, trazendo a alegria inocente que renova e desarma as defesas do ego.',
         caracteristicas: 'Espontaneidade, verdade sincera, alegria contagiante, leveza de espírito, criatividade e ausência de rancor.',
         atuacao: 'Limpam tristezas profundas e depressões espirituais, renovam a esperança, protegem a infância e restauram a leveza dentro dos lares.',
-        elementos: 'Dia: Sábado / Domingo • Cor: Rosa e Azul Claro • Vela: Rosa, Azul Clara ou Branca • Ponto de força: Jardins, praças e beira de rios • Ervas: Erva-doce, camomila, alfazema, pétalas de rosas • Elementos: Flores, frutas doces, água cristalina, fitas coloridas',
+        elementos: 'Dia: Sábado / Domingo • Chakras: Sacro (alegria) e Cardíaco (pureza) • Cor: Rosa e Azul Claro • Vela: Rosa, Azul Clara ou Branca • Ponto de força: Jardins, praças e beira de rios • Ervas: Erva-doce, camomila, alfazema, pétalas de rosas • Elementos: Flores, frutas doces, água cristalina, fitas coloridas',
         mitologiaEgipcia: 'Harpócrates (Inocência)',
         mitologiaGrega: 'Castor e Pólux'
       },
@@ -362,7 +379,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'Os Boiadeiros trabalham na irradiação de Ogum, Xangô e Iansã, simbolizando os trabalhadores incansáveis do sertão que conduzem e organizam as energias dispersas.',
         caracteristicas: 'Determinação, coragem, bom humor rústico, senso de dever, lealdade e força para tocar adiante quem está paralisado.',
         atuacao: 'Fazem grandes descarregos energéticos com seu laço, recolhem espíritos perdidos, rompem bloqueios materiais e trazem ânimo para o trabalho.',
-        elementos: 'Dia: Terça-feira / Quinta-feira • Cor: Ocre / Couro • Vela: Marrom, Amarela ou Branca • Ponto de força: Campos abertos e estradas de terra • Ervas: Ervas do cerrado, aroeira, carqueja, guiné • Elementos: Chapéu de couro, laço, pemba',
+        elementos: 'Dia: Terça-feira / Quinta-feira • Chakras: Plexo Solar (força de condução) e Básico (firmeza telúrica) • Cor: Ocre / Couro • Vela: Marrom, Amarela ou Branca • Ponto de força: Campos abertos e estradas de terra • Ervas: Ervas do cerrado, aroeira, carqueja, guiné • Elementos: Chapéu de couro, laço, pemba',
         mitologiaEgipcia: 'Min e Ápis',
         mitologiaGrega: 'Héracles'
       },
@@ -379,7 +396,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'O Povo Baiano atua sob a vibração de Iansã, Xangô e Oxalá, trazendo a sabedoria popular, a fé inabalável e a alegria vibrante que quebra qualquer negatividade.',
         caracteristicas: 'Otimismo contagiante, jogo de cintura diante das adversidades, franqueza bem-humorada, hospitalidade e firmeza espiritual.',
         atuacao: 'Desfazem trabalhos negativos e inveja com rapidez, levantam o astral de pessoas desanimadas, abrem caminhos profissionais e harmonizam ambientes.',
-        elementos: 'Dia: Quarta-feira / Sexta-feira • Cor: Amarelo Ouro / Branco • Vela: Amarela ou Branca • Ponto de força: Encruzilhadas abertas e praças • Ervas: Manjericão, folha de louro, arruda, levante • Elementos: Coco, água de coco, fitas do Bonfim, pimenta-da-costa',
+        elementos: 'Dia: Quarta-feira / Sexta-feira • Chakras: Plexo Solar (vitalidade) e Laríngeo (franqueza) • Cor: Amarelo Ouro / Branco • Vela: Amarela ou Branca • Ponto de força: Encruzilhadas abertas e praças • Ervas: Manjericão, folha de louro, arruda, levante • Elementos: Coco, água de coco, fitas do Bonfim, pimenta-da-costa',
         mitologiaEgipcia: 'Bes',
         mitologiaGrega: 'Dioniso'
       },
@@ -396,7 +413,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'Os Marinheiros trabalham sob a irradiação de Iemanjá e Oxum, simbolizando aqueles que atravessaram tempestades nos mares da vida e aprenderam a manter o rumo firme.',
         caracteristicas: 'Equilíbrio emocional em meio às ondas da vida, camaradagem, simplicidade, sinceridade e capacidade de navegar por situações turbulentas.',
         atuacao: 'Acalmam tempestades emocionais e familiares, levam embora cargas negativas para o fundo do mar e orientam quem se sente sem bússola na vida.',
-        elementos: 'Dia: Sábado • Cor: Azul Marinho e Branco • Vela: Azul ou Branca • Ponto de força: Praias, cais e ondas do mar • Ervas: Alfazema, alecrim, rosas brancas • Elementos: Âncora, água do mar, conchas',
+        elementos: 'Dia: Sábado • Chakras: Sacro (fluidez emocional) e Cardíaco (equilíbrio) • Cor: Azul Marinho e Branco • Vela: Azul ou Branca • Ponto de força: Praias, cais e ondas do mar • Ervas: Alfazema, alecrim, rosas brancas • Elementos: Âncora, água do mar, conchas',
         mitologiaEgipcia: 'Hapi (Águas)',
         mitologiaGrega: 'Poseidon e Odisseu'
       },
@@ -413,7 +430,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'O Povo Cigano vibra na liberdade dos ventos de Iansã, na abundância de Oxum e no movimento de Oxumaré, celebrando a vida, a arte, a intuição e a fraternidade universal.',
         caracteristicas: 'Liberdade de espírito, intuição aguçada, alegria celebrativa, desapego do supérfluo, generosidade e respeito à natureza.',
         atuacao: 'Destravam caminhos financeiros e profissionais, despertam a intuição e a alegria de viver, harmonizam o amor e ensinam a prosperar com gratidão.',
-        elementos: 'Dia: Quarta-feira / Sábado • Cor: Multicolorido / Rubi e Dourado • Vela: Colorida, Dourada ou Amarela • Ponto de força: Estradas abertas, campos e fogueiras • Ervas: Canela, cravo, girassol, louro, pétalas de rosa • Elementos: Taça com água, frutas, moedas, incensos, lenços',
+        elementos: 'Dia: Quarta-feira / Sábado • Chakras: Frontal (intuição) e Sacro (prosperidade e alegria) • Cor: Multicolorido / Rubi e Dourado • Vela: Colorida, Dourada ou Amarela • Ponto de força: Estradas abertas, campos e fogueiras • Ervas: Canela, cravo, girassol, louro, pétalas de rosa • Elementos: Taça com água, frutas, moedas, incensos, lenços',
         mitologiaEgipcia: 'Bastet',
         mitologiaGrega: 'Hermes (Caminhos) e Tique'
       },
@@ -430,8 +447,8 @@ const PYRAMID_LEVELS = [
         fundamento: 'Liderados por Seu Zé Pelintra, os Malandros atuam na transição entre a direita e a esquerda da Umbanda, conhecendo profundamente a alma humana, as ruas e os desafios sociais.',
         caracteristicas: 'Diplomacia, inteligência estratégica, elegância, compaixão pelos marginalizados, sagacidade contra armadilhas e senso de justiça prática.',
         atuacao: 'Protegem nas ruas e viagens, livram de ciladas, golpes e más companhias, ajudam em causas difíceis e ensinam a caminhar com sabedoria e respeito.',
-        elementos: 'Dia: Terça-feira / Sexta-feira • Cor: Branco e Vermelho • Vela: Bicolor Branca e Vermelha • Ponto de força: Encruzilhadas, subidas de morro e ruas • Ervas: Abre-caminho, cravo branco, manjericão, arruda • Elementos: Chapéu panamá, terno branco, gravata vermelha',
-        mitologiaEgipcia: 'Tot (Astúcia)',
+        elementos: 'Dia: Terça-feira / Sexta-feira • Chakras: Laríngeo (diplomacia) e Plexo Solar (estratégia) • Cor: Branco e Vermelho • Vela: Bicolor Branca e Vermelha • Ponto de força: Encruzilhadas, subidas de morro e ruas • Ervas: Abre-caminho, cravo branco, manjericão, arruda • Elementos: Chapéu panamá, terno branco, gravata vermelha',
+        mitologiaEgipcia: 'Thoth (Astúcia)',
         mitologiaGrega: 'Hermes (Diplomacia)'
       },
       {
@@ -447,8 +464,8 @@ const PYRAMID_LEVELS = [
         fundamento: 'Na Umbanda, os Exus são guardiões executores da Lei Divina sob o comando de Ogum e Xangô. Atuam nas zonas mais densas para proteger os espaços e manter a ordem cósmica.',
         caracteristicas: 'Vigilância incansável, objetividade, lealdade, coragem diante das trevas, dinamismo comunicador e rigor na aplicação da lei de causa e efeito.',
         atuacao: 'Guardam as porteiras espirituais, desmancham magias negativas e demandas, abrem caminhos obstruídos e protegem os trabalhadores do bem. Sua guarnição vai desde as dimensões sutis até a própria matéria, onde Exu garante que seu tutelado nunca se esqueça de honrar o corpo físico que habita.',
-        elementos: 'Dia: Segunda-feira / Sexta-feira • Cor: Vermelho e Preto • Vela: Bicolor Vermelha e Preta • Ponto de força: Encruzilhadas em cruz e porteiras • Ervas: Aroeira, mamona, picão-preto, comigo-ninguém-pode • Elementos: Tridente masculino, pemba, marafo ritualístico',
-        mitologiaEgipcia: 'Set e Upuaut',
+        elementos: 'Dia: Segunda-feira / Sexta-feira • Chakras: Básico (aterramento e proteção) e Laríngeo (comunicação) • Cor: Vermelho e Preto • Vela: Bicolor Vermelha e Preta • Ponto de força: Encruzilhadas em cruz e porteiras • Ervas: Aroeira, mamona, picão-preto, comigo-ninguém-pode • Elementos: Tridente masculino, pemba, marafo ritualístico',
+        mitologiaEgipcia: 'Seth e Upuaut',
         mitologiaGrega: 'Hermes (Mensageiro) e Hécate'
       },
       {
@@ -464,7 +481,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'As Pombagiras são guardiãs femininas da Lei e da Transmutação emocional, atuando na irradiação cósmica para dissolver paixões destrutivas, carências e amarras afetivas.',
         caracteristicas: 'Força feminina, autenticidade, magnetismo, empoderamento consciente, clareza emocional e coragem para romper ciclos tóxicos.',
         atuacao: 'Trabalham diretamente no Chakra Plexo Solar, restaurando a autoestima e o amor-próprio, cortando demandas afetivas e obsessões emocionais, protegendo o feminino e ensinando o equilíbrio nos relacionamentos.',
-        elementos: 'Dia: Sexta-feira • Cor: Vermelho Carmim / Preto e Dourado • Vela: Vermelha ou Bicolor Vermelha e Preta • Ponto de força: Encruzilhadas em T e jardins noturnos • Ervas: Rosa vermelha, hibisco, canela, artemísia • Elementos: Taça, tridente curvo, perfume',
+        elementos: 'Dia: Sexta-feira • Chakras: Plexo Solar (amor-próprio e magnetismo) e Sacro (desejo e vitalidade) • Cor: Vermelho Carmim / Preto e Dourado • Vela: Vermelha ou Bicolor Vermelha e Preta • Ponto de força: Encruzilhadas em T e jardins noturnos • Ervas: Rosa vermelha, hibisco, canela, artemísia • Elementos: Taça, tridente curvo, perfume',
         mitologiaEgipcia: 'Hathor (Magnetismo) e Sekhmet (Transmutação)',
         mitologiaGrega: 'Perséfone e Afrodite (Magnetismo)'
       },
@@ -481,7 +498,7 @@ const PYRAMID_LEVELS = [
         fundamento: 'Os Exus Mirins são guardiões sutis e ágeis da esquerda umbandista que atuam nas camadas mais ocultas e inconscientes, desfazendo nós energéticos escondidos.',
         caracteristicas: 'Rapidez impressionante, perspicácia, irreverência bem-intencionada, capacidade de enxergar o que está oculto e leveza transformadora.',
         atuacao: 'Cortam larvas astrais, pensamentos obsessivos, medos ocultos e armadilhas sutis que passam despercebidas, trazendo alívio imediato e proteção.',
-        elementos: 'Dia: Segunda-feira / Sexta-feira • Cor: Roxo / Preto e Vermelho • Vela: Bicolor Preta e Vermelha ou Roxa • Ponto de força: Encruzilhadas, becos e trilhas • Ervas: Picão-preto, arruda, guiné, casca de alho • Elementos: Pião, pembas coloridas',
+        elementos: 'Dia: Segunda-feira / Sexta-feira • Chakras: Frontal (perspicácia oculta) e Básico (agilidade) • Cor: Roxo / Preto e Vermelho • Vela: Bicolor Preta e Vermelha ou Roxa • Ponto de força: Encruzilhadas, becos e trilhas • Ervas: Picão-preto, arruda, guiné, casca de alho • Elementos: Pião, pembas coloridas',
         mitologiaEgipcia: 'Harpócrates (Oculto)',
         mitologiaGrega: 'Hermes (Sagacidade)'
       }
@@ -549,6 +566,14 @@ function createSacredSVG(type) {
       <path d="M122 48 A52 52 0 1 0 122 152 A40 40 0 1 1 122 48 Z" stroke-width="2" class="svg-pulse"/>
       <path d="M44 114 Q72 100 100 114 T156 114" stroke-width="1.8" stroke-linecap="round"/>
       <path d="M52 132 Q76 120 100 132 T148 132" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>
+    `,
+    'olookun': `
+      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="2 6" class="svg-orbit-cw" opacity="0.65"/>
+      <circle cx="100" cy="100" r="56" stroke-width="1.3" stroke-dasharray="8 4" class="svg-orbit-ccw" opacity="0.55"/>
+      <path d="M100 34 V166" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M76 46 C76 68, 124 68, 124 46" stroke-width="2.1" stroke-linecap="round" class="svg-pulse"/>
+      <path d="M44 126 Q72 112 100 126 T156 126" stroke-width="1.9" stroke-linecap="round"/>
+      <path d="M54 144 Q77 132 100 144 T146 144" stroke-width="1.5" stroke-linecap="round" opacity="0.75"/>
     `,
     'logunan': `
       <circle cx="100" cy="100" r="80" stroke-width="1.4" stroke-dasharray="10 4 2 4" class="svg-orbit-cw"/>
@@ -684,6 +709,17 @@ const minimapEl = document.getElementById('pyramid-minimap');
 const minimapLevelNameEl = document.getElementById('minimap-level-name');
 const minimapPositionEl = document.getElementById('minimap-position');
 
+function isAnyOverlayOpen() {
+  return (
+    !detailModal.classList.contains('hidden') ||
+    !searchOverlay.classList.contains('hidden')
+  );
+}
+
+function syncOverlayLockState() {
+  document.body.classList.toggle('is-overlay-open', isAnyOverlayOpen());
+}
+
 function renderPyramid() {
   verticalContainer.innerHTML = '';
   const wrapper = document.createElement('div');
@@ -760,12 +796,14 @@ function setupObservers() {
   let touchStartX = 0;
 
   verticalContainer.addEventListener('touchstart', (e) => {
+    if (isAnyOverlayOpen()) return;
     if (e.touches.length !== 1) return;
     touchStartY = e.touches[0].clientY;
     touchStartX = e.touches[0].clientX;
   }, { passive: true });
 
   verticalContainer.addEventListener('touchend', (e) => {
+    if (isAnyOverlayOpen()) return;
     if (e.changedTouches.length !== 1) return;
     const deltaY = touchStartY - e.changedTouches[0].clientY;
     const deltaX = touchStartX - e.changedTouches[0].clientX;
@@ -787,6 +825,15 @@ function setupObservers() {
     track.addEventListener(
       'scroll',
       () => {
+        if (isAnyOverlayOpen()) {
+          const lockedIdx = state.activeEntityIndexByLevel[levelIdx] || 0;
+          const lockedSlide = track.querySelector(`.entity-slide[data-entity-index="${lockedIdx}"]`);
+          if (lockedSlide && track.scrollLeft !== lockedSlide.offsetLeft) {
+            track.scrollLeft = lockedSlide.offsetLeft;
+          }
+          return;
+        }
+
         const slideWidth = track.clientWidth || window.innerWidth;
         const maxIdx = PYRAMID_LEVELS[levelIdx].entities.length - 1;
         const newEntityIdx = Math.min(
@@ -1174,6 +1221,26 @@ function stripHtmlCodes(rawHtml) {
     .trim();
 }
 
+function parseElementosSections(rawElementos) {
+  const items = String(rawElementos || '')
+    .split(/\s*•\s*/)
+    .map((item) => item.replace(/^•\s*/, '').trim())
+    .filter(Boolean);
+
+  const sincretismoItems = [];
+  const elementosItems = [];
+
+  items.forEach((item) => {
+    if (/^(Dia|Cor|Chakras?)\s*:/i.test(item)) {
+      sincretismoItems.push(item);
+    } else {
+      elementosItems.push(item);
+    }
+  });
+
+  return { sincretismoItems, elementosItems };
+}
+
 function updateNarrationButtonUI(isPlaying) {
   const btn = document.getElementById('btn-narrate-entity');
   const playIcon = document.getElementById('narrate-icon-play');
@@ -1220,7 +1287,13 @@ function startNarration(entity) {
     );
   }
 
-  speechParts.push(`Elementos e Pontos de Força: ${stripHtmlCodes(entity.elementos)}.`);
+  const { sincretismoItems, elementosItems } = parseElementosSections(entity.elementos);
+  if (sincretismoItems.length > 0) {
+    speechParts.push(`Sincretismo: ${stripHtmlCodes(sincretismoItems.join('. '))}.`);
+  }
+  if (elementosItems.length > 0) {
+    speechParts.push(`Elementos e Pontos de Força: ${stripHtmlCodes(elementosItems.join('. '))}.`);
+  }
 
   const fullSpeechText = speechParts.join(' ');
 
@@ -1287,10 +1360,13 @@ function openEntityModal(entityOrId) {
     svgEl.setAttribute('class', 'w-9 h-9');
   }
 
-  const elementosHtml = entity.elementos
-    .split(/\s*•\s*/)
-    .map((item) => item.replace(/^•\s*/, '').trim())
-    .filter(Boolean)
+  const { sincretismoItems, elementosItems } = parseElementosSections(entity.elementos);
+
+  const sincretismoHtml = sincretismoItems
+    .map((item) => `<p class="text-xs sm:text-sm opacity-95 font-medium leading-relaxed">• ${item}</p>`)
+    .join('');
+
+  const elementosHtml = elementosItems
     .map((item) => `<p class="text-xs sm:text-sm opacity-95 font-medium leading-relaxed">• ${item}</p>`)
     .join('');
 
@@ -1345,6 +1421,13 @@ function openEntityModal(entityOrId) {
     ${mitologiaHtml}
 
     <div class="p-4 rounded-2xl border space-y-1.5" style="border-color: var(--surface-border); background: var(--surface-hover);">
+      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Sincretismo</h3>
+      <div class="space-y-1">
+        ${sincretismoHtml}
+      </div>
+    </div>
+
+    <div class="p-4 rounded-2xl border space-y-1.5" style="border-color: var(--surface-border); background: var(--surface-hover);">
       <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Elementos e Pontos de Força</h3>
       <div class="space-y-1">
         ${elementosHtml}
@@ -1371,6 +1454,7 @@ function openEntityModal(entityOrId) {
   modalBody.scrollTop = 0;
   detailModal.classList.remove('hidden');
   detailModal.classList.add('flex');
+  syncOverlayLockState();
   window.requestAnimationFrame(() => {
     modalBody.scrollTop = 0;
   });
@@ -1380,6 +1464,7 @@ function closeEntityModal() {
   stopNarration();
   detailModal.classList.add('hidden');
   detailModal.classList.remove('flex');
+  syncOverlayLockState();
 }
 
 const searchOverlay = document.getElementById('search-overlay');
@@ -1397,6 +1482,7 @@ function normalizeText(str) {
 function openSearchOverlay() {
   searchOverlay.classList.remove('hidden');
   searchOverlay.classList.add('flex');
+  syncOverlayLockState();
   renderSearchResults(searchInput.value);
   setTimeout(() => searchInput.focus(), 60);
 }
@@ -1405,6 +1491,7 @@ function closeSearchOverlay() {
   searchInput.blur();
   searchOverlay.classList.add('hidden');
   searchOverlay.classList.remove('flex');
+  syncOverlayLockState();
 }
 
 function getMatchSnippet(entity, normQuery) {
@@ -1414,7 +1501,7 @@ function getMatchSnippet(entity, normQuery) {
     { label: 'Fundamento', text: entity.fundamento },
     { label: 'Características', text: entity.caracteristicas },
     { label: 'Atuação', text: entity.atuacao },
-    { label: 'Elementos', text: entity.elementos },
+    { label: 'Sincretismo / Elementos', text: entity.elementos },
     { label: 'Mitologia Egípcia', text: entity.mitologiaEgipcia || '' },
     { label: 'Mitologia Grega', text: entity.mitologiaGrega || '' }
   ];
@@ -1555,28 +1642,61 @@ function bindEvents() {
 
   window.addEventListener('beforeunload', stopNarration);
 
+  window.addEventListener('wheel', (e) => {
+    if (!isAnyOverlayOpen()) return;
+    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      e.preventDefault();
+    }
+  }, { passive: false });
+
   document.getElementById('btn-close-modal').addEventListener('click', closeEntityModal);
   detailModal.addEventListener('click', (e) => {
     if (e.target === detailModal) closeEntityModal();
   });
 
+  let overlayTouchStartX = 0;
+  let overlayTouchStartY = 0;
+
+  [detailModal, searchOverlay].forEach((overlayEl) => {
+    overlayEl.addEventListener('touchstart', (e) => {
+      if (e.touches.length !== 1) return;
+      overlayTouchStartX = e.touches[0].clientX;
+      overlayTouchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    overlayEl.addEventListener('touchmove', (e) => {
+      if (e.touches.length !== 1) return;
+      const dx = Math.abs(e.touches[0].clientX - overlayTouchStartX);
+      const dy = Math.abs(e.touches[0].clientY - overlayTouchStartY);
+      const insideScrollable = e.target.closest('#modal-body, #search-results');
+
+      if (!insideScrollable || dx > dy) {
+        e.preventDefault();
+      }
+    }, { passive: false });
+  });
+  
   document.getElementById('nav-up').addEventListener('click', () => {
+    if (isAnyOverlayOpen()) return;
     const prevLevel = Math.max(0, state.activeLevelIndex - 1);
     navigateTo(prevLevel, state.activeEntityIndexByLevel[prevLevel]);
   });
 
   document.getElementById('nav-down').addEventListener('click', () => {
+    if (isAnyOverlayOpen()) return;
     const nextLevel = Math.min(PYRAMID_LEVELS.length - 1, state.activeLevelIndex + 1);
     navigateTo(nextLevel, state.activeEntityIndexByLevel[nextLevel]);
   });
 
   document.getElementById('nav-left').addEventListener('click', () => {
+    if (isAnyOverlayOpen()) return;
     const lIdx = state.activeLevelIndex;
     const prevEntity = Math.max(0, state.activeEntityIndexByLevel[lIdx] - 1);
     navigateTo(lIdx, prevEntity);
   });
 
   document.getElementById('nav-right').addEventListener('click', () => {
+    if (isAnyOverlayOpen()) return;
     const lIdx = state.activeLevelIndex;
     const maxE = PYRAMID_LEVELS[lIdx].entities.length - 1;
     const nextEntity = Math.min(maxE, state.activeEntityIndexByLevel[lIdx] + 1);
@@ -1590,8 +1710,7 @@ function bindEvents() {
       return;
     }
 
-    const isModalOpen = !searchOverlay.classList.contains('hidden') || !detailModal.classList.contains('hidden');
-    if (isModalOpen) return;
+    if (isAnyOverlayOpen()) return;
 
     if (e.key === 'ArrowUp') {
       e.preventDefault();
