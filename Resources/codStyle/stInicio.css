@@ -331,6 +331,24 @@ img { -webkit-user-drag: none; }
     display: flex;
 }
 
+#lightbox-memorias:not(.hidden) {
+    display: flex;
+    animation: modalFadeIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+#lightbox-thumbs::-webkit-scrollbar {
+    height: 4px;
+}
+
+#lightbox-thumbs::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+#lightbox-thumbs::-webkit-scrollbar-thumb {
+    background: rgba(233, 237, 201, 0.25);
+    border-radius: 9999px;
+}
+
 #select-historico-previsoes option {
     letter-spacing: normal;
     text-transform: none;
