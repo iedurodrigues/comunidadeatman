@@ -9,8 +9,9 @@ let filaLeituraAudio = [];
 let indiceLeituraAudio = 0;
 let timerPausaAudio = null;
 
-let listaFotosGaleria = [];
+let dadosFotosGaleria = [];
 let indexFotoAtual = -1;
+let touchStartX = 0;
 
 let estudosCarregados = [];
 let paginaAtualEstudos = 0;
@@ -440,6 +441,8 @@ async function loadGallery() {
     const galleryContainer = document.getElementById('github-gallery');
     if (!galleryContainer) return;
 
+    galleryContainer.classList.add('py-3');
+
     try {
         const response = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${path}?t=${Date.now()}`);
 
@@ -462,28 +465,115 @@ async function loadGallery() {
             return;
         }
 
-        listaFotosGaleria = imagens.map(file => file.download_url);
+        dadosFotosGaleria = imagens.map(file => ({
+            url: file.download_url
+        }));
+
         galleryContainer.innerHTML = '';
 
-        for (let i = 0; i < 2; i++) {
-            imagens.forEach(file => {
+        const voltas = imagens.length > 3 ? 2 : 1;
+        for (let i = 0; i < voltas; i++) {
+            dadosFotosGaleria.forEach((foto, idx) => {
                 const item = document.createElement('div');
-                item.className = 'carousel-item flex-shrink-0 w-[250px]';
+                item.className = 'carousel-item flex-shrink-0 w-[250px] group/card relative overflow-hidden rounded-3xl border-4 border-[#FEFAE0] shadow-md cursor-pointer';
+                item.onclick = () => abrirLightbox(idx);
                 item.innerHTML = `
-                    <img src="${file.download_url}" 
-                         onclick="abrirModalFoto('${file.download_url}')" 
+                    <img src="${foto.url}" 
                          draggable="false"
                          loading="lazy"
-                         class="rounded-3xl w-full h-64 object-cover border-4 border-[#FEFAE0] cursor-pointer hover:scale-[1.02] transition-transform duration-300" 
+                         class="w-full h-64 object-cover group-hover/card:scale-105 transition-transform duration-500" 
                          alt="Memória Comunidade Atman">
                 `;
                 galleryContainer.appendChild(item);
             });
         }
+
+        construirMiniaturasLightbox();
     } catch (e) {
         console.error("Erro na galeria:", e);
         galleryContainer.innerHTML = '<p class="text-[#4A3728] italic">Erro de conexão ao carregar memórias.</p>';
     }
+}
+
+function construirMiniaturasLightbox() {
+    const thumbsContainer = document.getElementById('lightbox-thumbs');
+    if (!thumbsContainer) return;
+
+    thumbsContainer.innerHTML = '';
+    dadosFotosGaleria.forEach((foto, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.thumbIndex = idx;
+        btn.onclick = () => atualizarFotoLightbox(idx);
+        btn.className = 'lb-thumb w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden flex-shrink-0 border-2 border-transparent opacity-45 hover:opacity-90 transition-all cursor-pointer';
+        btn.innerHTML = `<img src="${foto.url}" alt="" class="w-full h-full object-cover" loading="lazy">`;
+        thumbsContainer.appendChild(btn);
+    });
+}
+
+function abrirLightbox(index) {
+    const lb = document.getElementById('lightbox-memorias');
+    if (!lb || dadosFotosGaleria.length === 0) return;
+
+    lb.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+
+    const temVarias = dadosFotosGaleria.length > 1;
+    document.getElementById('btn-lb-prev').classList.toggle('hidden', !temVarias);
+    document.getElementById('btn-lb-next').classList.toggle('hidden', !temVarias);
+
+    atualizarFotoLightbox(index, false);
+}
+
+function atualizarFotoLightbox(novoIndex, animar = true) {
+    if (dadosFotosGaleria.length === 0) return;
+    indexFotoAtual = (novoIndex + dadosFotosGaleria.length) % dadosFotosGaleria.length;
+
+    const foto = dadosFotosGaleria[indexFotoAtual];
+    const imgEl = document.getElementById('lightbox-img');
+    const contadorEl = document.getElementById('lightbox-contador');
+
+    if (contadorEl) contadorEl.innerText = `${indexFotoAtual + 1} / ${dadosFotosGaleria.length}`;
+
+    if (imgEl) {
+        if (animar) {
+            imgEl.style.opacity = '0.25';
+            setTimeout(() => {
+                imgEl.src = foto.url;
+                imgEl.onload = () => { imgEl.style.opacity = '1'; };
+            }, 120);
+        } else {
+            imgEl.src = foto.url;
+            imgEl.style.opacity = '1';
+        }
+    }
+
+    document.querySelectorAll('.lb-thumb').forEach((thumb, idx) => {
+        const ativa = idx === indexFotoAtual;
+        thumb.classList.toggle('border-[#E9EDC9]', ativa);
+        thumb.classList.toggle('opacity-100', ativa);
+        thumb.classList.toggle('scale-105', ativa);
+        thumb.classList.toggle('border-transparent', !ativa);
+        thumb.classList.toggle('opacity-45', !ativa);
+        if (ativa) {
+            thumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+    });
+
+    const proxIndex = (indexFotoAtual + 1) % dadosFotosGaleria.length;
+    const preload = new Image();
+    preload.src = dadosFotosGaleria[proxIndex].url;
+}
+
+function navegarLightbox(direcao) {
+    atualizarFotoLightbox(indexFotoAtual + direcao, true);
+}
+
+function fecharLightbox() {
+    const lb = document.getElementById('lightbox-memorias');
+    if (lb) lb.classList.add('hidden');
+    document.body.style.overflow = 'auto';
+    indexFotoAtual = -1;
 }
 
 function controlarCarrossel(direcao) {
@@ -537,7 +627,6 @@ function abrirModal(titulo, conteudoHtml, opcoes = {}) {
 
     const categoriaEl = document.getElementById('modal-categoria');
     const subtituloEl = document.getElementById('modal-subtitulo');
-    const galeriaWrapper = document.getElementById('modal-galeria-wrapper');
     const corpoScroll = document.getElementById('modal-corpo-scroll');
 
     if (categoriaEl) {
@@ -559,12 +648,6 @@ function abrirModal(titulo, conteudoHtml, opcoes = {}) {
             subtituloEl.classList.add('hidden');
         }
     }
-
-    document.getElementById('btn-modal-prev').classList.add('hidden');
-    document.getElementById('btn-modal-next').classList.add('hidden');
-    document.getElementById('modal-imagem').classList.add('hidden');
-    galeriaWrapper.classList.add('hidden');
-    galeriaWrapper.classList.remove('flex');
 
     document.getElementById('modal-titulo').innerText = titulo;
     document.getElementById('modal-texto').innerHTML = conteudoHtml;
@@ -635,55 +718,11 @@ function abrirModalSobre() {
     }
 }
 
-function abrirModalFoto(urlFoto) {
-    pararLeituraAudio();
-    textoAtualParaLeitura = "";
-
-    document.getElementById('modal-categoria').classList.add('hidden');
-    document.getElementById('modal-subtitulo').classList.add('hidden');
-    document.getElementById('modal-corpo-scroll').classList.add('hidden');
-    document.getElementById('modal-titulo').innerText = 'Memórias';
-    indexFotoAtual = listaFotosGaleria.indexOf(urlFoto);
-
-    const galeriaWrapper = document.getElementById('modal-galeria-wrapper');
-    galeriaWrapper.classList.remove('hidden');
-    galeriaWrapper.classList.add('flex');
-
-    const imgModal = document.getElementById('modal-imagem');
-    imgModal.src = urlFoto;
-    imgModal.classList.remove('hidden');
-
-    if (listaFotosGaleria.length > 1) {
-        document.getElementById('btn-modal-prev').classList.remove('hidden');
-        document.getElementById('btn-modal-next').classList.remove('hidden');
-    }
-
-    document.getElementById('modal-previsao').classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-}
-
-function navegarFoto(direcao) {
-    if (listaFotosGaleria.length === 0 || indexFotoAtual === -1) return;
-    indexFotoAtual = (indexFotoAtual + direcao + listaFotosGaleria.length) % listaFotosGaleria.length;
-    document.getElementById('modal-imagem').src = listaFotosGaleria[indexFotoAtual];
-}
-
 function fecharModal() {
     pararLeituraAudio();
     atualizarBotaoAudioModal('parado');
-
-    const galeriaWrapper = document.getElementById('modal-galeria-wrapper');
-    if (galeriaWrapper) {
-        galeriaWrapper.classList.add('hidden');
-        galeriaWrapper.classList.remove('flex');
-    }
-
-    document.getElementById('modal-imagem').classList.add('hidden');
-    document.getElementById('btn-modal-prev').classList.add('hidden');
-    document.getElementById('btn-modal-next').classList.add('hidden');
     document.getElementById('modal-previsao').classList.add('hidden');
     document.body.style.overflow = 'auto';
-    indexFotoAtual = -1;
 }
 
 function limparTextoBlocoAudio(textoHtml) {
@@ -866,8 +905,31 @@ function inicializarAppInicio() {
     }
 
     document.addEventListener('keydown', (e) => {
+        const lbAberto = !document.getElementById('lightbox-memorias')?.classList.contains('hidden');
+        if (lbAberto) {
+            if (e.key === 'Escape') fecharLightbox();
+            if (e.key === 'ArrowRight') navegarLightbox(1);
+            if (e.key === 'ArrowLeft') navegarLightbox(-1);
+            return;
+        }
         if (e.key === 'Escape') fecharModal();
     });
+
+    const palcoLb = document.getElementById('lightbox-palco');
+    if (palcoLb) {
+        palcoLb.addEventListener('click', (e) => {
+            if (e.target === palcoLb) fecharLightbox();
+        });
+        palcoLb.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        palcoLb.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(diff) > 45) {
+                navegarLightbox(diff < 0 ? 1 : -1);
+            }
+        }, { passive: true });
+    }
 
     const menuBtn = document.getElementById('menu-btn');
     const menuLinks = document.getElementById('menu-links');
