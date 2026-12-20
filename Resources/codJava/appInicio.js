@@ -314,6 +314,53 @@ function abrirModalPerfil(index) {
     }
 }
 
+const responsaveisData = [
+    {
+        nome: "Eduardo Rodrigues",
+        funcao: "Dirigente",
+        foto: "Resources/arqvIMG/Responsaveis/Eduardo.jpg",
+        resumo: "<div class='titulo-secao'>RESUMO</div><p class='mb-4'><p>Conheci a Ayahuasca há dez anos, e assim que senti seu gosto amargo, fui compreendendo que amarga era a visão que eu tinha da existência. Busquei formações em psicalálise para aprender a direcionar as experiências de cada consagrante, pois muito mais do que vivenciamos, é o que aprendemos e como incorporamos isso ao nosso dia a dia.<br><br>No meu entender, servir a medicina e não possuir seus recursos ou tentar se tornar dono dela. Operamos na restauração do ser humano, para que você veja com os próprios olhos, ouça com os próprios ouvidos e se pronuncie com a própria voz.</p>"
+    },
+    {
+        nome: "Cláudia Ferreira",
+        funcao: "Dirigente",
+        foto: "Resources/arqvIMG/Responsaveis/Claudia.jpg",
+        resumo: "<div class='titulo-secao'>RESUMO</div><p class='mb-4'><p>Ayahuasca e as Sagradas Medicinas mudaram a minha vida de todas as maneiras possíveis. Me tornei a prova viva de que quem pisa firme no chão e honra a própria Terra também é honrada por ela.<br><br>Passei por doenças e perturbações e até mesmo sem forças permaneci. Servimos a medicina para levar ao irmão a força que ele tem, mas muitas vezes se esquece. Tenho um conhecimento em plantas, banhos e chás e percebo como a natureza dispõe de si mesma, cabendo a nós buscar o conhecimento e a humildade para aprender com ela.</p>"
+    }
+];
+
+function renderizarResponsaveis() {
+    const container = document.getElementById('container-responsaveis');
+    if (!container) return;
+    container.innerHTML = '';
+    responsaveisData.forEach((resp, idx) => {
+        const div = document.createElement('div');
+        div.className = "flex flex-col items-center group fade-in oculto-scroll w-full max-w-[200px]";
+        div.innerHTML = `
+            <div class="anel-stories w-24 h-24 sm:w-32 sm:h-32 mb-4 shadow-lg shadow-black/40 cursor-pointer group-hover:scale-105 transition-all duration-300" onclick="abrirModalResponsavel(${idx})">
+                <div class="anel-stories-inner">
+                    <img src="${resp.foto}" alt="Foto ${resp.nome}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" draggable="false">
+                </div>
+            </div>
+            <h3 class="text-base sm:text-xl font-serif text-[#F1F5F9] cursor-pointer hover:underline mt-1 text-center leading-snug" onclick="abrirModalResponsavel(${idx})">${resp.nome}</h3>
+            <p class="text-[10px] sm:text-xs uppercase tracking-widest text-[#94A3B8] mt-1 text-center">${resp.funcao}</p>
+        `;
+        container.appendChild(div);
+        if (globalRevealObserver) globalRevealObserver.observe(div);
+        else div.classList.add('revelado-scroll');
+    });
+}
+
+function abrirModalResponsavel(index) {
+    const resp = responsaveisData[index];
+    if (resp) {
+        abrirModal(resp.nome, resp.resumo, {
+            categoria: 'Responsáveis pelo Espaço',
+            subtitulo: resp.funcao || ''
+        });
+    }
+}
+
 async function carregarEstudosDoGitHub() {
     const path = 'Resources/codJson/estAtman';
     const container = document.getElementById('container-estudos');
@@ -987,9 +1034,9 @@ function inicializarAppInicio() {
 
         document.querySelectorAll('.oculto-scroll').forEach((el) => globalRevealObserver.observe(el));
 
-        const secoesAnimadas = ['inicio', 'ayahuasca', 'memorias', 'contribua']
-            .map(id => document.getElementById(id))
-            .filter(Boolean);
+        const secoesAnimadas = ['inicio', 'ayahuasca', 'memorias', 'contribua', 'responsaveis']
+    .map(id => document.getElementById(id))
+    .filter(Boolean);
 
         const pausaAnimacaoObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
@@ -1013,17 +1060,18 @@ function inicializarAppInicio() {
 
     const headerText = document.getElementById("header-text");
     const secoesTexto = {
-        "inicio": " ",
-        "memorias": "Memórias",
-        "ayahuasca": "Ayahuasca",
-        "previsoes": "Previsões",
-        "estudos": "Estudos",
-        "atividades": "Atividades",
-        "orientacoes": "Orientações",
-        "profissionais": "Profissionais",
-        "contribua": "Contribua",
-        "contato": "Contato"
-    };
+		"inicio": " ",
+		"memorias": "Memórias",
+		"ayahuasca": "Ayahuasca",
+		"previsoes": "Previsões",
+		"estudos": "Estudos",
+		"atividades": "Atividades",
+		"orientacoes": "Orientações",
+		"profissionais": "Profissionais",
+		"contribua": "Contribua",
+		"responsaveis": "Responsáveis",
+		"contato": "Contato"
+	};
 
     if ('IntersectionObserver' in window && headerText) {
         const sectionObserver = new IntersectionObserver((entries) => {
@@ -1051,6 +1099,7 @@ function inicializarAppInicio() {
     carregarPrevisoes();
     carregarEstudosDoGitHub();
     carregarProfissionais();
+    renderizarResponsaveis();
     setInterval(mudarNomeGratidao, 3000);
     mudarNomeGratidao();
     gerenciarAvisoOffline();
