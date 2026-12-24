@@ -21,7 +21,7 @@ const PYRAMID_LEVELS = [
     entities: [
       {
         id: 'funfuns-mae-divina',
-        name: 'Orixás e a Mãe Divina',
+        name: 'Orixás Funfuns e a Mãe Divina',
         trono: 'Criação e Ancestralidade',
         greeting: 'Exê Babá / Saravá a Criação',
         colorName: 'Branco Cristalino & Luz Dourada Pálida',
@@ -29,12 +29,19 @@ const PYRAMID_LEVELS = [
         bgGradient: 'radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.96) 0%, rgba(254, 249, 195, 0.32) 48%, transparent 82%), linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 52%, #FEF3C7 100%)',
         isLight: true,
         svgType: 'apex-crown',
-        fundamento: 'No ápice da pirâmide sagrada reside a irradiação pura da luz branca primordial de Olorum (Deus Supremo), manifestada através dos Orixás Funfuns (senhores do branco e da criação, como Obatalá e Oxalufã) em união eterna com a Mãe Divina, o princípio gerador e acolhedor de toda a existência.',
+        fundamento: 'No ápice da pirâmide sagrada reside a fonte primordial de Olorum (Olodumare, Deus Supremo), cuja primeira emanação se manifesta através dos Orixás Funfuns (senhores do branco e da criação, como Obatalá, Oxalufã e Odudua) em união eterna com a Mãe Divina, o princípio gerador e acolhedor de toda a existência.',
         caracteristicas: 'Representam a paz absoluta, a pureza espiritual, a concepção da vida, o silêncio criador e o equilíbrio original antes de qualquer divisão. São a síntese de todas as cores e vibrações que se desdobram nos níveis inferiores da pirâmide.',
         atuacao: 'Irradiam serenidade, harmonia cósmica, amparo maternal e paternal divino, sustentando toda a estrutura espiritual dos espaços e elevando a consciência humana rumo à luz e à caridade.',
         elementos: 'Dia: Sexta-feira • Chakras: Coronário (luz primordial) e Estrela da Alma (unidade) • Cor: Branco Puro • Vela: Branca • Ponto de força: O infinito dos céus e o altar • Elemento: Éter / Luz Primordial',
         mitologiaEgipcia: 'Ptah e Nut',
-        mitologiaGrega: 'Urano e Gaia'
+        mitologiaGrega: 'Urano e Gaia',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Mãe Divina', desc: 'O útero cósmico universal, princípio feminino acolhedor que dá forma à criação.' },
+          { nome: 'Obatalá / Oxalá', desc: 'Grande pai da criação da forma humana, da paz e da pureza espiritual.' },
+          { nome: 'Odudua', desc: 'Divindade primordial ligada à criação da terra, da ancestralidade e do equilíbrio cósmico.' },
+          { nome: 'Olorum (Olodumare)', desc: 'A fonte suprema e incriada de toda a existência, de onde emanam os Orixás Funfuns.' }
+        ]
       }
     ]
   },
@@ -59,7 +66,14 @@ const PYRAMID_LEVELS = [
         atuacao: 'Acalma mentes aflitas, fortalece a fé vacilante, promove a reconciliação, limpa energias densas com sua luz branca e guia os passos na senda do bem e da retidão.',
         elementos: 'Dia: Sexta-feira • Chakras: Coronário (fé e conexão divina) • Cor: Branco • Vela: Branca • Ponto de força: Campos abertos e montes elevados • Ervas: Boldo (Tapete de Oxalá), manjericão branco, alecrim',
         mitologiaEgipcia: 'Atum-Rá',
-        mitologiaGrega: 'Zeus (Soberania)'
+        mitologiaGrega: 'Zeus (Soberania)',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Itê', desc: 'Manifestação ligada à firmeza do culto, aos fundamentos sagrados e à elevação da fé.' },
+          { nome: 'Olocum / Oromilá', desc: 'Qualidades ligadas à contemplação, à visão espiritual e à serenidade dos céus.' },
+          { nome: 'Oxaguiã', desc: 'Aspecto jovem e guerreiro, portador do pilão, traz impulso renovador, coragem e retidão.' },
+          { nome: 'Oxalufã', desc: 'Aspecto idoso e sereno de Oxalá, ligado à paciência, à sabedoria ancestral e à paz profunda.' }
+        ]
       },
       {
         id: 'oxum',
@@ -76,7 +90,15 @@ const PYRAMID_LEVELS = [
         atuacao: 'Harmoniza relacionamentos e famílias, cura feridas emocionais profundas, desperta o amor-próprio, abençoa a gestação de projetos e vidas e traz abundância.',
         elementos: 'Dia: Sábado • Chakras: Cardíaco (afeto) • Cor: Rosa / Dourado • Vela: Rosa, Amarela ou Branca • Ponto de força: Cachoeiras e rios de água doce • Ervas: Erva-doce, camomila, calêndula, pétalas de rosa',
         mitologiaEgipcia: 'Hathor (Amor)',
-        mitologiaGrega: 'Afrodite (Amor)'
+        mitologiaGrega: 'Afrodite (Amor)',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Abalô', desc: 'Aspecto mais velho e sábio, senhora da paciência, da cura afetiva profunda e dos conselhos serenos.' },
+          { nome: 'Apará / Opará', desc: 'A mais jovem e guerreira, carrega o abebê e a espada; atua na defesa do amor e na coragem emocional.' },
+          { nome: 'Care / Karê', desc: 'Manifestação ligada à firmeza maternal, à fecundidade e à sustentação dos projetos de vida.' },
+          { nome: 'Ipondá', desc: 'Regente da intuição aguçada, da beleza radiante e dos caminhos de prosperidade e abundância.' },
+          { nome: 'Pandá', desc: 'Ligada à diplomacia, à doçura acolhedora e à harmonia nos lares e relacionamentos.' }
+        ]
       },
       {
         id: 'oxossi',
@@ -93,7 +115,37 @@ const PYRAMID_LEVELS = [
         atuacao: 'Abre caminhos para os estudos, inspira pesquisadores e buscadores da verdade, traz fartura para o lar e ensina o poder curativo das folhas e matas.',
         elementos: 'Dia: Quinta-feira • Chakras: Frontal (foco e discernimento) • Cor: Verde • Vela: Verde • Ponto de força: Matas e florestas virgens • Ervas: Jurema, samambaia, guiné, eucalipto, abre-caminho',
         mitologiaEgipcia: 'Neith (Caça) e Thoth (Conhecimento)',
-        mitologiaGrega: 'Ártemis e Apolo'
+        mitologiaGrega: 'Ártemis e Apolo',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Odé Daná-Daná', desc: 'Ligado ao discernimento ágil, à clareza mental e à precisão nos objetivos.' },
+          { nome: 'Odé Ibualama', desc: 'Aspecto ligado à força ancestral das matas fechadas e à profundidade do conhecimento espiritual.' },
+          { nome: 'Odé Inlé / Erinlé', desc: 'Caçador e pescador sagrado, une a força das florestas à fluidez das águas e à cura.' },
+          { nome: 'Odé Mutalambo', desc: 'Manifestação de tradição banta associada à caça, à fartura e à guarda das matas.' },
+          { nome: 'Odé Otin', desc: 'Associado à fartura, à prosperidade do sustento e à proteção dos buscadores da verdade.' }
+        ]
+      },
+      {
+        id: 'logun-ede',
+        name: 'Logun-Edé',
+        trono: 'Abundância',
+        greeting: 'Logun Ô! / Locirê Logun!',
+        colorName: 'Azul Turquesa & Dourado Esmeralda',
+        bgColor: '#0D9488',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(253, 224, 71, 0.34) 0%, rgba(13, 148, 136, 0.28) 55%, transparent 85%), linear-gradient(135deg, #064E3B 0%, #0D9488 52%, #0284C7 100%)',
+        isLight: false,
+        svgType: 'logun-ede',
+        fundamento: 'Logun-Edé é o Orixá jovem e encantador, filho de Oxóssi e Oxum, que reúne em si a força do Conhecimento das matas e a doçura do Amor das águas doces. Representa a harmonia entre razão e sensibilidade, caça e pesca, expansão intelectual e prosperidade afetiva.',
+        caracteristicas: 'Beleza radiante, jovialidade, inteligência estratégica, diplomacia natural, abundância, destreza e equilíbrio entre polaridades complementares.',
+        atuacao: 'Desperta a criatividade e o encantamento pela vida, harmoniza escolhas difíceis entre razão e emoção, atrai prosperidade fluida e fortalece o aprendizado com leveza.',
+        elementos: 'Dia: Quinta-feira / Sábado • Chakras: Cardíaco (afeto e encanto) e Frontal (foco) • Cor: Azul Turquesa e Amarelo Ouro • Vela: Azul Turquesa, Verde ou Dourada • Ponto de força: Cachoeiras cercadas de mata • Ervas: Alfazema, erva-doce, samambaia, calêndula, louro',
+        mitologiaEgipcia: 'Hórus Jovem e Hathor',
+        mitologiaGrega: 'Apolo e Ártemis',
+        qualidadesLabel: 'Falanges / Aspectos',
+        qualidades: [
+          { nome: 'Edé da Mata', desc: 'Aspecto mais ligado ao pai Oxóssi, voltado à caça sagrada, ao foco e ao conhecimento.' },
+          { nome: 'Edé das Águas', desc: 'Aspecto mais ligado à mãe Oxum, voltado ao encanto, à sensibilidade, à beleza e à fartura.' }
+        ]
       },
       {
         id: 'xango',
@@ -110,7 +162,15 @@ const PYRAMID_LEVELS = [
         atuacao: 'Equilibra situações injustas, traz clareza para decisões difíceis, cobra responsabilidade espiritual e sustenta quem age com honestidade e honra.',
         elementos: 'Dia: Quarta-feira • Chakras: Cardíaco (firmeza) • Cor: Marrom • Vela: Marrom ou Branca • Ponto de força: Pedreiras e montanhas • Ervas: Levante, quebra-pedra, folha da fortuna, manjericão roxo',
         mitologiaEgipcia: 'Maat e Osíris (Julgamento)',
-        mitologiaGrega: 'Zeus (Ordem) e Têmis'
+        mitologiaGrega: 'Zeus (Ordem) e Têmis',
+        qualidadesLabel: 'Falanges / Falanges',
+        qualidades: [
+          { nome: 'Afonjá', desc: 'Rei de Oyó, símbolo da nobreza, da liderança moral e da retidão inegociável.' },
+          { nome: 'Aganju', desc: 'Aspecto ligado à firmeza da terra, aos vulcões e à força inabalável da justiça ancestral.' },
+          { nome: 'Airá', desc: 'Qualidade ligada ao branco e à paz, atua na mediação justa e na sabedoria serena.' },
+          { nome: 'Baru', desc: 'Mais dinâmico e guerreiro, age com rapidez diante de injustiças e demandas urgentes.' },
+          { nome: 'Kaô', desc: 'Falange muito evocada na Umbanda para equilíbrio cármico, clareza e julgamento justo.' }
+        ]
       },
       {
         id: 'ogum',
@@ -127,7 +187,17 @@ const PYRAMID_LEVELS = [
         atuacao: 'Abre estradas fechadas, defende contra ataques espirituais, impulsiona o trabalho e a conquista de objetivos e mantém a ordem dentro e fora dos espaços.',
         elementos: 'Dia: Terça-feira • Chakras: Plexo Solar (ação e vontade) • Cor: Azul Royal / Vermelho • Vela: Azul Escuro ou Vermelha • Ponto de força: Estradas, caminhos e campos abertos • Ervas: Espada-de-São-Jorge, aroeira, vence-demanda, carqueja',
         mitologiaEgipcia: 'Hórus',
-        mitologiaGrega: 'Ares e Atena (Estratégia)'
+        mitologiaGrega: 'Ares e Atena (Estratégia)',
+        qualidadesLabel: 'Falanges / Falanges',
+        qualidades: [
+          { nome: 'Beira-Mar', desc: 'Guardião das praias e do encontro entre a terra e as águas, protege contra ataques e traz firmeza.' },
+          { nome: 'Iara', desc: 'União da força da Lei com a doçura das águas doces, abrindo caminhos com equilíbrio emocional.' },
+          { nome: 'Lei / Ronda', desc: 'Sustenta a ordem espiritual nos terreiros, nos lares e nas estradas de quem caminha na retidão.' },
+          { nome: 'Megê', desc: 'Ligado às almas e ao campo santo, atua no ordenamento espiritual e na proteção contra obsessores.' },
+          { nome: 'Rompe-Mato', desc: 'Desbravador das florestas e estradas fechadas, abre rumos profissionais e espirituais.' },
+          { nome: 'Sete Espadas', desc: 'Guerreiro de defesa e corte energético, atua nos sete sentidos da vida contra bloqueios.' },
+          { nome: 'Xoroquê', desc: 'Atua na fronteira entre a Lei e a Esquerda (encontro com Exu), cortando demandas densas.' }
+        ]
       },
       {
         id: 'obaluae',
@@ -144,7 +214,13 @@ const PYRAMID_LEVELS = [
         atuacao: 'Auxilia na cura de enfermidades físicas e espirituais, transmuta cargas densas, ampara os espíritos em transição e guia o crescimento evolutivo.',
         elementos: 'Dia: Segunda-feira • Chakras: Básico (cura celular e vitalidade) • Cor: Violeta / Branco e Preto • Vela: Violeta ou Bicolor Branca e Preta • Ponto de força: Cruzeiro das almas e terra úmida • Ervas: Sabugueiro, erva-de-bicho, velame, barbatimão',
         mitologiaEgipcia: 'Anúbis e Imhotep',
-        mitologiaGrega: 'Asclépio'
+        mitologiaGrega: 'Asclépio',
+        qualidadesLabel: 'Falanges / Aspectos',
+        qualidades: [
+          { nome: 'Jagun / Ajagun', desc: 'Aspecto mais guerreiro e vigilante, ligado à proteção contra pestes espirituais e desequilíbrios.' },
+          { nome: 'Sapatá', desc: 'Tradição Jeje associada à soberania sobre a terra, ao amadurecimento e à renovação da vida.' },
+          { nome: 'Xapanã', desc: 'Senhor da cura, da transformação e da transmutação de enfermidades físicas e espirituais.' }
+        ]
       },
       {
         id: 'iemanja',
@@ -161,7 +237,14 @@ const PYRAMID_LEVELS = [
         atuacao: 'Protege os lares e as famílias, estimula a criatividade e a geração de novos ciclos, lava as angústias emocionais e fortalece a autoestima.',
         elementos: 'Dia: Sábado • Chakras: Sacro (gestação e criatividade) • Cor: Azul Bebê / Cristal • Vela: Azul Clara ou Branca • Ponto de força: Praias e águas do mar • Ervas: Alfazema, pata-de-vaca, lágrima-de-Nossa-Senhora, rosas brancas',
         mitologiaEgipcia: 'Ísis',
-        mitologiaGrega: 'Tétis e Anfitrite'
+        mitologiaGrega: 'Tétis e Anfitrite',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Asesú', desc: 'Ligada às fontes e à transição das águas, traz paciência, escuta e renovação emocional.' },
+          { nome: 'Ogunté', desc: 'Aspecto guerreiro e firme, ligada à proteção destemida da família e ao encontro com Ogum.' },
+          { nome: 'Sessu', desc: 'Mensageira das águas, associada à serenidade das ondas, à criatividade e à harmonia do lar.' },
+          { nome: 'Sobá', desc: 'A mais velha e sábia, atua no acolhimento maternal profundo e na cura de angústias antigas.' }
+       ]
       },
       {
         id: 'olookun',
@@ -178,7 +261,34 @@ const PYRAMID_LEVELS = [
         atuacao: 'Acolhe e dissolve dores ocultas no inconsciente profundo, desperta a sabedoria interior, traz prosperidade estrutural e sustenta o equilíbrio das marés emocionais e espirituais.',
         elementos: 'Dia: Sábado / Segunda-feira • Chakras: Sacro (profundidade emocional) e Estrela da Terra (ancoragem abissal) • Cor: Branco / Azul Profundo • Vela: Branca ou Azul Marinho • Ponto de força: Alto-mar e fossas oceânicas • Ervas: Algas marinhas, alfazema, colônia, folha-da-costa',
         mitologiaEgipcia: 'Nun (Oceano Primordial)',
-        mitologiaGrega: 'Oceano e Ponto'
+        mitologiaGrega: 'Oceano e Ponto',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Do Abismo', desc: 'Sustentação invisível e acolhimento das dores profundas guardadas no inconsciente.' },
+          { nome: 'Da Riqueza Oculta', desc: 'Regência sobre a prosperidade estrutural, os tesouros profundos e a estabilidade de longo prazo.' }
+        ]
+      },
+      {
+        id: 'iroko',
+        name: 'Iroko',
+        trono: 'Tempo Vivo',
+        greeting: 'Iroko Issô!',
+        colorName: 'Branco Marfim, Verde Musgo & Dourado Terra',
+        bgColor: '#3F4F3C',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(254, 243, 199, 0.28) 0%, rgba(63, 79, 60, 0.32) 55%, transparent 85%), linear-gradient(135deg, #1C261A 0%, #3F4F3C 52%, #78716C 100%)',
+        isLight: false,
+        svgType: 'iroko',
+        fundamento: 'Iroko é o Orixá da árvore sagrada (a gameleira branca), o eixo do mundo (axis mundi) que liga o Céu (Orun) à Terra (Aiyê). Em espelhamento expansor com Logunan nos Orixás Cósmicos, Iroko irradia a ancestralidade viva e o amadurecimento da vida através das gerações.',
+        caracteristicas: 'Longevidade, solidez inabalável, paciência milenar, enraizamento profundo, memória ancestral e serenidade diante da passagem dos tempos.',
+        atuacao: 'Fortalece raízes familiares e espirituais, traz estabilidade em longas jornadas, ensina o respeito aos ciclos naturais da vida e amplia a visão de longo prazo.',
+        elementos: 'Dia: Terça-feira / Quinta-feira • Chakras: Básico (enraizamento) e Coronário (ligação Céu-Terra) • Cor: Branco, Verde Musgo e Dourado • Vela: Branca ou Verde • Ponto de força: Árvores centenárias e gameleiras brancas • Ervas: Folha de gameleira, folha-da-costa, cipreste, alecrim',
+        mitologiaEgipcia: 'Djed (Pilar de Osíris)',
+        mitologiaGrega: 'Cronos (Tempo Vivo) e Dríades',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Do Tempo', desc: 'Na tradição Jeje-Nagô e Angola, é o próprio eixo temporal que sustenta os ciclos da existência.' },
+          { nome: 'Gameleira', desc: 'Portal vivo entre gerações, ponto de ancoragem da memória ancestral e da proteção familiar.' }
+        ]
       }
     ]
   },
@@ -186,11 +296,11 @@ const PYRAMID_LEVELS = [
     id: 'nivel-3',
     shortTitle: 'Orixás Cósmicos',
     fullTitle: 'Orixás Cósmicos • Absorção e Equilíbrio',
-    description: 'As sete forças cósmicas que absorvem excessos, equilibram polaridades e regulam os ciclos.',
+    description: 'As forças cósmicas que absorvem excessos, equilibram polaridades e regulam os ciclos.',
     entities: [
       {
         id: 'logunan',
-        name: 'Logunan (Oiá-Tempo)',
+        name: 'Logunan',
         trono: 'Fé',
         greeting: 'Olha o Tempo, Minha Mãe!',
         colorName: 'Prata Noturno & Grafite Cristalino',
@@ -203,7 +313,12 @@ const PYRAMID_LEVELS = [
         atuacao: 'Coloca cada acontecimento em seu devido tempo, recolhe energias desequilibradas do campo mental e renova o sentido espiritual da existência. A nível de comparação, Logunan opera na faixa negra da Mãe Divina, sendo a mesma faixa de Kali (também conhecida como Shakti, ou Kundalini Armada). Adeptos com maturidade o suficiente para despertar Kundalini em prol de renúncia de desejos operam diretamente com essa Falange.',
         elementos: 'Dia: Sexta-feira • Chakras: Coronário (transcendência temporal) • Cor: Prata / Branco Cristal • Vela: Branca ou Prateada • Ponto de força: Campos abertos sob o céu e o vento do tempo • Ervas: Cipó-mil-homens, eucalipto prateado, sálvia',
         mitologiaEgipcia: 'Néftis',
-        mitologiaGrega: 'Cronos e Nix'
+        mitologiaGrega: 'Cronos e Nix',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Cósmica', desc: 'Recolhe excessos mentais e reorganiza o campo espiritual na medida exata do tempo divino.' },
+          { nome: 'Oiá-Tempo', desc: 'Regula a velocidade dos ciclos espirituais, dissolvendo estagnações e fanatismos na fé.' }
+        ]
       },
       {
         id: 'oxumare',
@@ -220,7 +335,12 @@ const PYRAMID_LEVELS = [
         atuacao: 'Dilui bloqueios afetivos e emocionais, renova energias estagnadas, favorece mudanças positivas e traz movimento próspero para a vida.',
         elementos: 'Dia: Terça-feira / Sábado • Chakras: Cardíaco (renovação afetiva) e Kundalini (fluxo vital) • Cor: Azul Celeste / Arco-Íris • Vela: Azul Celeste ou Sete Cores • Ponto de força: Encontro das águas com o céu e cachoeiras • Ervas: Erva-de-Santa-Luzia, folha-da-costa, girassol',
         mitologiaEgipcia: 'Mehen e Hapi (Fluidez)',
-        mitologiaGrega: 'Íris'
+        mitologiaGrega: 'Íris',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Do Arco-Íris', desc: 'Simboliza a ponte entre o Céu e a Terra, renovando emoções e trazendo prosperidade circulante.' },
+          { nome: 'Bessém / Dan', desc: 'Aspectos ligados à serpente sagrada, à continuidade vital, à cura e à transmutação de ciclos.' }
+        ]
       },
       {
         id: 'oba',
@@ -237,7 +357,35 @@ const PYRAMID_LEVELS = [
         atuacao: 'Combate a dispersão mental, fortalece a concentração nos estudos e no trabalho, estabiliza emoções turbulentas e ensina o valor do esforço digno.',
         elementos: 'Dia: Quarta-feira • Chakras: Frontal (assimilação e concentração) • Cor: Magenta / Terracota • Vela: Magenta, Rosa Escuro ou Terracota • Ponto de força: Matas fechadas e terra firme • Ervas: Folha de manga, catinga-de-mulata, manjerona',
         mitologiaEgipcia: 'Seshat',
-        mitologiaGrega: 'Atena (Sabedoria)'
+        mitologiaGrega: 'Atena (Sabedoria)',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Guerreira', desc: 'Força concentrada que defende o foco, a lealdade e a perseverança diante de obstáculos.' },
+          { nome: 'Terra Firme', desc: 'Estabiliza a mente dispersa e ajuda a transformar conhecimento em realizações concretas.' }
+        ]
+      },
+      {
+        id: 'ossain',
+        name: 'Ossain',
+        trono: 'Alquimia Vegetal',
+        greeting: 'Ewê Ô! / Ewé Assá!',
+        colorName: 'Verde Sálvia, Musgo & Âmbar Botânico',
+        bgColor: '#14532D',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(163, 230, 53, 0.26) 0%, rgba(20, 83, 45, 0.30) 55%, transparent 85%), linear-gradient(135deg, #052E16 0%, #14532D 52%, #3F6212 100%)',
+        isLight: false,
+        svgType: 'ossain',
+        fundamento: 'Pai Ossain é o Orixá das folhas sagradas, das ervas medicinais e da alquimia vegetal (“Kosi ewé, kosi Orixá” — sem folha não há Orixá). No polo cósmico, atua como o grande absorvedor e transmutador natural que extrai energias densas e restaura o equilíbrio do corpo e do espírito.',
+        caracteristicas: 'Sabedoria botânica profunda, discrição, precisão curadora, calma observadora, poder mágico sobre os elementos da flora e respeito rigoroso aos ciclos da natureza.',
+        atuacao: 'Absorve miasmas e cargas negativas por meio do poder sagrado das folhas, potencializa banhos, chás e defumações, fecha portais energéticos nocivos e sustenta a cura física e sutil.',
+        elementos: 'Dia: Quinta-feira • Chakras: Cardíaco (cura natural) e Plexo Solar (alquimia energética) • Cor: Verde Sálvia e Branco • Vela: Verde ou Branca • Ponto de força: Matas virgens e jardins medicinais • Ervas: Guiné, arruda, alecrim, erva-baleeira, folhas de cura',
+        mitologiaEgipcia: 'Imhotep e Nefertum',
+        mitologiaGrega: 'Quíron e Asclépio',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Agué / Katendê', desc: 'Correspondências Jeje e Angola ligadas à soberania sobre as plantas sagradas da floresta.' },
+          { nome: 'Da Cura', desc: 'Regente das propriedades medicinais das ervas que restauram a saúde física e energética.' },
+          { nome: 'Magia Vegetal', desc: 'Guardião dos segredos litúrgicos das folhas que despertam e equilibram o Axé.' }
+        ]
       },
       {
         id: 'egunita',
@@ -254,7 +402,12 @@ const PYRAMID_LEVELS = [
         atuacao: 'Purifica ambientes e campos áuricos carregados, desfaz injustiças ocultas, reequilibra excessos emocionais e desperta a dignidade espiritual.',
         elementos: 'Dia: Quarta-feira • Chakras: Plexo Solar (purificação) • Cor: Laranja / Dourado Flamejante • Vela: Laranja • Ponto de força: Pedreiras sob o sol e fogueiras sagradas • Ervas: Pitangueira, calêndula, casca de laranja, cravo',
         mitologiaEgipcia: 'Sekhmet (Fogo Purificador)',
-        mitologiaGrega: 'Héstia (Fogo Sagrado) e Nêmesis'
+        mitologiaGrega: 'Héstia (Fogo Sagrado) e Nêmesis',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Do Fogo Cósmico', desc: 'Consome energias estagnadas, orgulho e desequilíbrios mentais com sua chama purificadora.' },
+          { nome: 'Da Justiça Oculta', desc: 'Atua onde a injustiça é silenciosa, restaurando a ponderação e a clareza moral.' }
+        ]
       },
       {
         id: 'iansa',
@@ -271,11 +424,18 @@ const PYRAMID_LEVELS = [
         atuacao: 'Direciona espíritos desorientados para a luz, dissipa miasmas e energias pesadas com seus ventos, traz coragem para decisões rápidas e protege os caminhos.',
         elementos: 'Dia: Quarta-feira • Chakras: Laríngeo (direção e expressão) • Cor: Amarelo Ouro / Coral • Vela: Amarela ou Vermelha • Ponto de força: Campos abertos, ventanias e bambuzais • Ervas: Espada-de-Santa-Bárbara, bambu, para-raio, folha de louro',
         mitologiaEgipcia: 'Tefnut',
-        mitologiaGrega: 'Éolo e Belona'
+        mitologiaGrega: 'Éolo e Belona',
+        qualidadesLabel: 'Falanges / Falanges',
+        qualidades: [
+          { nome: 'Oyá Balé', desc: 'Ligada ao domínio sobre os eguns e ao encaminhamento seguro dos espíritos para a luz.' },
+          { nome: 'Oyá Mesan / do Tempo', desc: 'Regência sobre os ventos transformadores que varrem a estagnação e mudam rumos.' },
+          { nome: 'Oyá Padê / Onira', desc: 'Aspectos dinâmicos e guerreiros, trazem coragem, proteção rápida e movimento.' },
+          { nome: 'Oyá Topé', desc: 'Força dos raios e da clareza repentina que ilumina decisões difíceis.' }
+        ]
       },
       {
         id: 'nana',
-        name: 'Nanã Buruquê',
+        name: 'Nanã',
         trono: 'Decantação',
         greeting: 'Saluba Nanã',
         colorName: 'Lilás & Lavanda Mística',
@@ -288,7 +448,34 @@ const PYRAMID_LEVELS = [
         atuacao: 'Decanta traumas e dores antigas da alma, prepara o espírito para novos renascimentos e ciclos evolutivos e traz paz aos idosos e aos que buscam sabedoria.',
         elementos: 'Dia: Segunda-feira / Sábado • Chakras: Frontal (sabedoria ancestral e decantação) • Cor: Lilás • Vela: Lilás • Ponto de força: Lagos serenos, mangues e encontros da água com a terra • Ervas: Quaresmeira, alfazema, cipreste, erva-cidreira',
         mitologiaEgipcia: 'Nunet e Neith (Águas Primordiais)',
-        mitologiaGrega: 'Reia e Deméter'
+        mitologiaGrega: 'Reia e Deméter',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Buruquê', desc: 'A mais antiga das Yabás, decanta dores antigas e molda o renascimento espiritual.' },
+          { nome: 'Do Mangue', desc: 'Ligada ao encontro das águas doces, salgadas e da lama primordial onde a vida se transforma.' }
+        ]
+      },
+      {
+        id: 'eua',
+        name: 'Euá (Yewá)',
+        trono: 'Mistério e Visão',
+        greeting: 'Rirrô Euá!',
+        colorName: 'Rosa Queimado, Coral Crepúsculo & Violeta Noturno',
+        bgColor: '#9D174D',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(251, 146, 60, 0.28) 0%, rgba(157, 23, 77, 0.30) 55%, transparent 85%), linear-gradient(135deg, #2E1065 0%, #831843 52%, #C2410C 100%)',
+        isLight: false,
+        svgType: 'eua',
+        fundamento: 'Mãe Euá é a Orixá do horizonte, do crepúsculo, das fontes ocultas e da visão além do véu físico. Irmã de Oxumaré e muito ligada a Nanã e Obaluaê/Omolu, atua no polo cósmico recolhendo ilusões e revelando o que está escondido.',
+        caracteristicas: 'Intuição cristalina, pudor sagrado, introspecção luminosa, firmeza silenciosa, percepção aguçada do invisível e serenidade diante dos mistérios da vida e da morte.',
+        atuacao: 'Desperta a visão espiritual e o discernimento intuitivo, protege contra enganos e ilusões, acolhe transições delicadas e sustenta a transformação interior silenciosa.',
+        elementos: 'Dia: Sábado / Terça-feira • Chakras: Frontal (visão interior) e Coronário (mistério) • Cor: Rosa Queimado, Coral e Violeta • Vela: Rosa Escuro, Coral ou Lilás • Ponto de força: Fontes escondidas, neblinas e o horizonte ao pôr do sol • Ervas: Artemísia, alfazema, pétalas de rosa, manjericão roxo',
+        mitologiaEgipcia: 'Ísis Velada e Néftis',
+        mitologiaGrega: 'Hécate e Selene',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Das Fontes Ocultas', desc: 'Protetora do que ainda não foi revelado, dissolve ilusões e fortalece o recolhimento sagrado.' },
+          { nome: 'Do Horizonte', desc: 'Regente do crepúsculo e das passagens sutis, traz clareza intuitiva diante do desconhecido.' }
+        ]
       },
       {
         id: 'omolu',
@@ -305,7 +492,12 @@ const PYRAMID_LEVELS = [
         atuacao: 'Protege o corpo físico e o perispírito, estabiliza a saúde energética, guarda os campos santos e sustenta a passagem digna das almas.',
         elementos: 'Dia: Segunda-feira • Chakras: Básico (transmutação telúrica e sustentação) • Cor: Roxo / Preto e Branco • Vela: Roxa ou Preta e Branca • Ponto de força: Terra profunda e calunga • Ervas: Mamona, canela-de-velho, picão-preto, manjericão roxo',
         mitologiaEgipcia: 'Osíris (Renascimento)',
-        mitologiaGrega: 'Hades'
+        mitologiaGrega: 'Hades',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Da Calunga', desc: 'Guardião do portal entre o plano físico e o espiritual, assegura a passagem digna das almas.' },
+          { nome: 'Da Terra Profunda', desc: 'Sustenta a vitalidade do corpo físico e paralisa processos degenerativos energéticos.' }
+        ]
       }
     ]
   },
@@ -330,7 +522,16 @@ const PYRAMID_LEVELS = [
         atuacao: 'Realizam passes de limpeza profunda, receitam banhos e chás de ervas, orientam com palavras diretas e elevam o padrão vibratório dos consulentes.',
         elementos: 'Dia: Quinta-feira • Chakras: Cardíaco (cura natural) e Frontal (sabedoria das matas) • Cor: Verde Mata • Vela: Verde • Ponto de força: Matas e cachoeiras • Ervas: Jurema, samambaia, guiné, eucalipto • Elementos: Penas, arco e flecha, água de fonte',
         mitologiaEgipcia: 'Onúris',
-        mitologiaGrega: 'Quíron e Pã'
+        mitologiaGrega: 'Quíron e Pã',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Cobra Coral', desc: 'Profundo conhecedor da magia das matas, ervas curativas e transmutação de venenos energéticos.' },
+          { nome: 'Jussara / Jurema', desc: 'Forças femininas das matas ligadas ao acolhimento, à cura emocional e à sabedoria vegetal.' },
+          { nome: 'Pena Branca', desc: 'Atua sob a irradiação de Oxalá, trazendo paz, equilíbrio espiritual e cura serena.' },
+          { nome: 'Sete Encruzilhadas', desc: 'Um dos grandes mentores da Umbanda, ligado à abertura de caminhos, fé e caridade universal.' },
+          { nome: 'Sete Flechas', desc: 'Trabalha com firmeza e precisão na limpeza energética, na saúde e na proteção.' },
+          { nome: 'Tupinambá', desc: 'Chefe de falange ligado à coragem, à retidão e à defesa contra demandas.' }
+        ]
       },
       {
         id: 'pretos-velhos',
@@ -347,7 +548,14 @@ const PYRAMID_LEVELS = [
         atuacao: 'Aconselham corações aflitos, desmancham demandas com benzimentos, arruda e guiné, trazem consolo familiar e ensinam a resiliência espiritual.',
         elementos: 'Dia: Segunda-feira • Chakras: Coronário (humildade) e Cardíaco (acolhimento) • Cor: Preto e Branco / Cinza • Vela: Branca ou Bicolor Preta e Branca • Ponto de força: Cruzeiro das almas e banquinho de trabalho • Ervas: Arruda, guiné, alecrim, alfazema • Elementos: Terço, cachimbo, café sem açúcar',
         mitologiaEgipcia: 'Ptah-Hotep',
-        mitologiaGrega: 'Nestor e Héstia (Acolhimento)'
+        mitologiaGrega: 'Nestor e Héstia (Acolhimento)',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Pai Benedito / Pai José', desc: 'Trabalham com paciência, escuta e benzimentos poderosos para alívio de angústias.' },
+          { nome: 'Pai Joaquim de Angola', desc: 'Grande conselheiro de serenidade profunda, desmancha demandas com orações e humildade.' },
+          { nome: 'Pretos-Velhos das Almas / da Calunga', desc: 'Atuam na linha de Obaluaê e Omolu, transmutando cargas densas e amparando espíritos.' },
+          { nome: 'Vovó Maria Conga', desc: 'Símbolo de acolhimento maternal, cura familiar e firmeza na fé.' }
+        ]
       },
       {
         id: 'criancas-eres',
@@ -364,7 +572,13 @@ const PYRAMID_LEVELS = [
         atuacao: 'Limpam tristezas profundas e depressões espirituais, renovam a esperança, protegem a infância e restauram a leveza dentro dos lares.',
         elementos: 'Dia: Sábado / Domingo • Chakras: Sacro (alegria) e Cardíaco (pureza) • Cor: Rosa e Azul Claro • Vela: Rosa, Azul Clara ou Branca • Ponto de força: Jardins, praças e beira de rios • Ervas: Erva-doce, camomila, alfazema, pétalas de rosas • Elementos: Flores, frutas doces, água cristalina, fitas coloridas',
         mitologiaEgipcia: 'Harpócrates (Inocência)',
-        mitologiaGrega: 'Castor e Pólux'
+        mitologiaGrega: 'Castor e Pólux',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Cosme, Damião e Doum', desc: 'Os gêmeos sagrados e seu irmão, símbolos de proteção da infância, saúde e alegria pura.' },
+          { nome: 'Marizinha / Rosinha', desc: 'Erês ligados à doçura, ao consolo emocional e à renovação da esperança.' },
+          { nome: 'Pedrinho / Joãozinho da Praia', desc: 'Vibração de leveza, coragem inocente e limpeza das tristezas no lar.' }
+        ]
       },
       {
         id: 'boiadeiros',
@@ -381,7 +595,14 @@ const PYRAMID_LEVELS = [
         atuacao: 'Fazem grandes descarregos energéticos com seu laço, recolhem espíritos perdidos, rompem bloqueios materiais e trazem ânimo para o trabalho.',
         elementos: 'Dia: Terça-feira / Quinta-feira • Chakras: Plexo Solar (força de condução) e Básico (firmeza telúrica) • Cor: Ocre / Couro • Vela: Marrom, Amarela ou Branca • Ponto de força: Campos abertos e estradas de terra • Ervas: Ervas do cerrado, aroeira, carqueja, guiné • Elementos: Chapéu de couro, laço, pemba',
         mitologiaEgipcia: 'Min e Ápis',
-        mitologiaGrega: 'Héracles'
+        mitologiaGrega: 'Héracles',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'João Boiadeiro / Bento Boiadeiro', desc: 'Trazem ânimo, coragem prática e organização para quem enfrenta fases difíceis.' },
+          { nome: 'Navizala / Chapéu de Couro', desc: 'Conduz descarregos profundos e abre caminhos para o trabalho e a prosperidade.' },
+          { nome: 'De Oxumaré', desc: 'Une à fluidez renovadora de Oxumaré, destravando ciclos estagnados e trazendo movimento e prosperidade.' },
+          { nome: 'Zé do Laço', desc: 'Atua no recolhimento de energias dispersas e espíritos desequilibrados com firmeza.' }
+        ]
       },
       {
         id: 'baianos',
@@ -398,7 +619,13 @@ const PYRAMID_LEVELS = [
         atuacao: 'Desfazem trabalhos negativos e inveja com rapidez, levantam o astral de pessoas desanimadas, abrem caminhos profissionais e harmonizam ambientes.',
         elementos: 'Dia: Quarta-feira / Sexta-feira • Chakras: Plexo Solar (vitalidade) e Laríngeo (franqueza) • Cor: Amarelo Ouro / Branco • Vela: Amarela ou Branca • Ponto de força: Encruzilhadas abertas e praças • Ervas: Manjericão, folha de louro, arruda, levante • Elementos: Coco, água de coco, fitas do Bonfim, pimenta-da-costa',
         mitologiaEgipcia: 'Bes',
-        mitologiaGrega: 'Dioniso'
+        mitologiaGrega: 'Dioniso',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Maria do Balaio / Baiana Severina', desc: 'Aconselhamento franco, acolhimento caloroso e harmonização de ambientes e famílias.' },
+          { nome: 'Zé Baiano / Severino', desc: 'Atuam com jogo de cintura espiritual, abrindo caminhos profissionais e quebrando demandas.' },
+          { nome: 'Zé do Coco', desc: 'Desmancha inveja e cargas negativas com rapidez, trazendo vitalidade e proteção.' }
+        ]
       },
       {
         id: 'marinheiros',
@@ -415,7 +642,13 @@ const PYRAMID_LEVELS = [
         atuacao: 'Acalmam tempestades emocionais e familiares, levam embora cargas negativas para o fundo do mar e orientam quem se sente sem bússola na vida.',
         elementos: 'Dia: Sábado • Chakras: Sacro (fluidez emocional) e Cardíaco (equilíbrio) • Cor: Azul Marinho e Branco • Vela: Azul ou Branca • Ponto de força: Praias, cais e ondas do mar • Ervas: Alfazema, alecrim, rosas brancas • Elementos: Âncora, água do mar, conchas',
         mitologiaEgipcia: 'Hapi (Águas)',
-        mitologiaGrega: 'Poseidon e Odisseu'
+        mitologiaGrega: 'Poseidon e Odisseu',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Da Calunga Grande', desc: 'Atuam em alto-mar espiritual descarregando miasmas e renovando o equilíbrio emocional.' },
+          { nome: 'Seu Martim Pescador', desc: 'Orienta quem se sente perdido, trazendo direção, simplicidade e calma nas tempestades.' },
+          { nome: 'Seu Zé do Mar / Marujo João', desc: 'Lava cargas emocionais pesadas e fortalece a estabilidade interior.' },
+        ]
       },
       {
         id: 'ciganos',
@@ -432,7 +665,13 @@ const PYRAMID_LEVELS = [
         atuacao: 'Destravam caminhos financeiros e profissionais, despertam a intuição e a alegria de viver, harmonizam o amor e ensinam a prosperar com gratidão.',
         elementos: 'Dia: Quarta-feira / Sábado • Chakras: Frontal (intuição) e Sacro (prosperidade e alegria) • Cor: Multicolorido / Rubi e Dourado • Vela: Colorida, Dourada ou Amarela • Ponto de força: Estradas abertas, campos e fogueiras • Ervas: Canela, cravo, girassol, louro, pétalas de rosa • Elementos: Taça com água, frutas, moedas, incensos, lenços',
         mitologiaEgipcia: 'Bastet',
-        mitologiaGrega: 'Hermes (Caminhos) e Tique'
+        mitologiaGrega: 'Hermes (Caminhos) e Tique',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Carmencita', desc: 'Força de alegria, autoestima e movimento próspero para projetos e relacionamentos.' },
+          { nome: 'Esmeralda', desc: 'Atua na intuição, na prosperidade afetiva e na abertura de caminhos com leveza.' },
+          { nome: 'Wladimir / Ramirez', desc: 'Destravam caminhos financeiros, protegem viagens e trazem clareza estratégica.' }
+        ]
       },
       {
         id: 'malandros',
@@ -449,7 +688,13 @@ const PYRAMID_LEVELS = [
         atuacao: 'Protegem nas ruas e viagens, livram de ciladas, golpes e más companhias, ajudam em causas difíceis e ensinam a caminhar com sabedoria e respeito.',
         elementos: 'Dia: Terça-feira / Sexta-feira • Chakras: Laríngeo (diplomacia) e Plexo Solar (estratégia) • Cor: Branco e Vermelho • Vela: Bicolor Branca e Vermelha • Ponto de força: Encruzilhadas, subidas de morro e ruas • Ervas: Abre-caminho, cravo branco, manjericão, arruda • Elementos: Chapéu panamá, terno branco, gravata vermelha',
         mitologiaEgipcia: 'Thoth (Astúcia)',
-        mitologiaGrega: 'Hermes (Diplomacia)'
+        mitologiaGrega: 'Hermes (Diplomacia)',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Maria Navalha', desc: 'Força feminina de coragem, respeito e corte de injustiças e ciladas.' },
+          { nome: 'Seu Zé Pelintra', desc: 'Grande líder da linha, mestre da diplomacia, proteção nas ruas e justiça prática.' },
+          { nome: 'Seu Zé Pretinho / Camisa Listrada', desc: 'Atuam com sagacidade, livrando de golpes, falsidades e más influências.' }
+        ]
       },
       {
         id: 'exus',
@@ -466,7 +711,18 @@ const PYRAMID_LEVELS = [
         atuacao: 'Guardam as porteiras espirituais, desmancham magias negativas e demandas, abrem caminhos obstruídos e protegem os trabalhadores do bem. Sua guarnição vai desde as dimensões sutis até a própria matéria, onde Exu garante que seu tutelado nunca se esqueça de honrar o corpo físico que habita.',
         elementos: 'Dia: Segunda-feira / Sexta-feira • Chakras: Básico (aterramento e proteção) e Laríngeo (comunicação) • Cor: Vermelho e Preto • Vela: Bicolor Vermelha e Preta • Ponto de força: Encruzilhadas em cruz e porteiras • Ervas: Aroeira, mamona, picão-preto, comigo-ninguém-pode • Elementos: Tridente masculino, pemba, marafo ritualístico',
         mitologiaEgipcia: 'Seth e Upuaut',
-        mitologiaGrega: 'Hermes (Mensageiro) e Hécate'
+        mitologiaGrega: 'Hermes (Mensageiro) e Hécate',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Caveira', desc: 'Atua na calunga (cemitério) e na transmutação de cargas pesadas ligadas ao fim de ciclos.' },
+          { nome: 'Cobra Caveira', desc: 'Guardião da calunga que une a sabedoria transmutadora da serpente ao rigor de Caveira, desfazendo magias ocultas e encerrando ciclos negativos.' },
+          { nome: 'Marabô', desc: 'Guardião estrategista, ligado à diplomacia espiritual e à proteção dos caminhos profissionais.' },
+          { nome: 'Sete Encruzilhadas', desc: 'Chefe de falange ligado à abertura de rumos, decisões e equilíbrio entre os quatro cantos do mundo.' },
+          { nome: 'Tiriri', desc: 'Força de movimento, clareza e desmanche rápido de injustiças e feitiços.' },
+          { nome: 'Tranca Rua', desc: 'Guardião das porteiras, desobstrui caminhos e protege contra demandas nas encruzilhadas.' },
+          { nome: 'Sapo', desc: 'Atua nas águas paradas, mangues e áreas alagadas, absorvendo e transmutando cargas densas, miasmas e demandas pesadas.' },
+          { nome: 'Veludo', desc: 'Atua no refinamento energético, na proteção contra ataques sutis e no equilíbrio emocional.' }
+        ]
       },
       {
         id: 'pombagiras',
@@ -483,7 +739,17 @@ const PYRAMID_LEVELS = [
         atuacao: 'Trabalham diretamente no Chakra Plexo Solar, restaurando a autoestima e o amor-próprio, cortando demandas afetivas e obsessões emocionais, protegendo o feminino e ensinando o equilíbrio nos relacionamentos.',
         elementos: 'Dia: Sexta-feira • Chakras: Plexo Solar (amor-próprio e magnetismo) e Sacro (desejo e vitalidade) • Cor: Vermelho Carmim / Preto e Dourado • Vela: Vermelha ou Bicolor Vermelha e Preta • Ponto de força: Encruzilhadas em T e jardins noturnos • Ervas: Rosa vermelha, hibisco, canela, artemísia • Elementos: Taça, tridente curvo, perfume',
         mitologiaEgipcia: 'Hathor (Magnetismo) e Sekhmet (Transmutação)',
-        mitologiaGrega: 'Perséfone e Afrodite (Magnetismo)'
+        mitologiaGrega: 'Perséfone e Afrodite (Magnetismo)',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Cigana', desc: 'Une a força da esquerda à prosperidade, intuição e liberdade dos caminhos afetivos e materiais.' },
+          { nome: 'Dama da Noite', desc: 'Guardiã sutil dos mistérios noturnos, proteção espiritual e discernimento do que está oculto.' },
+          { nome: 'Maria Mulambo', desc: 'Atuação acolhedora e transformadora, ajuda a transmutar dores emocionais, carências e perdas.' },
+          { nome: 'Maria Padilha', desc: 'Regente de falange ligada ao magnetismo, liderança feminina, amor-próprio e abertura de caminhos.' },
+          { nome: 'Da Praia', desc: 'Atua nas areias e no encontro do mar com a terra, limpando dores emocionais, fortalecendo o amor-próprio e abrindo caminhos com fluidez.' },
+          { nome: 'Rosa Caveira', desc: 'Força da calunga que corta laços tóxicos, obsessões e demandas ocultas com rigor e clareza.' },
+          { nome: 'Sete Saias', desc: 'Vibração dinâmica de renovação, autoestima, movimento e alegria de viver.' }
+        ]
       },
       {
         id: 'exus-mirins',
@@ -500,7 +766,13 @@ const PYRAMID_LEVELS = [
         atuacao: 'Cortam larvas astrais, pensamentos obsessivos, medos ocultos e armadilhas sutis que passam despercebidas, trazendo alívio imediato e proteção.',
         elementos: 'Dia: Segunda-feira / Sexta-feira • Chakras: Frontal (perspicácia oculta) e Básico (agilidade) • Cor: Roxo / Preto e Vermelho • Vela: Bicolor Preta e Vermelha ou Roxa • Ponto de força: Encruzilhadas, becos e trilhas • Ervas: Picão-preto, arruda, guiné, casca de alho • Elementos: Pião, pembas coloridas',
         mitologiaEgipcia: 'Harpócrates (Oculto)',
-        mitologiaGrega: 'Hermes (Sagacidade)'
+        mitologiaGrega: 'Hermes (Sagacidade)',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Faisquinha', desc: 'Desfaz nós energéticos escondidos com agilidade e leveza.' },
+          { nome: 'Sete Porteirinhas', desc: 'Guardião sutil de passagens e becos energéticos, protegendo contra armadilhas ocultas.' },
+          { nome: 'Toquinho', desc: 'Atua na limpeza rápida de larvas astrais e pensamentos obsessivos.' }
+        ]
       }
     ]
   }
@@ -618,6 +890,37 @@ function createSacredSVG(type) {
       </g>
       <line x1="100" y1="44" x2="100" y2="156" stroke-width="2"/>
       <line x1="66" y1="84" x2="134" y2="84" stroke-width="2"/>
+    `,
+	'logun-ede': `
+      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="4 4" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="86" r="28" stroke-width="1.8" class="svg-pulse"/>
+      <line x1="56" y1="130" x2="144" y2="42" stroke-width="2" stroke-linecap="round"/>
+      <polyline points="128,42 144,42 144,58" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M46 138 Q73 124 100 138 T154 138" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M58 154 Q79 144 100 154 T142 154" stroke-width="1.4" stroke-linecap="round" opacity="0.75"/>
+    `,
+    'iroko': `
+      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="6 5" class="svg-orbit-cw" opacity="0.58"/>
+      <line x1="100" y1="42" x2="100" y2="158" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="100" cy="68" r="28" stroke-width="1.9" class="svg-pulse"/>
+      <path d="M100 96 L78 76 M100 84 L122 66" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M100 134 C82 142, 68 150, 58 158 M100 134 C118 142, 132 150, 142 158" stroke-width="1.8" stroke-linecap="round"/>
+    `,
+    'ossain': `
+      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="3 4" class="svg-orbit-cw" opacity="0.6"/>
+      <line x1="100" y1="62" x2="100" y2="170" stroke-width="2.1" stroke-linecap="round"/>
+      <line x1="56" y1="86" x2="144" y2="86" stroke-width="1.7" stroke-linecap="round"/>
+      <path d="M56 86 Q64 60 100 62 Q136 60 144 86" stroke-width="1.6" stroke-linecap="round" class="svg-pulse"/>
+      <path d="M68 86 L68 72 M132 86 L132 72 M82 86 L82 68 M118 86 L118 68" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M88 54 C92 44, 106 42, 112 48 L120 46 L113 52 C110 58, 96 60, 88 54 Z" stroke-width="1.8" stroke-linejoin="round" class="svg-pulse"/>
+      <path d="M100 124 L84 114 M100 140 L116 130" stroke-width="1.5" stroke-linecap="round" opacity="0.8"/>
+    `,
+    'eua': `
+      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="2 5" class="svg-orbit-cw" opacity="0.6"/>
+      <path d="M40 100 Q100 50 160 100 Q100 150 40 100 Z" stroke-width="2" class="svg-pulse"/>
+      <circle cx="100" cy="100" r="18" stroke-width="1.8"/>
+      <circle cx="100" cy="100" r="5" fill="currentColor"/>
+      <line x1="48" y1="142" x2="152" y2="142" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
     `,
     'caboclo': `
       <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="4 4" class="svg-orbit-cw" opacity="0.6"/>
@@ -1295,6 +1598,14 @@ function startNarration(entity) {
     speechParts.push(`Elementos e Pontos de Força: ${stripHtmlCodes(elementosItems.join('. '))}.`);
   }
 
+  if (Array.isArray(entity.qualidades) && entity.qualidades.length > 0) {
+    const labelQualidades = stripHtmlCodes(entity.qualidadesLabel || 'Falanges e Falanges');
+    const listaFalada = entity.qualidades
+      .map((q) => `${stripHtmlCodes(q.nome)}: ${stripHtmlCodes(q.desc)}`)
+      .join('. ');
+    speechParts.push(`${labelQualidades}: ${listaFalada}.`);
+  }
+  
   const fullSpeechText = speechParts.join(' ');
 
   const utterance = new SpeechSynthesisUtterance(fullSpeechText);
@@ -1382,6 +1693,23 @@ function openEntityModal(entityOrId) {
     `
     : '';
 
+  const bgQualidades = entity.isLight
+    ? 'rgba(23, 23, 23, 0.16)'
+    : 'rgba(255, 255, 255, 0.24)';
+
+  const qualidadesHtml = Array.isArray(entity.qualidades) && entity.qualidades.length > 0
+    ? `
+    <div class="p-4 rounded-2xl border space-y-2" style="border-color: var(--surface-border); background: ${bgQualidades};">
+      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">${entity.qualidadesLabel || 'Falanges / Falanges'}</h3>
+      <div class="space-y-1.5">
+        ${entity.qualidades
+          .map((q) => `<p class="text-xs sm:text-sm opacity-95 leading-relaxed">• <strong>${q.nome}:</strong> ${q.desc}</p>`)
+          .join('')}
+      </div>
+    </div>
+    `
+    : '';
+
   const modalBody = document.getElementById('modal-body');
   modalBody.innerHTML = `
     <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm" style="border-color: var(--surface-border); background: var(--surface-hover);">
@@ -1433,6 +1761,9 @@ function openEntityModal(entityOrId) {
         ${elementosHtml}
       </div>
     </div>
+	
+	${qualidadesHtml}
+	
   `;
 
   const narrateBtn = document.getElementById('btn-narrate-entity');
@@ -1503,7 +1834,8 @@ function getMatchSnippet(entity, normQuery) {
     { label: 'Atuação', text: entity.atuacao },
     { label: 'Sincretismo / Elementos', text: entity.elementos },
     { label: 'Mitologia Egípcia', text: entity.mitologiaEgipcia || '' },
-    { label: 'Mitologia Grega', text: entity.mitologiaGrega || '' }
+    { label: 'Mitologia Grega', text: entity.mitologiaGrega || '' },
+    { label: entity.qualidadesLabel || 'Qualidades/Falanges', text: Array.isArray(entity.qualidades) ? entity.qualidades.map((q) => `${q.nome} (${q.desc})`).join(' • ') : '' }
   ];
 
   for (const f of fields) {
@@ -1529,8 +1861,12 @@ function renderSearchResults(rawQuery) {
   const matches = [];
   PYRAMID_LEVELS.forEach((level, lIdx) => {
     level.entities.forEach((entity, eIdx) => {
+      const qualidadesText = Array.isArray(entity.qualidades)
+        ? entity.qualidades.map((q) => `${q.nome} ${q.desc}`).join(' ')
+        : '';
+
       const searchablePool = normalizeText(
-        `${entity.name} ${level.shortTitle} ${entity.trono} ${entity.greeting} ${entity.colorName} ${entity.fundamento} ${entity.caracteristicas} ${entity.atuacao} ${entity.elementos} ${entity.mitologiaEgipcia || ''} ${entity.mitologiaGrega || ''}`
+        `${entity.name} ${level.shortTitle} ${entity.trono} ${entity.greeting} ${entity.colorName} ${entity.fundamento} ${entity.caracteristicas} ${entity.atuacao} ${entity.elementos} ${entity.mitologiaEgipcia || ''} ${entity.mitologiaGrega || ''} ${qualidadesText}`
       );
 
       if (!normQuery || searchablePool.includes(normQuery)) {
