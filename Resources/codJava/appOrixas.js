@@ -141,7 +141,7 @@ const PYRAMID_LEVELS = [
         elementos: 'Dia: Quinta-feira / Sábado • Chakras: Cardíaco (afeto e encanto) e Frontal (foco) • Cor: Azul Turquesa e Amarelo Ouro • Vela: Azul Turquesa, Verde ou Dourada • Ponto de força: Cachoeiras cercadas de mata • Ervas: Alfazema, erva-doce, samambaia, calêndula, louro',
         mitologiaEgipcia: 'Hórus Jovem e Hathor',
         mitologiaGrega: 'Apolo e Ártemis',
-        qualidadesLabel: 'Falanges / Aspectos',
+        qualidadesLabel: 'Principais Falanges',
         qualidades: [
           { nome: 'Edé da Mata', desc: 'Aspecto mais ligado ao pai Oxóssi, voltado à caça sagrada, ao foco e ao conhecimento.' },
           { nome: 'Edé das Águas', desc: 'Aspecto mais ligado à mãe Oxum, voltado ao encanto, à sensibilidade, à beleza e à fartura.' }
@@ -163,7 +163,7 @@ const PYRAMID_LEVELS = [
         elementos: 'Dia: Quarta-feira • Chakras: Cardíaco (firmeza) • Cor: Marrom • Vela: Marrom ou Branca • Ponto de força: Pedreiras e montanhas • Ervas: Levante, quebra-pedra, folha da fortuna, manjericão roxo',
         mitologiaEgipcia: 'Maat e Osíris (Julgamento)',
         mitologiaGrega: 'Zeus (Ordem) e Têmis',
-        qualidadesLabel: 'Falanges',
+        qualidadesLabel: 'Principais Falanges',
         qualidades: [
           { nome: 'Afonjá', desc: 'Rei de Oyó, símbolo da nobreza, da liderança moral e da retidão inegociável.' },
           { nome: 'Aganju', desc: 'Aspecto ligado à firmeza da terra, aos vulcões e à força inabalável da justiça ancestral.' },
@@ -188,7 +188,7 @@ const PYRAMID_LEVELS = [
         elementos: 'Dia: Terça-feira • Chakras: Plexo Solar (ação e vontade) • Cor: Azul Royal / Vermelho • Vela: Azul Escuro ou Vermelha • Ponto de força: Estradas, caminhos e campos abertos • Ervas: Espada-de-São-Jorge, aroeira, vence-demanda, carqueja',
         mitologiaEgipcia: 'Hórus',
         mitologiaGrega: 'Ares e Atena (Estratégia)',
-        qualidadesLabel: 'Falanges',
+        qualidadesLabel: 'Principais Falanges',
         qualidades: [
           { nome: 'Beira-Mar', desc: 'Guardião das praias e do encontro entre a terra e as águas, protege contra ataques e traz firmeza.' },
           { nome: 'Iara', desc: 'União da força da Lei com a doçura das águas doces, abrindo caminhos com equilíbrio emocional.' },
@@ -215,7 +215,7 @@ const PYRAMID_LEVELS = [
         elementos: 'Dia: Segunda-feira • Chakras: Básico (cura celular e vitalidade) • Cor: Violeta / Branco e Preto • Vela: Violeta ou Bicolor Branca e Preta • Ponto de força: Cruzeiro das almas e terra úmida • Ervas: Sabugueiro, erva-de-bicho, velame, barbatimão',
         mitologiaEgipcia: 'Anúbis e Imhotep',
         mitologiaGrega: 'Asclépio',
-        qualidadesLabel: 'Falanges / Aspectos',
+        qualidadesLabel: 'Principais Falanges',
         qualidades: [
           { nome: 'Jagun / Ajagun', desc: 'Aspecto mais guerreiro e vigilante, ligado à proteção contra pestes espirituais e desequilíbrios.' },
           { nome: 'Sapatá', desc: 'Tradição Jeje associada à soberania sobre a terra, ao amadurecimento e à renovação da vida.' },
@@ -425,7 +425,7 @@ const PYRAMID_LEVELS = [
         elementos: 'Dia: Quarta-feira • Chakras: Laríngeo (direção e expressão) • Cor: Amarelo Ouro / Coral • Vela: Amarela ou Vermelha • Ponto de força: Campos abertos, ventanias e bambuzais • Ervas: Espada-de-Santa-Bárbara, bambu, para-raio, folha de louro',
         mitologiaEgipcia: 'Tefnut',
         mitologiaGrega: 'Éolo e Belona',
-        qualidadesLabel: 'Falanges',
+        qualidadesLabel: 'Principais Falanges',
         qualidades: [
           { nome: 'Oyá Balé', desc: 'Ligada ao domínio sobre os eguns e ao encaminhamento seguro dos espíritos para a luz.' },
           { nome: 'Oyá Mesan / do Tempo', desc: 'Regência sobre os ventos transformadores que varrem a estagnação e mudam rumos.' },
