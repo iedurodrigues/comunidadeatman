@@ -397,7 +397,7 @@ const responsaveisData = [
     {
         nome: "Eduardo Rodrigues",
         funcao: "Dirigente",
-        foto: "Resources/arqvIMG/Responsaveis/Eduardo.jpg",
+        foto: "Resources/arqvIMG/Responsaveis/Eduardo.jpeg",
         resumo: "<div class='titulo-secao'>RESUMO</div><p class='mb-4'><p>Conheci a Ayahuasca há dez anos, e assim que senti seu gosto amargo, fui compreendendo que amarga era a visão que eu tinha da existência. Busquei formações em psicalálise para aprender a direcionar as experiências de cada consagrante, pois muito mais do que vivenciamos, é o que aprendemos e como incorporamos isso ao nosso dia a dia.<br><br>No meu entender, servir a medicina e não possuir seus recursos ou tentar se tornar dono dela. Operamos na restauração do ser humano, para que você veja com os próprios olhos, ouça com os próprios ouvidos e se pronuncie com a própria voz.</p>"
     },
     {
