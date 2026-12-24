@@ -1,7 +1,7 @@
 const GITHUB_USER = 'iedurodrigues';
 const GITHUB_REPO = 'comunidadeatman';
 
-const CACHE_GITHUB_TTL_MS = 30 * 60 * 1000; 
+const CACHE_GITHUB_TTL_MS = 30 * 60 * 1000;
 
 function lerCacheSessionStorage(chave) {
     try {
@@ -81,7 +81,6 @@ async function buscarListagemGitHubComCache(origem, path, ttlMs = CACHE_GITHUB_T
 }
 
 let globalRevealObserver;
-let textoAtualParaLeitura = "";
 let executandoAudio = false;
 let audioPausado = false;
 let filaLeituraAudio = [];
@@ -104,6 +103,21 @@ let historicoPrevisoes = [];
 let indiceMesPrevisao = 0;
 
 let estaRealmenteOnline = navigator.onLine;
+
+function observarElementoScroll(el) {
+    if (globalRevealObserver) globalRevealObserver.observe(el);
+    else el.classList.add('revelado-scroll');
+}
+
+function formatarDataHora(isoString) {
+    const data = new Date(isoString);
+    if (isNaN(data.getTime())) return '';
+    const dia = String(data.getDate()).padStart(2, '0');
+    const mes = String(data.getMonth() + 1).padStart(2, '0');
+    const hora = String(data.getHours()).padStart(2, '0');
+    const min = String(data.getMinutes()).padStart(2, '0');
+    return `${dia}/${mes} às ${hora}:${min}`;
+}
 
 function rgbParaHsl(r, g, b) {
     r /= 255;
@@ -225,7 +239,6 @@ async function carregarPrevisoes() {
         indiceMesPrevisao = 0;
 
         renderizarPrevisaoSelecionada(0, false);
-        renderizarBotoesHistorico();
     } catch (error) {
         console.error("Previsões:", error);
         container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Tivemos um problema para carregar as previsões. Por favor, tente novamente mais tarde.</p>';
@@ -355,8 +368,7 @@ function renderizarProfissionais() {
             <p class="text-xs uppercase tracking-widest text-stone-500 mt-1">${prof.especialidade}</p>
         `;
         container.appendChild(div);
-        if (globalRevealObserver) globalRevealObserver.observe(div);
-        else div.classList.add('revelado-scroll');
+        observarElementoScroll(div);
     });
 
     const blocoBotao = document.getElementById('bloco-botao-profissionais');
@@ -398,13 +410,13 @@ const responsaveisData = [
         nome: "Eduardo Rodrigues",
         funcao: "Dirigente",
         foto: "Resources/arqvIMG/Responsaveis/Eduardo.jpeg",
-        resumo: "<div class='titulo-secao'>RESUMO</div><p class='mb-4'><p>Conheci a Ayahuasca há dez anos, e assim que senti seu gosto amargo, fui compreendendo que amarga era a visão que eu tinha da existência. Busquei formações em psicalálise para aprender a direcionar as experiências de cada consagrante, pois muito mais do que vivenciamos, é o que aprendemos e como incorporamos isso ao nosso dia a dia.<br><br>No meu entender, servir a medicina e não possuir seus recursos ou tentar se tornar dono dela. Operamos na restauração do ser humano, para que você veja com os próprios olhos, ouça com os próprios ouvidos e se pronuncie com a própria voz.</p>"
+        resumo: "<div class='titulo-secao'>RESUMO</div><p class='mb-4'><p>Conheci a Ayahuasca há dez anos, e assim que senti seu gosto amargo, fui compreendendo que amarga era a visão que eu tinha da existência. Busquei formações em psicanálise para aprender a direcionar as experiências de cada consagrante - pois muito mais do que vivenciamos, é o que aprendemos e como incorporamos isso no nosso dia a dia.<br><br>No meu entender, servir a medicina e não possuir seus recursos ou tentar se tornar dono dela é um desafio constante. Sendo assim, meu maior conselho para você que busca um espaço para desenvolver sua espiritualidade é: Se te aceitam por quem você é, fique. Porém, se te aceitam pelo que você oferece, siga em frente sem olhar para trás.<br><br>Operamos na restauração do que a espiritualidade significa, para que vejamos com nossos próprios olhos, ouçamos com nossos próprios ouvidos e nos pronunciemos com a nossa própria voz.</p>"
     },
     {
         nome: "Cláudia Ferreira",
         funcao: "Dirigente",
         foto: "Resources/arqvIMG/Responsaveis/Claudia.jpg",
-        resumo: "<div class='titulo-secao'>RESUMO</div><p class='mb-4'><p>Ayahuasca e as Sagradas Medicinas mudaram a minha vida de todas as maneiras possíveis. Me tornei a prova viva de que quem pisa firme no chão e honra a própria Terra também é honrada por ela.<br><br>Passei por doenças e perturbações e até mesmo sem forças permaneci. Servimos a medicina para levar ao irmão a força que ele tem, mas muitas vezes se esquece. Tenho um conhecimento em plantas, banhos e chás e percebo como a natureza dispõe de si mesma, cabendo a nós buscar o conhecimento e a humildade para aprender com ela.</p>"
+        resumo: "<div class='titulo-secao'>RESUMO</div><p class='mb-4'>Ayahuasca e as Sagradas Medicinas mudaram a minha vida de todas as maneiras possíveis. Me tornei a prova viva de que quem pisa firme no chão e honra a própria Terra também é honrada por ela.<br><br>Passei por doenças e perturbações e até mesmo sem forças permaneci. Servimos a medicina para levar ao irmão a força que ele tem, mas muitas vezes se esquece. Tenho um conhecimento em plantas, banhos e chás e percebo como a natureza dispõe de si mesma, cabendo a nós buscar o conhecimento e a humildade para aprender com ela.</p>"
     }
 ];
 
@@ -425,8 +437,7 @@ function renderizarResponsaveis() {
             <p class="text-[10px] sm:text-xs uppercase tracking-widest text-[#94A3B8] mt-1 text-center">${resp.funcao}</p>
         `;
         container.appendChild(div);
-        if (globalRevealObserver) globalRevealObserver.observe(div);
-        else div.classList.add('revelado-scroll');
+        observarElementoScroll(div);
     });
 }
 
@@ -521,8 +532,7 @@ function renderizarEstudos() {
             </button>
         `;
         container.appendChild(card);
-        if (globalRevealObserver) globalRevealObserver.observe(card);
-        else card.classList.add('revelado-scroll');
+        observarElementoScroll(card);
     });
 
     const blocoBotao = document.getElementById('bloco-botao-estudos');
@@ -566,8 +576,6 @@ async function loadGallery() {
     const galleryContainer = document.getElementById('github-gallery');
     if (!galleryContainer) return;
 
-    galleryContainer.classList.add('py-3');
-
     try {
         const resultado = await buscarListagemGitHubComCache('galeria', path);
 
@@ -603,10 +611,10 @@ async function loadGallery() {
                 item.className = 'carousel-item flex-shrink-0 w-[250px] group/card relative overflow-hidden rounded-3xl border-4 border-[#FEFAE0] shadow-md cursor-pointer';
                 item.onclick = () => abrirLightbox(idx);
                 item.innerHTML = `
-                    <img src="${foto.url}" 
+                    <img src="${foto.url}"
                          draggable="false"
                          loading="lazy"
-                         class="w-full h-64 object-cover group-hover/card:scale-105 transition-transform duration-500" 
+                         class="w-full h-64 object-cover group-hover/card:scale-105 transition-transform duration-500"
                          alt="Memória Comunidade Atman">
                 `;
                 galleryContainer.appendChild(item);
@@ -748,7 +756,6 @@ function pararLeituraAudio() {
 
 function abrirModal(titulo, conteudoHtml, opcoes = {}) {
     pararLeituraAudio();
-    textoAtualParaLeitura = `${titulo}. ${conteudoHtml}`;
 
     const categoriaEl = document.getElementById('modal-categoria');
     const subtituloEl = document.getElementById('modal-subtitulo');
@@ -787,18 +794,8 @@ function abrirModal(titulo, conteudoHtml, opcoes = {}) {
 
 function formatarBadgeStatusConexao(online) {
     const ultimaAtualizacao = localStorage.getItem('atman_ultima_atualizacao');
-    let textoSincronizacao = '';
-
-    if (ultimaAtualizacao) {
-        const data = new Date(ultimaAtualizacao);
-        if (!isNaN(data.getTime())) {
-            const dia = String(data.getDate()).padStart(2, '0');
-            const mes = String(data.getMonth() + 1).padStart(2, '0');
-            const hora = String(data.getHours()).padStart(2, '0');
-            const min = String(data.getMinutes()).padStart(2, '0');
-            textoSincronizacao = ` • Atualizado em ${dia}/${mes} às ${hora}:${min}`;
-        }
-    }
+    const dataFormatada = ultimaAtualizacao ? formatarDataHora(ultimaAtualizacao) : '';
+    const textoSincronizacao = dataFormatada ? ` • Atualizado em ${dataFormatada}` : '';
 
     if (online) {
         return {
@@ -829,8 +826,8 @@ function abrirModalSobre() {
                 <span id='modal-sobre-status-conexao' class='${statusInicial.classe}'>${statusInicial.texto}</span>
             </div>
             <p class='text-xs sm:text-sm text-[#4A3728]/90 leading-relaxed'>
-				Os conteúdos previamente carregados permanecem acessíveis mesmo sem internet. Quando a conexão cair ou o limite temporário de consultas aos dados externos for atingido, um sininho discreto aparecerá no canto inferior direito com os detalhes do aviso.
-			</p>
+                Os conteúdos previamente carregados permanecem acessíveis mesmo sem internet. Quando a conexão cair ou o limite temporário de consultas aos dados externos for atingido, um sininho discreto aparecerá no canto inferior direito com os detalhes do aviso.
+            </p>
         </div>
 
         <hr><small><b>Compilação:</b> 33.0, de 01 de Dezembro de 2026</small>
@@ -1113,8 +1110,8 @@ function inicializarAppInicio() {
         document.querySelectorAll('.oculto-scroll').forEach((el) => globalRevealObserver.observe(el));
 
         const secoesAnimadas = ['inicio', 'ayahuasca', 'memorias', 'contribua', 'responsaveis']
-    .map(id => document.getElementById(id))
-    .filter(Boolean);
+            .map(id => document.getElementById(id))
+            .filter(Boolean);
 
         const pausaAnimacaoObserver = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
@@ -1138,18 +1135,18 @@ function inicializarAppInicio() {
 
     const headerText = document.getElementById("header-text");
     const secoesTexto = {
-		"inicio": " ",
-		"memorias": "Memórias",
-		"ayahuasca": "Ayahuasca",
-		"previsoes": "Previsões",
-		"estudos": "Estudos",
-		"atividades": "Atividades",
-		"orientacoes": "Orientações",
-		"profissionais": "Profissionais",
-		"contribua": "Contribua",
-		"responsaveis": "Responsáveis",
-		"contato": "Contato"
-	};
+        "inicio": " ",
+        "memorias": "Memórias",
+        "ayahuasca": "Ayahuasca",
+        "previsoes": "Previsões",
+        "estudos": "Estudos",
+        "atividades": "Atividades",
+        "orientacoes": "Orientações",
+        "profissionais": "Profissionais",
+        "contribua": "Contribua",
+        "responsaveis": "Responsáveis",
+        "contato": "Contato"
+    };
 
     if ('IntersectionObserver' in window && headerText) {
         const sectionObserver = new IntersectionObserver((entries) => {
@@ -1190,16 +1187,6 @@ function gerenciarAvisoOffline() {
     let motivosAnteriores = new Set();
     let painelAberto = false;
     let verificacaoEmAndamento = false;
-
-    function formatarDataHora(isoString) {
-        const data = new Date(isoString);
-        if (isNaN(data.getTime())) return '';
-        const dia = String(data.getDate()).padStart(2, '0');
-        const mes = String(data.getMonth() + 1).padStart(2, '0');
-        const hora = String(data.getHours()).padStart(2, '0');
-        const min = String(data.getMinutes()).padStart(2, '0');
-        return `${dia}/${mes} às ${hora}:${min}`;
-    }
 
     function formatarHorarioReset(timestampMs) {
         if (!timestampMs || timestampMs <= Date.now()) return '';
@@ -1309,7 +1296,7 @@ function gerenciarAvisoOffline() {
         if (!sinoContainer) return;
 
         sinoContainer.classList.remove('brilhar-tres-vezes');
-        void sinoContainer.offsetWidth; 
+        void sinoContainer.offsetWidth;
         sinoContainer.classList.add('brilhar-tres-vezes');
     }
 
@@ -1322,7 +1309,7 @@ function gerenciarAvisoOffline() {
         const semInternet = !estaRealmenteOnline;
         const limiteAtingido = origensLimiteGitHub.size > 0;
         const motivosAtuais = new Set();
-		
+
         if (semInternet) motivosAtuais.add('offline');
         if (limiteAtingido) motivosAtuais.add('limite');
 
@@ -1499,7 +1486,7 @@ function gerenciarAvisoOffline() {
         if (document.visibilityState === 'visible') {
             verificarConexaoReal();
         }
-    }, 15000);
+    }, 60000);
 
     verificarConexaoReal();
 }
