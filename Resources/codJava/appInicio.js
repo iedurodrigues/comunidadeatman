@@ -1,6 +1,85 @@
 const GITHUB_USER = 'iedurodrigues';
 const GITHUB_REPO = 'comunidadeatman';
 
+const CACHE_GITHUB_TTL_MS = 30 * 60 * 1000; 
+
+function lerCacheSessionStorage(chave) {
+    try {
+        const bruto = sessionStorage.getItem(chave);
+        if (!bruto) return null;
+
+        const parsed = JSON.parse(bruto);
+        if (!parsed || !Array.isArray(parsed.dados) || typeof parsed.salvoEm !== 'number') {
+            return null;
+        }
+
+        return parsed;
+    } catch (erro) {
+        console.warn('Não foi possível ler o cache do sessionStorage:', erro);
+        return null;
+    }
+}
+
+function salvarCacheSessionStorage(chave, dados) {
+    try {
+        const payload = {
+            salvoEm: Date.now(),
+            dados: dados
+        };
+        sessionStorage.setItem(chave, JSON.stringify(payload));
+    } catch (erro) {
+        console.warn('Não foi possível salvar o cache no sessionStorage:', erro);
+    }
+}
+
+async function buscarListagemGitHubComCache(origem, path, ttlMs = CACHE_GITHUB_TTL_MS) {
+    const chaveCache = `atman_gh_lista_${origem}`;
+    const cache = lerCacheSessionStorage(chaveCache);
+
+    if (cache && (Date.now() - cache.salvoEm) < ttlMs) {
+        if (typeof window.limparLimiteGitHub === 'function') {
+            window.limparLimiteGitHub(origem);
+        }
+        return { ok: true, dados: cache.dados, doCache: true };
+    }
+
+    const urlAPI = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${path}`;
+    const response = await fetch(urlAPI);
+
+    if (!response.ok) {
+        if (response.status === 403 || response.status === 429) {
+            if (typeof window.registrarLimiteGitHub === 'function') {
+                window.registrarLimiteGitHub(origem, response.headers.get('X-RateLimit-Reset'));
+            }
+            if (cache) {
+                return { ok: true, dados: cache.dados, doCache: true, limiteAtingido: true };
+            }
+        }
+        return { ok: false, status: response.status };
+    }
+
+    const dados = await response.json();
+
+    if (!Array.isArray(dados)) {
+        return { ok: false, status: response.status };
+    }
+
+    if (typeof window.limparLimiteGitHub === 'function') {
+        window.limparLimiteGitHub(origem);
+    }
+
+    const dadosCompactos = dados
+        .filter(item => item && item.name && item.download_url)
+        .map(item => ({
+            name: item.name,
+            download_url: item.download_url
+        }));
+
+    salvarCacheSessionStorage(chaveCache, dadosCompactos);
+
+    return { ok: true, dados: dadosCompactos, doCache: false };
+}
+
 let globalRevealObserver;
 let textoAtualParaLeitura = "";
 let executandoAudio = false;
@@ -367,21 +446,20 @@ async function carregarEstudosDoGitHub() {
     if (!container) return;
 
     try {
-        const urlAPI = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${path}?t=${Date.now()}`;
-        const response = await fetch(urlAPI);
+        const resultado = await buscarListagemGitHubComCache('estudos', path);
 
-        if (!response.ok) {
-            if (response.status === 403 || response.status === 429) {
+        if (!resultado.ok) {
+            if (resultado.status === 403 || resultado.status === 429) {
                 container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Limite de consultas atingido. Tente novamente mais tarde.</p>';
-            } else if (response.status === 404) {
+            } else if (resultado.status === 404) {
                 container.innerHTML = '<p class="text-[#4A3728] italic text-center col-span-full">Pasta "Estudos" não localizada no repositório.</p>';
             } else {
-                container.innerHTML = `<p class="text-[#4A3728] italic text-center col-span-full">Não foi possível carregar os estudos no momento (erro ${response.status}).</p>`;
+                container.innerHTML = `<p class="text-[#4A3728] italic text-center col-span-full">Não foi possível carregar os estudos no momento (erro ${resultado.status}).</p>`;
             }
             return;
         }
 
-        const arquivos = await response.json();
+        const arquivos = resultado.dados;
         const arquivosJson = arquivos.filter(arq => arq.name.toLowerCase().endsWith('.json'));
 
         if (arquivosJson.length === 0) {
@@ -491,20 +569,20 @@ async function loadGallery() {
     galleryContainer.classList.add('py-3');
 
     try {
-        const response = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${path}?t=${Date.now()}`);
+        const resultado = await buscarListagemGitHubComCache('galeria', path);
 
-        if (!response.ok) {
-            if (response.status === 403 || response.status === 429) {
+        if (!resultado.ok) {
+            if (resultado.status === 403 || resultado.status === 429) {
                 galleryContainer.innerHTML = '<p class="text-[#4A3728] italic">Limite de consultas atingido. Tente novamente mais tarde.</p>';
-            } else if (response.status === 404) {
+            } else if (resultado.status === 404) {
                 galleryContainer.innerHTML = '<p class="text-[#4A3728] italic">Pasta "Fotos" não localizada no repositório.</p>';
             } else {
-                galleryContainer.innerHTML = `<p class="text-[#4A3728] italic">Não foi possível carregar as memórias (erro ${response.status}).</p>`;
+                galleryContainer.innerHTML = `<p class="text-[#4A3728] italic">Não foi possível carregar as memórias (erro ${resultado.status}).</p>`;
             }
             return;
         }
 
-        const files = await response.json();
+        const files = resultado.dados;
         const imagens = files.filter(file => file.name.match(/\.(jpg|jpeg|png|gif|webp)$/i));
 
         if (imagens.length === 0) {
@@ -751,8 +829,8 @@ function abrirModalSobre() {
                 <span id='modal-sobre-status-conexao' class='${statusInicial.classe}'>${statusInicial.texto}</span>
             </div>
             <p class='text-xs sm:text-sm text-[#4A3728]/90 leading-relaxed'>
-                Os conteúdos e páginas previamente carregados permanecem acessíveis mesmo sem internet. Quando a conexão cair, um indicador discreto no canto inferior esquerdo mostra o modo off-line e o horário da última sincronização.
-            </p>
+				Os conteúdos previamente carregados permanecem acessíveis mesmo sem internet. Quando a conexão cair ou o limite temporário de consultas aos dados externos for atingido, um sininho discreto aparecerá no canto inferior direito com os detalhes do aviso.
+			</p>
         </div>
 
         <hr><small><b>Compilação:</b> 33.0, de 01 de Dezembro de 2026</small>
@@ -1095,6 +1173,7 @@ function inicializarAppInicio() {
     }
 
     aplicarCoresDoBannerAyahuasca();
+    gerenciarAvisoOffline();
     loadGallery();
     carregarPrevisoes();
     carregarEstudosDoGitHub();
@@ -1102,13 +1181,14 @@ function inicializarAppInicio() {
     renderizarResponsaveis();
     setInterval(mudarNomeGratidao, 3000);
     mudarNomeGratidao();
-    gerenciarAvisoOffline();
 }
 
 function gerenciarAvisoOffline() {
     const CHAVE_ULTIMA_ATUALIZACAO = 'atman_ultima_atualizacao';
-    let bannerExpandido = true;
-    let ultimoScrollY = window.scrollY;
+    const origensLimiteGitHub = new Set();
+    let horarioResetGitHubMs = null;
+    let motivosAnteriores = new Set();
+    let painelAberto = false;
     let verificacaoEmAndamento = false;
 
     function formatarDataHora(isoString) {
@@ -1121,134 +1201,220 @@ function gerenciarAvisoOffline() {
         return `${dia}/${mes} às ${hora}:${min}`;
     }
 
+    function formatarHorarioReset(timestampMs) {
+        if (!timestampMs || timestampMs <= Date.now()) return '';
+        const data = new Date(timestampMs);
+        const hora = String(data.getHours()).padStart(2, '0');
+        const min = String(data.getMinutes()).padStart(2, '0');
+        return `${hora}:${min}`;
+    }
+
+    function obterTextoSecoesAfetadas() {
+        const nomes = [];
+        if (origensLimiteGitHub.has('estudos')) nomes.push('Estudos');
+        if (origensLimiteGitHub.has('galeria')) nomes.push('Memórias');
+        return nomes.join(' e ');
+    }
+
     function criarOuObterWidget() {
         let wrapper = document.getElementById('widget-modo-offline');
         if (!wrapper) {
             wrapper = document.createElement('div');
             wrapper.id = 'widget-modo-offline';
-            wrapper.setAttribute('role', 'status');
-            wrapper.setAttribute('aria-live', 'polite');
-            wrapper.style.cssText = [
-                'position: fixed',
-                'bottom: calc(1rem + env(safe-area-inset-bottom, 0px))',
-                'left: 1rem',
-                'z-index: 60',
-                'display: none',
-                'align-items: center',
-                'background: rgba(45, 58, 39, 0.94)',
-                'color: #FEFAE0',
-                'border: 1px solid rgba(233, 237, 201, 0.28)',
-                'backdrop-filter: blur(10px)',
-                '-webkit-backdrop-filter: blur(10px)',
-                'border-radius: 9999px',
-                'box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35)',
-                'max-width: calc(100vw - 2rem)',
-                'overflow: hidden',
-                'transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1)'
-            ].join(';');
+            wrapper.setAttribute('role', 'region');
+            wrapper.setAttribute('aria-label', 'Avisos do site');
 
-            const btnAviao = document.createElement('button');
-            btnAviao.type = 'button';
-            btnAviao.id = 'btn-aviao-offline';
-            btnAviao.setAttribute('aria-label', 'Alternar aviso de modo off-line');
-            btnAviao.style.cssText = [
-                'width: 2.5rem',
-                'height: 2.5rem',
-                'display: flex',
-                'align-items: center',
-                'justify-content: center',
-                'flex-shrink: 0',
-                'background: transparent',
-                'border: none',
-                'color: #E9EDC9',
-                'cursor: pointer',
-                'padding: 0'
-            ].join(';');
+            const painel = document.createElement('div');
+            painel.id = 'painel-aviso-status';
+            painel.setAttribute('role', 'status');
+            painel.setAttribute('aria-live', 'polite');
+            painel.setAttribute('aria-hidden', 'true');
 
-            btnAviao.innerHTML = `
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/>
+            const topo = document.createElement('div');
+            topo.className = 'painel-aviso-topo';
+
+            const titulo = document.createElement('span');
+            titulo.id = 'painel-aviso-titulo';
+            titulo.className = 'painel-aviso-titulo';
+
+            const btnFechar = document.createElement('button');
+            btnFechar.type = 'button';
+            btnFechar.className = 'btn-fechar-aviso';
+            btnFechar.setAttribute('aria-label', 'Fechar aviso');
+            btnFechar.innerHTML = `
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
                 </svg>
             `;
 
-            const textoSpan = document.createElement('span');
-            textoSpan.id = 'texto-modo-offline';
-            textoSpan.style.cssText = [
-                'font-size: 0.75rem',
-                'letter-spacing: 0.02em',
-                'line-height: 1.35',
-                'white-space: nowrap',
-                'overflow: hidden',
-                'text-overflow: ellipsis',
-                'max-width: 75vw',
-                'padding-right: 1rem',
-                'opacity: 1',
-                'transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, padding 0.35s ease'
-            ].join(';');
+            topo.appendChild(titulo);
+            topo.appendChild(btnFechar);
 
-            btnAviao.addEventListener('click', () => {
-                definirEstadoBanner(!bannerExpandido);
+            const corpo = document.createElement('div');
+            corpo.id = 'painel-aviso-corpo';
+
+            painel.appendChild(topo);
+            painel.appendChild(corpo);
+
+            const sinoContainer = document.createElement('div');
+            sinoContainer.id = 'aviso-sino-container';
+            sinoContainer.className = 'aviso-sino-container';
+
+            const btnSino = document.createElement('button');
+            btnSino.type = 'button';
+            btnSino.id = 'btn-sino-aviso';
+            btnSino.setAttribute('aria-expanded', 'false');
+            btnSino.setAttribute('aria-controls', 'painel-aviso-status');
+            btnSino.innerHTML = `
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                    <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                </svg>
+                <span class="ponto-aviso-sino" aria-hidden="true"></span>
+            `;
+
+            btnSino.addEventListener('click', () => {
+                definirEstadoPainel(!painelAberto);
             });
 
-            textoSpan.addEventListener('click', () => {
-                if (bannerExpandido) definirEstadoBanner(false);
+            btnFechar.addEventListener('click', () => {
+                definirEstadoPainel(false);
             });
 
-            wrapper.appendChild(btnAviao);
-            wrapper.appendChild(textoSpan);
+            sinoContainer.addEventListener('animationend', () => {
+                sinoContainer.classList.remove('brilhar-tres-vezes');
+            });
+
+            sinoContainer.appendChild(btnSino);
+            wrapper.appendChild(painel);
+            wrapper.appendChild(sinoContainer);
             document.body.appendChild(wrapper);
         }
         return wrapper;
     }
 
-    function definirEstadoBanner(expandir) {
-        const textoSpan = document.getElementById('texto-modo-offline');
-        const btnAviao = document.getElementById('btn-aviao-offline');
-        if (!textoSpan || !btnAviao) return;
+    function definirEstadoPainel(abrir) {
+        const painel = document.getElementById('painel-aviso-status');
+        const btnSino = document.getElementById('btn-sino-aviso');
+        if (!painel || !btnSino) return;
 
-        bannerExpandido = expandir;
+        painelAberto = abrir;
+        painel.classList.toggle('aberto', abrir);
+        btnSino.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+        painel.setAttribute('aria-hidden', abrir ? 'false' : 'true');
+    }
 
-        if (expandir) {
-            textoSpan.style.maxWidth = '75vw';
-            textoSpan.style.paddingRight = '1rem';
-            textoSpan.style.opacity = '1';
-            btnAviao.setAttribute('aria-expanded', 'true');
-            btnAviao.title = 'Recolher aviso off-line';
+    function dispararBrilhoSino() {
+        const sinoContainer = document.getElementById('aviso-sino-container');
+        if (!sinoContainer) return;
+
+        sinoContainer.classList.remove('brilhar-tres-vezes');
+        void sinoContainer.offsetWidth; 
+        sinoContainer.classList.add('brilhar-tres-vezes');
+    }
+
+    function renderizarWidgetAviso() {
+        const wrapper = criarOuObterWidget();
+        const btnSino = document.getElementById('btn-sino-aviso');
+        const tituloEl = document.getElementById('painel-aviso-titulo');
+        const corpoEl = document.getElementById('painel-aviso-corpo');
+
+        const semInternet = !estaRealmenteOnline;
+        const limiteAtingido = origensLimiteGitHub.size > 0;
+        const motivosAtuais = new Set();
+		
+        if (semInternet) motivosAtuais.add('offline');
+        if (limiteAtingido) motivosAtuais.add('limite');
+
+        let surgiuNovoMotivo = false;
+        motivosAtuais.forEach((motivo) => {
+            if (!motivosAnteriores.has(motivo)) {
+                surgiuNovoMotivo = true;
+            }
+        });
+        motivosAnteriores = motivosAtuais;
+
+        if (motivosAtuais.size === 0) {
+            definirEstadoPainel(false);
+            wrapper.style.display = 'none';
+            return;
+        }
+
+        if (semInternet && limiteAtingido) {
+            tituloEl.textContent = 'Avisos de conexão e carregamento';
+            btnSino.title = 'Sem internet e limite de consultas atingido (clique para detalhes)';
+            btnSino.setAttribute('aria-label', 'Ver detalhes: sem internet e limite de consultas atingido');
+        } else if (semInternet) {
+            tituloEl.textContent = 'Modo off-line ativo';
+            btnSino.title = 'Você está sem internet (clique para detalhes)';
+            btnSino.setAttribute('aria-label', 'Ver detalhes do modo off-line');
         } else {
-            textoSpan.style.maxWidth = '0px';
-            textoSpan.style.paddingRight = '0px';
-            textoSpan.style.opacity = '0';
-            btnAviao.setAttribute('aria-expanded', 'false');
-            btnAviao.title = 'Você está no modo off-line (clique para ver detalhes)';
+            tituloEl.textContent = 'Limite temporário de consultas';
+            btnSino.title = 'Limite de consultas ao GitHub atingido (clique para detalhes)';
+            btnSino.setAttribute('aria-label', 'Ver detalhes sobre o limite de consultas');
+        }
+
+        corpoEl.innerHTML = '';
+
+        if (semInternet) {
+            const salvo = localStorage.getItem(CHAVE_ULTIMA_ATUALIZACAO);
+            const dataFormatada = salvo ? formatarDataHora(salvo) : '';
+
+            const blocoOffline = document.createElement('div');
+            blocoOffline.className = 'painel-aviso-bloco';
+
+            const sub = document.createElement('strong');
+            sub.textContent = 'Sem conexão com a internet';
+
+            const p = document.createElement('p');
+            p.textContent = dataFormatada
+                ? `Os conteúdos já carregados continuam disponíveis para leitura. Última sincronização: ${dataFormatada}.`
+                : 'Os conteúdos já carregados continuam disponíveis para leitura. Não há registro de sincronização anterior.';
+
+            blocoOffline.appendChild(sub);
+            blocoOffline.appendChild(p);
+            corpoEl.appendChild(blocoOffline);
+        }
+
+        if (limiteAtingido) {
+            const secoes = obterTextoSecoesAfetadas();
+            const horaReset = formatarHorarioReset(horarioResetGitHubMs);
+
+            const blocoLimite = document.createElement('div');
+            blocoLimite.className = 'painel-aviso-bloco';
+
+            const sub = document.createElement('strong');
+            sub.textContent = `Limite atingido (${secoes})`;
+
+            const p = document.createElement('p');
+            const textoReset = horaReset
+                ? `O carregamento costuma normalizar por volta das ${horaReset}. Após esse horário, recarregue a página.`
+                : 'Esse limite costuma reiniciar automaticamente em até 1 hora. Tente recarregar a página mais tarde.';
+
+            p.textContent = `O servidor externo que armazena ${secoes} atingiu o limite temporário de consultas por hora. O restante do site funciona normalmente. ${textoReset}`;
+
+            blocoLimite.appendChild(sub);
+            blocoLimite.appendChild(p);
+            corpoEl.appendChild(blocoLimite);
+        }
+
+        wrapper.style.display = 'flex';
+
+        if (surgiuNovoMotivo) {
+            dispararBrilhoSino();
         }
     }
 
     function aplicarEstadoVisual(online) {
-        const estadoAnterior = estaRealmenteOnline;
         estaRealmenteOnline = online;
-
-        const wrapper = criarOuObterWidget();
-        const textoSpan = document.getElementById('texto-modo-offline');
-        const badgeModal = document.getElementById('modal-sobre-status-conexao');
 
         if (online) {
             localStorage.setItem(CHAVE_ULTIMA_ATUALIZACAO, new Date().toISOString());
-            wrapper.style.display = 'none';
-        } else {
-            const salvo = localStorage.getItem(CHAVE_ULTIMA_ATUALIZACAO);
-            const dataFormatada = salvo ? formatarDataHora(salvo) : 'data indisponível';
-            if (textoSpan) {
-                textoSpan.textContent = salvo
-                    ? `Modo off-line • Atualizado em ${dataFormatada}`
-                    : 'Modo off-line • Atualização indisponível';
-            }
-            const estavaOculto = wrapper.style.display === 'none';
-            wrapper.style.display = 'inline-flex';
-            if (estadoAnterior !== false || estavaOculto) {
-                definirEstadoBanner(true);
-            }
         }
 
+        renderizarWidgetAviso();
+
+        const badgeModal = document.getElementById('modal-sobre-status-conexao');
         if (badgeModal) {
             const infoBadge = formatarBadgeStatusConexao(online);
             badgeModal.className = infoBadge.classe;
@@ -1285,13 +1451,40 @@ function gerenciarAvisoOffline() {
     }
 
     window.verificarConexaoAtman = verificarConexaoReal;
+    window.registrarLimiteGitHub = function (origem, resetHeader) {
+        origensLimiteGitHub.add(origem);
 
-    window.addEventListener('scroll', () => {
-        if (!estaRealmenteOnline && bannerExpandido && Math.abs(window.scrollY - ultimoScrollY) > 25) {
-            definirEstadoBanner(false);
+        if (resetHeader) {
+            const ms = Number(resetHeader) * 1000;
+            if (Number.isFinite(ms) && ms > Date.now()) {
+                horarioResetGitHubMs = Math.max(horarioResetGitHubMs || 0, ms);
+            }
         }
-        ultimoScrollY = window.scrollY;
-    }, { passive: true });
+
+        renderizarWidgetAviso();
+    };
+
+    window.limparLimiteGitHub = function (origem) {
+        if (origensLimiteGitHub.delete(origem)) {
+            if (origensLimiteGitHub.size === 0) {
+                horarioResetGitHubMs = null;
+            }
+            renderizarWidgetAviso();
+        }
+    };
+
+    document.addEventListener('click', (e) => {
+        const wrapper = document.getElementById('widget-modo-offline');
+        if (painelAberto && wrapper && !wrapper.contains(e.target)) {
+            definirEstadoPainel(false);
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && painelAberto) {
+            definirEstadoPainel(false);
+        }
+    });
 
     window.addEventListener('online', verificarConexaoReal);
     window.addEventListener('offline', () => aplicarEstadoVisual(false));
