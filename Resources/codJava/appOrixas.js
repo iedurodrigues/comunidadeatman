@@ -163,7 +163,7 @@ const PYRAMID_LEVELS = [
         elementos: 'Dia: Quarta-feira • Chakras: Cardíaco (firmeza) • Cor: Marrom • Vela: Marrom ou Branca • Ponto de força: Pedreiras e montanhas • Ervas: Levante, quebra-pedra, folha da fortuna, manjericão roxo',
         mitologiaEgipcia: 'Maat e Osíris (Julgamento)',
         mitologiaGrega: 'Zeus (Ordem) e Têmis',
-        qualidadesLabel: 'Falanges / Falanges',
+        qualidadesLabel: 'Falanges',
         qualidades: [
           { nome: 'Afonjá', desc: 'Rei de Oyó, símbolo da nobreza, da liderança moral e da retidão inegociável.' },
           { nome: 'Aganju', desc: 'Aspecto ligado à firmeza da terra, aos vulcões e à força inabalável da justiça ancestral.' },
@@ -188,7 +188,7 @@ const PYRAMID_LEVELS = [
         elementos: 'Dia: Terça-feira • Chakras: Plexo Solar (ação e vontade) • Cor: Azul Royal / Vermelho • Vela: Azul Escuro ou Vermelha • Ponto de força: Estradas, caminhos e campos abertos • Ervas: Espada-de-São-Jorge, aroeira, vence-demanda, carqueja',
         mitologiaEgipcia: 'Hórus',
         mitologiaGrega: 'Ares e Atena (Estratégia)',
-        qualidadesLabel: 'Falanges / Falanges',
+        qualidadesLabel: 'Falanges',
         qualidades: [
           { nome: 'Beira-Mar', desc: 'Guardião das praias e do encontro entre a terra e as águas, protege contra ataques e traz firmeza.' },
           { nome: 'Iara', desc: 'União da força da Lei com a doçura das águas doces, abrindo caminhos com equilíbrio emocional.' },
@@ -425,7 +425,7 @@ const PYRAMID_LEVELS = [
         elementos: 'Dia: Quarta-feira • Chakras: Laríngeo (direção e expressão) • Cor: Amarelo Ouro / Coral • Vela: Amarela ou Vermelha • Ponto de força: Campos abertos, ventanias e bambuzais • Ervas: Espada-de-Santa-Bárbara, bambu, para-raio, folha de louro',
         mitologiaEgipcia: 'Tefnut',
         mitologiaGrega: 'Éolo e Belona',
-        qualidadesLabel: 'Falanges / Falanges',
+        qualidadesLabel: 'Falanges',
         qualidades: [
           { nome: 'Oyá Balé', desc: 'Ligada ao domínio sobre os eguns e ao encaminhamento seguro dos espíritos para a luz.' },
           { nome: 'Oyá Mesan / do Tempo', desc: 'Regência sobre os ventos transformadores que varrem a estagnação e mudam rumos.' },
@@ -460,7 +460,7 @@ const PYRAMID_LEVELS = [
         name: 'Euá (Yewá)',
         trono: 'Mistério e Visão',
         greeting: 'Rirrô Euá!',
-        colorName: 'Rosa Queimado, Coral Crepúsculo & Violeta Noturno',
+        colorName: 'Coral Crepúsculo & Violeta Noturno',
         bgColor: '#9D174D',
         bgGradient: 'radial-gradient(circle at 50% 32%, rgba(251, 146, 60, 0.28) 0%, rgba(157, 23, 77, 0.30) 55%, transparent 85%), linear-gradient(135deg, #2E1065 0%, #831843 52%, #C2410C 100%)',
         isLight: false,
@@ -1003,6 +1003,8 @@ const state = {
     : !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
   isNarrating: false,
 };
+
+let pendingSearchTerm = '';
 
 const verticalContainer = document.getElementById('pyramid-vertical');
 const bgLayerA = document.getElementById('bg-layer-a');
@@ -1599,7 +1601,7 @@ function startNarration(entity) {
   }
 
   if (Array.isArray(entity.qualidades) && entity.qualidades.length > 0) {
-    const labelQualidades = stripHtmlCodes(entity.qualidadesLabel || 'Falanges e Falanges');
+    const labelQualidades = stripHtmlCodes(entity.qualidadesLabel || 'Falanges');
     const listaFalada = entity.qualidades
       .map((q) => `${stripHtmlCodes(q.nome)}: ${stripHtmlCodes(q.desc)}`)
       .join('. ');
@@ -1645,6 +1647,55 @@ function findEntityById(id) {
     }
   }
   return null;
+}
+
+function highlightAndScrollToTerm(container, rawTerm) {
+  if (!rawTerm) return;
+  const normTerm = normalizeText(rawTerm.trim());
+  if (!normTerm) return;
+
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+    acceptNode(node) {
+      if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+      const parent = node.parentElement;
+      if (!parent || parent.closest('#btn-narrate-entity')) return NodeFilter.FILTER_REJECT;
+      return NodeFilter.FILTER_ACCEPT;
+    }
+  });
+
+  let firstMatchEl = null;
+  let currentNode;
+
+  while ((currentNode = walker.nextNode())) {
+    const originalText = currentNode.nodeValue;
+    const normText = normalizeText(originalText);
+    const idx = normText.indexOf(normTerm);
+
+    if (idx !== -1) {
+      const before = originalText.slice(0, idx);
+      const match = originalText.slice(idx, idx + normTerm.length);
+      const after = originalText.slice(idx + normTerm.length);
+
+      const mark = document.createElement('mark');
+      mark.className = 'search-highlight';
+      mark.textContent = match;
+
+      const frag = document.createDocumentFragment();
+      if (before) frag.appendChild(document.createTextNode(before));
+      frag.appendChild(mark);
+      if (after) frag.appendChild(document.createTextNode(after));
+
+      currentNode.parentNode.replaceChild(frag, currentNode);
+      firstMatchEl = mark;
+      break;
+    }
+  }
+
+  if (firstMatchEl) {
+    setTimeout(() => {
+      firstMatchEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 120);
+  }
 }
 
 function openEntityModal(entityOrId) {
@@ -1700,7 +1751,7 @@ function openEntityModal(entityOrId) {
   const qualidadesHtml = Array.isArray(entity.qualidades) && entity.qualidades.length > 0
     ? `
     <div class="p-4 rounded-2xl border space-y-2" style="border-color: var(--surface-border); background: ${bgQualidades};">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">${entity.qualidadesLabel || 'Falanges / Falanges'}</h3>
+      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">${entity.qualidadesLabel || 'Falanges'}</h3>
       <div class="space-y-1.5">
         ${entity.qualidades
           .map((q) => `<p class="text-xs sm:text-sm opacity-95 leading-relaxed">• <strong>${q.nome}:</strong> ${q.desc}</p>`)
@@ -1786,9 +1837,18 @@ function openEntityModal(entityOrId) {
   detailModal.classList.remove('hidden');
   detailModal.classList.add('flex');
   syncOverlayLockState();
+
+  const termToHighlight = pendingSearchTerm;
+  pendingSearchTerm = '';
+
   window.requestAnimationFrame(() => {
-    modalBody.scrollTop = 0;
+    if (termToHighlight) {
+      highlightAndScrollToTerm(modalBody, termToHighlight);
+    } else {
+      modalBody.scrollTop = 0;
+    }
   });
+
 }
 
 function closeEntityModal() {
@@ -1965,6 +2025,7 @@ function bindEvents() {
     if (!btn) return;
     const lIdx = Number(btn.dataset.jumpLevel);
     const eIdx = Number(btn.dataset.jumpEntity);
+    pendingSearchTerm = searchInput.value.trim();
     closeSearchOverlay();
     navigateTo(lIdx, eIdx, true);
   });
