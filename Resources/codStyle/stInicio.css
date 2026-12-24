@@ -431,3 +431,192 @@ img { -webkit-user-drag: none; }
     color: #2D3A27;
     font-weight: 600;
 }
+
+#widget-modo-offline {
+    position: fixed;
+    bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+    right: calc(1.25rem + env(safe-area-inset-right, 0px));
+    z-index: 40;
+    display: none;
+    align-items: center;
+    overflow: visible;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.aviso-sino-container {
+    position: relative;
+    isolation: isolate;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.aviso-sino-container::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 9999px;
+    background: radial-gradient(
+        circle,
+        rgba(250, 204, 21, 0.9) 0%,
+        rgba(234, 179, 8, 0.45) 55%,
+        transparent 75%
+    );
+    opacity: 0;
+    transform: scale(0.85);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.aviso-sino-container.brilhar-tres-vezes::before {
+    animation: brilhoAmareloSino 0.9s ease-in-out 3 forwards;
+}
+
+@keyframes brilhoAmareloSino {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0.85);
+        box-shadow: 0 0 0 0 rgba(250, 204, 21, 0);
+    }
+    45% {
+        opacity: 1;
+        transform: scale(1.45);
+        box-shadow: 0 0 20px 6px rgba(250, 204, 21, 0.72);
+    }
+}
+
+#btn-sino-aviso {
+    position: relative;
+    width: 2.75rem;
+    height: 2.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: rgba(45, 58, 39, 0.95);
+    color: #E9EDC9;
+    border: 1px solid rgba(250, 204, 21, 0.45);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+#btn-sino-aviso:hover {
+    transform: scale(1.06);
+    border-color: rgba(250, 204, 21, 0.85);
+}
+
+#btn-sino-aviso:active {
+    transform: scale(0.96);
+}
+
+.ponto-aviso-sino {
+    position: absolute;
+    top: 7px;
+    right: 7px;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background-color: #facc15;
+    border: 1.5px solid #2D3A27;
+    pointer-events: none;
+}
+
+#painel-aviso-status {
+    position: absolute;
+    bottom: calc(100% + 0.75rem);
+    right: 0;
+    width: min(21rem, calc(100vw - 2.5rem));
+    background: rgba(45, 58, 39, 0.97);
+    color: #FEFAE0;
+    border: 1px solid rgba(233, 237, 201, 0.28);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 1rem;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    padding: 0.95rem 1rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+    transform-origin: bottom right;
+    pointer-events: none;
+    visibility: hidden;
+    transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+
+#painel-aviso-status.aberto {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+    visibility: visible;
+}
+
+.painel-aviso-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+    padding-bottom: 0.45rem;
+    border-bottom: 1px solid rgba(233, 237, 201, 0.16);
+}
+
+.painel-aviso-titulo {
+    font-weight: 600;
+    font-size: 0.82rem;
+    color: #FDE047;
+    letter-spacing: 0.02em;
+}
+
+.btn-fechar-aviso {
+    width: 1.65rem;
+    height: 1.65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background: transparent;
+    border: 1px solid rgba(233, 237, 201, 0.22);
+    color: #E9EDC9;
+    cursor: pointer;
+    flex-shrink: 0;
+    padding: 0;
+    transition: background-color 0.2s ease;
+}
+
+.btn-fechar-aviso:hover {
+    background: rgba(233, 237, 201, 0.14);
+}
+
+.painel-aviso-bloco + .painel-aviso-bloco {
+    margin-top: 0.65rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid rgba(233, 237, 201, 0.14);
+}
+
+.painel-aviso-bloco strong {
+    display: block;
+    color: #E9EDC9;
+    font-size: 0.78rem;
+    margin-bottom: 0.2rem;
+}
+
+.painel-aviso-bloco p {
+    margin: 0;
+    color: rgba(254, 250, 224, 0.88);
+    font-size: 0.76rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .aviso-sino-container.brilhar-tres-vezes::before {
+        animation: none;
+        opacity: 0;
+    }
+    #painel-aviso-status {
+        transition: none;
+    }
+}
