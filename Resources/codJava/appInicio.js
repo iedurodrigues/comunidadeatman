@@ -847,17 +847,75 @@ function fecharModal() {
     document.body.style.overflow = 'auto';
 }
 
+function ajustarPronunciaParaAudio(textoOriginal) {
+    let texto = textoOriginal;
+
+    const dicionarioFonetico = {
+        "Èṣù Ọ̀dàrà": "Exú Odará",
+        "Laróyè Èṣù": "Larôiê Exú",
+        "Èṣù Elégbára": "Exú Elegbará",
+        "Èṣù Ọ̀nà": "Exú Onã",
+        "Èṣù Enúgbáríjọ": "Exú Enugbarijô",
+        "Èṣù Agbèrú": "Exú Agberú",
+        "Èṣù Lálú": "Exú Lalu",
+
+        "Èṣù": "Exú",
+        "Oríkì": "Orikí",
+        "Òrìṣà": "Orixá",
+        "Àṣẹ": "Axé",
+        "Ẹbọ": "Ebó",
+        "Ọ̀run": "Orum",
+        "Àiyé": "Aiê",
+        "Ojúbọ": "Ojubó",
+        "Yangí": "Iangui",
+        "Babaláwo": "Babalauô",
+        "Elegun": "Elegum",
+        "Ofò": "Ofô",
+        "Ataré": "Atarê",
+        "Obì": "Obí",
+        "Orógbó": "Orogbô",
+        "Àdín": "Adim",
+        "Orí": "Orí",
+        "Ogó": "Ogô",
+        "Ogo": "Ogô",
+
+        "ọkùnrin oríta": "ocumrim oritá",
+        "A-bá-ni-wá-ọ̀ràn-bá-ò-rí-dá": "A bá ni uá orã bá ô rí dá",
+        "Ó fi òkúta dípò iyọ̀": "Ó fi ocutá dipô ió",
+        "Lóògùn òrùlé, ó sùn ní ìta": "Lôôgum orulê, ó sum ní itá",
+        "Ó sùn ní ilé, kò rí ibi nà ẹsẹ̀ sí": "Ó sum ní ilé, cô rí ibi ná ecé sí",
+        "Ó sùn ní ìta, ó nà ẹsẹ̀ gbà gbogbo ọjà": "Ó sum ní itá, ó ná ecé gbá gbogbô odjá",
+        "Èṣù má ṣe mí, ọmọ ẹlòmíràn ni kí o ṣe": "Exú má xê mí, omó elômirã ni kí ô xê"
+    };
+
+    for (const [termo, pronuncia] of Object.entries(dicionarioFonetico)) {
+        const regex = new RegExp(termo, "gi");
+        texto = texto.replace(regex, pronuncia);
+    }
+
+    return texto
+        .replace(/ṣ/g, "x")
+        .replace(/Ṣ/g, "X")
+        .replace(/ẹ/g, "e")
+        .replace(/Ẹ/g, "E")
+        .replace(/ọ/g, "o")
+        .replace(/Ọ/g, "O")
+        .replace(/[\u0323\u0300]/g, "");
+}
+
 function limparTextoBlocoAudio(textoHtml) {
     const semTags = textoHtml
         .replace(/<br\s*\/?>/gi, '. ')
         .replace(/<[^>]*>/g, ' ');
     const decodificador = document.createElement('textarea');
     decodificador.innerHTML = semTags;
-    return decodificador.value
+    const textoLimpo = decodificador.value
         .replace(/["“”«»]/g, '')
         .replace(/\.\s*\./g, '.')
         .replace(/\s+/g, ' ')
         .trim();
+
+    return ajustarPronunciaParaAudio(textoLimpo);
 }
 
 function extrairBlocosLeituraModal() {
@@ -866,7 +924,7 @@ function extrairBlocosLeituraModal() {
     const corpoEl = document.getElementById('modal-texto');
 
     if (tituloEl && tituloEl.innerText.trim()) {
-        blocos.push(tituloEl.innerText.trim());
+        blocos.push(ajustarPronunciaParaAudio(tituloEl.innerText.trim()));
     }
 
     if (corpoEl) {
