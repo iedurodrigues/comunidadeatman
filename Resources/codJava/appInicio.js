@@ -851,6 +851,8 @@ function ajustarPronunciaParaAudio(textoOriginal) {
     let texto = textoOriginal;
 
     const dicionarioFonetico = {
+		"Comunidade Atman": "Comunidade Átman",
+		"Atman": "Átman",
         "Èṣù Ọ̀dàrà": "Echú Odará",
         "Laróyè Èṣù": "Larôiê Echú",
         "Èṣù Elégbára": "Echú Elegbará",
@@ -859,6 +861,7 @@ function ajustarPronunciaParaAudio(textoOriginal) {
         "Èṣù Agbèrú": "Echú Agberú",
         "Èṣù Lálú": "Echú Lalu",
         "Èṣù": "Echú",
+        "Exu": "Echú",
         "Oríkì": "Orikí",
         "Òrìṣà": "Orixá",
         "Àṣẹ": "Axé",
