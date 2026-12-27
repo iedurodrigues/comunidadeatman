@@ -851,15 +851,14 @@ function ajustarPronunciaParaAudio(textoOriginal) {
     let texto = textoOriginal;
 
     const dicionarioFonetico = {
-        "Èṣù Ọ̀dàrà": "Exú Odará",
-        "Laróyè Èṣù": "Larôiê Exú",
-        "Èṣù Elégbára": "Exú Elegbará",
-        "Èṣù Ọ̀nà": "Exú Onã",
-        "Èṣù Enúgbáríjọ": "Exú Enugbarijô",
-        "Èṣù Agbèrú": "Exú Agberú",
-        "Èṣù Lálú": "Exú Lalu",
-
-        "Èṣù": "Exú",
+        "Èṣù Ọ̀dàrà": "Echú Odará",
+        "Laróyè Èṣù": "Larôiê Echú",
+        "Èṣù Elégbára": "Echú Elegbará",
+        "Èṣù Ọ̀nà": "Echú Onã",
+        "Èṣù Enúgbáríjọ": "Echú Enugbarijô",
+        "Èṣù Agbèrú": "Echú Agberú",
+        "Èṣù Lálú": "Echú Lalu",
+        "Èṣù": "Echú",
         "Oríkì": "Orikí",
         "Òrìṣà": "Orixá",
         "Àṣẹ": "Axé",
@@ -878,7 +877,6 @@ function ajustarPronunciaParaAudio(textoOriginal) {
         "Orí": "Orí",
         "Ogó": "Ogô",
         "Ogo": "Ogô",
-
         "ọkùnrin oríta": "ocumrim oritá",
         "A-bá-ni-wá-ọ̀ràn-bá-ò-rí-dá": "A bá ni uá orã bá ô rí dá",
         "Ó fi òkúta dípò iyọ̀": "Ó fi ocutá dipô ió",
