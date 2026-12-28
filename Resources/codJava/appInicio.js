@@ -848,11 +848,17 @@ function fecharModal() {
 }
 
 function ajustarPronunciaParaAudio(textoOriginal) {
-    let texto = textoOriginal;
+    let texto = textoOriginal.normalize("NFC");
 
     const dicionarioFonetico = {
-		"Comunidade Atman": "Comunidade Átman",
-		"Atman": "Átman",
+        "Comunidade Atman": "Comunidade Átman",
+        "Èṣù má ṣe mí, ọmọ ẹlòmíràn ni kí o ṣe": "Echú má xê mí, omó elômirã ni kí ô xê",
+        "Ó sùn ní ìta, ó nà ẹsẹ̀ gbà gbogbo ọjà": "Ó sum ní itá, ó ná ecé gbá gbogbô odjá",
+        "Ó sùn ní ilé, kò rí ibi nà ẹsẹ̀ sí": "Ó sum ní ilé, cô rí ibi ná ecé sí",
+        "Lóògùn òrùlé, ó sùn ní ìta": "Lôôgum orulê, ó sum ní itá",
+        "A-bá-ni-wá-ọ̀ràn-bá-ò-rí-dá": "A bá ni uá orã bá ô rí dá",
+        "Ó fi òkúta dípò iyọ̀": "Ó fi ocutá dipô ió",
+        "ọkùnrin oríta": "ocumrim oritá",
         "Èṣù Ọ̀dàrà": "Echú Odará",
         "Laróyè Èṣù": "Larôiê Echú",
         "Èṣù Elégbára": "Echú Elegbará",
@@ -860,8 +866,10 @@ function ajustarPronunciaParaAudio(textoOriginal) {
         "Èṣù Enúgbáríjọ": "Echú Enugbarijô",
         "Èṣù Agbèrú": "Echú Agberú",
         "Èṣù Lálú": "Echú Lalu",
+        "Atman": "Átman",
         "Èṣù": "Echú",
         "Exu": "Echú",
+        "Àrìdan": "Aridã",
         "Oríkì": "Orikí",
         "Òrìṣà": "Orixá",
         "Àṣẹ": "Axé",
@@ -879,18 +887,14 @@ function ajustarPronunciaParaAudio(textoOriginal) {
         "Àdín": "Adim",
         "Orí": "Orí",
         "Ogó": "Ogô",
-        "Ogo": "Ogô",
-        "ọkùnrin oríta": "ocumrim oritá",
-        "A-bá-ni-wá-ọ̀ràn-bá-ò-rí-dá": "A bá ni uá orã bá ô rí dá",
-        "Ó fi òkúta dípò iyọ̀": "Ó fi ocutá dipô ió",
-        "Lóògùn òrùlé, ó sùn ní ìta": "Lôôgum orulê, ó sum ní itá",
-        "Ó sùn ní ilé, kò rí ibi nà ẹsẹ̀ sí": "Ó sum ní ilé, cô rí ibi ná ecé sí",
-        "Ó sùn ní ìta, ó nà ẹsẹ̀ gbà gbogbo ọjà": "Ó sum ní itá, ó ná ecé gbá gbogbô odjá",
-        "Èṣù má ṣe mí, ọmọ ẹlòmíràn ni kí o ṣe": "Exú má xê mí, omó elômirã ni kí ô xê"
+        "Ogo": "Ogô"
     };
 
     for (const [termo, pronuncia] of Object.entries(dicionarioFonetico)) {
-        const regex = new RegExp(termo, "gi");
+        const termoEscapado = termo
+            .normalize("NFC")
+            .replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const regex = new RegExp(`(?<!\\p{L})${termoEscapado}(?!\\p{L})`, "giu");
         texto = texto.replace(regex, pronuncia);
     }
 
@@ -912,10 +916,15 @@ function limparTextoBlocoAudio(textoHtml) {
     decodificador.innerHTML = semTags;
     const textoLimpo = decodificador.value
         .replace(/["“”«»]/g, '')
+        .replace(/\(\s*/g, ', ')
+        .replace(/\s*\)/g, ', ')
+        .replace(/\s+[-–—]\s+/g, ', ')
+        .replace(/,\s*([.,;:!?])/g, '$1')
+        .replace(/\s+,/g, ',')
+        .replace(/,\s*,/g, ',')
         .replace(/\.\s*\./g, '.')
         .replace(/\s+/g, ' ')
         .trim();
-
     return ajustarPronunciaParaAudio(textoLimpo);
 }
 
