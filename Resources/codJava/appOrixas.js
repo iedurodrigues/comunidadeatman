@@ -244,7 +244,7 @@ const PYRAMID_LEVELS = [
           { nome: 'Ogunté', desc: 'Aspecto guerreiro e firme, ligada à proteção destemida da família e ao encontro com Ogum.' },
           { nome: 'Sessu', desc: 'Mensageira das águas, associada à serenidade das ondas, à criatividade e à harmonia do lar.' },
           { nome: 'Sobá', desc: 'A mais velha e sábia, atua no acolhimento maternal profundo e na cura de angústias antigas.' }
-       ]
+        ]
       },
       {
         id: 'olookun',
@@ -288,6 +288,51 @@ const PYRAMID_LEVELS = [
         qualidades: [
           { nome: 'Do Tempo', desc: 'Na tradição Jeje-Nagô e Angola, é o próprio eixo temporal que sustenta os ciclos da existência.' },
           { nome: 'Gameleira', desc: 'Portal vivo entre gerações, ponto de ancoragem da memória ancestral e da proteção familiar.' }
+        ]
+      },
+      {
+        id: 'danko',
+        name: 'Danko',
+        trono: 'Luz Primordial',
+        greeting: 'Danko!',
+        colorName: 'Branco Marfim, Prata Antiga & Ouro Pálido',
+        bgColor: '#E2E8F0',
+        bgGradient: 'radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.94) 0%, rgba(226, 232, 240, 0.55) 52%, transparent 84%), linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 52%, #FEF3C7 100%)',
+        isLight: true,
+        svgType: 'danko',
+        fundamento: 'Danko é uma divindade ancestral ligada à tradição Jeje e aos cultos do tronco primordial, associado à firmeza dos espíritos antigos, à memória sagrada da criação e à árvore/portal que sustenta a ponte entre os vivos e os antepassados.',
+        caracteristicas: 'Sobriedade sagrada, antiguidade espiritual, silêncio reverente, firmeza moral, proteção das linhagens e serenidade diante da passagem das gerações.',
+        atuacao: 'Fortalece a conexão com os ancestrais elevados, sustenta a memória espiritual das famílias, traz estabilidade em ritos de passagem e irradia luz branca de amparo e discernimento.',
+        elementos: 'Dia: Segunda-feira / Sexta-feira • Chakras: Coronário (conexão ancestral) e Básico (raiz da linhagem) • Cor: Branco / Prata • Vela: Branca • Ponto de força: Árvores antigas, campos abertos e locais de culto ancestral • Ervas: Folha-da-costa, alecrim, boldo, alfazema',
+        mitologiaEgipcia: 'Ptah e os Ancestrais de Heliópolis',
+        mitologiaGrega: 'Éter e os Espíritos Dourados',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Da Luz Antiga', desc: 'Sustenta a firmeza dos cultos ancestrais e a pureza da memória espiritual.' },
+          { nome: 'Do Portal Ancestral', desc: 'Atua na ponte reverente entre o Orun e o Aiyê, amparando linhagens e tradições.' }
+        ]
+      },
+      {
+        id: 'exu-orixa',
+        name: 'Exu (Orixá)',
+        trono: 'Movimento',
+        greeting: 'Laroyê Exu! Exu é Mojubá!',
+        colorName: 'Vermelho Escarlate, Preto Obsidiana & Dourado',
+        bgColor: '#7F1D1D',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(245, 158, 11, 0.28) 0%, rgba(185, 28, 28, 0.34) 55%, transparent 85%), linear-gradient(135deg, #180606 0%, #7F1D1D 52%, #B91C1C 100%)',
+        isLight: false,
+        svgType: 'exu-orixa',
+        fundamento: 'Diferente dos Exus de trabalho (guardiões desencarnados que atuam na linha de esquerda da Umbanda), Exu Orixá (Bará, Elegbara) é uma divindade primordial da criação: o princípio dinâmico que movimenta o Axé, abre as encruzilhadas e leva a palavra e a oferenda dos humanos até Olorum e os demais Orixás.',
+        caracteristicas: 'Dinamismo absoluto, comunicação, inteligência prática, vitalidade, irreverência sagrada, honestidade direta e poder de transformação sobre o que está estagnado.',
+        atuacao: 'Desbloqueia caminhos, estimula o movimento da vida, garante a comunicação clara entre o plano físico e o espiritual e atua como o grande catalisador das mudanças e escolhas humanas.',
+        elementos: 'Dia: Segunda-feira • Chakras: Básico (vitalidade e impulso) e Laríngeo (palavra e comunicação) • Cor: Vermelho e Preto • Vela: Vermelha, Preta ou Bicolor • Ponto de força: Encruzilhadas, caminhos e porteiras • Ervas: Pimenta-da-costa, aroeira, folha-de-fogo, abre-caminho',
+        mitologiaEgipcia: 'Thoth (Mensageiro) e Seth (Dinamismo)',
+        mitologiaGrega: 'Hermes (Mensageiro dos Deuses)',
+        qualidadesLabel: 'Principais Aspectos',
+        qualidades: [
+          { nome: 'Elegbara / Elegbá', desc: 'Senhor do poder vital e da escolha, rege os caminhos e a capacidade humana de decidir.' },
+          { nome: 'Enugbarijó', desc: 'A boca coletiva dos Orixás, mensageiro que leva e traz o Axé entre o Aiyê e o Orun.' },
+          { nome: 'Bará', desc: 'O senhor do corpo e do movimento interno, força que desperta a ação e a vitalidade.' }
         ]
       }
     ]
@@ -456,6 +501,28 @@ const PYRAMID_LEVELS = [
         ]
       },
       {
+        id: 'omolu',
+        name: 'Omolu',
+        trono: 'Transformação',
+        greeting: 'Atotô',
+        colorName: 'Roxo Profundo & Obsidiana Violeta',
+        bgColor: '#581C87',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(168, 85, 247, 0.30) 0%, rgba(88, 28, 135, 0.25) 55%, transparent 85%), linear-gradient(135deg, #1E1035 0%, #4C1D95 52%, #6B21A8 100%)',
+        isLight: false,
+        svgType: 'omolu',
+        fundamento: 'Pai Omolu atua no polo cósmico da Geração e da Sustentação da Vida. Senhor da terra profunda e do mistério da morte e do renascimento, guarda o portal entre o plano físico e o espiritual.',
+        caracteristicas: 'Seriedade sagrada, rigor amoroso, proteção contra pestes espirituais, estabilidade telúrica e profundo respeito pelas leis da encarnação e desencarnação.',
+        atuacao: 'Protege o corpo físico e o perispírito, estabiliza a saúde energética, guarda os campos santos e sustenta a passagem digna das almas.',
+        elementos: 'Dia: Segunda-feira • Chakras: Básico (transmutação telúrica e sustentação) • Cor: Roxo / Preto e Branco • Vela: Roxa ou Preta e Branca • Ponto de força: Terra profunda e calunga • Ervas: Mamona, canela-de-velho, picão-preto, manjericão roxo',
+        mitologiaEgipcia: 'Osíris (Renascimento)',
+        mitologiaGrega: 'Hades',
+        qualidadesLabel: 'Principais Falanges',
+        qualidades: [
+          { nome: 'Da Calunga', desc: 'Guardião do portal entre o plano físico e o espiritual, assegura a passagem digna das almas.' },
+          { nome: 'Da Terra Profunda', desc: 'Sustenta a vitalidade do corpo físico e paralisa processos degenerativos energéticos.' }
+        ]
+      },
+      {
         id: 'eua',
         name: 'Euá (Yewá)',
         trono: 'Mistério e Visão',
@@ -478,25 +545,69 @@ const PYRAMID_LEVELS = [
         ]
       },
       {
-        id: 'omolu',
-        name: 'Omolu',
-        trono: 'Transformação',
-        greeting: 'Atotô',
-        colorName: 'Roxo Profundo & Obsidiana Violeta',
-        bgColor: '#581C87',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(168, 85, 247, 0.30) 0%, rgba(88, 28, 135, 0.25) 55%, transparent 85%), linear-gradient(135deg, #1E1035 0%, #4C1D95 52%, #6B21A8 100%)',
+        id: 'iku',
+        name: 'Iku',
+        trono: 'Recolhimento',
+        greeting: 'Ìbà Iku! (Respeito ao Mistério)',
+        colorName: 'Obsidiana, Cinza Chumbo & Prata Sombria',
+        bgColor: '#0F172A',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(148, 163, 184, 0.22) 0%, rgba(15, 23, 42, 0.35) 55%, transparent 85%), linear-gradient(135deg, #020617 0%, #0F172A 52%, #334155 100%)',
         isLight: false,
-        svgType: 'omolu',
-        fundamento: 'Pai Omolu atua no polo cósmico da Geração e da Sustentação da Vida. Senhor da terra profunda e do mistério da morte e do renascimento, guarda o portal entre o plano físico e o espiritual.',
-        caracteristicas: 'Seriedade sagrada, rigor amoroso, proteção contra pestes espirituais, estabilidade telúrica e profundo respeito pelas leis da encarnação e desencarnação.',
-        atuacao: 'Protege o corpo físico e o perispírito, estabiliza a saúde energética, guarda os campos santos e sustenta a passagem digna das almas.',
-        elementos: 'Dia: Segunda-feira • Chakras: Básico (transmutação telúrica e sustentação) • Cor: Roxo / Preto e Branco • Vela: Roxa ou Preta e Branca • Ponto de força: Terra profunda e calunga • Ervas: Mamona, canela-de-velho, picão-preto, manjericão roxo',
-        mitologiaEgipcia: 'Osíris (Renascimento)',
-        mitologiaGrega: 'Hades',
-        qualidadesLabel: 'Principais Falanges',
+        svgType: 'iku',
+        fundamento: 'Iku é a divindade primordial que representa a morte biológica, o encerramento inevitável dos ciclos materiais e a lei cósmica de recolhimento do sopro vital. Não é um espírito desencarnado nem uma força do mal, mas o próprio executor sereno e imparcial do retorno ao Orun.',
+        caracteristicas: 'Imparcialidade absoluta, silêncio profundo, rigor cósmico, ausência de vaidade ou apego, respeito supremo às leis do tempo e da finitude.',
+        atuacao: 'No campo espiritual, atua no encerramento digno de ciclos, na dissolução de apegos materiais que impedem a evolução e no recolhimento ordenado das almas quando chega a hora determinada por Olorum.',
+        elementos: 'Dia: Segunda-feira • Chakras: Estrela da Terra (dissolução) e Coronário (retorno à fonte) • Cor: Preto, Cinza e Branco • Vela: Branca ou Bicolor Preta e Branca (em ritos de respeito e afastamento) • Ponto de força: Calunga e silêncio da noite • Ervas: Cipreste, folhas secas, mamona, arruda',
+        mitologiaEgipcia: 'Anúbis (Passagem)',
+        mitologiaGrega: 'Tânatos',
+        qualidadesLabel: 'Principais Aspectos',
         qualidades: [
-          { nome: 'Da Calunga', desc: 'Guardião do portal entre o plano físico e o espiritual, assegura a passagem digna das almas.' },
-          { nome: 'Da Terra Profunda', desc: 'Sustenta a vitalidade do corpo físico e paralisa processos degenerativos energéticos.' }
+          { nome: 'Do Recolhimento', desc: 'Atua na separação serena entre o corpo físico e o sopro espiritual no fim da jornada.' },
+          { nome: 'Da Lei da Finitude', desc: 'Ensina o desapego, a humildade diante do tempo e o valor sagrado de cada ciclo vivido.' }
+        ]
+      },
+      {
+        id: 'orunmila',
+        name: 'Orunmilá / Ifá',
+        trono: 'Destino e Oráculo',
+        greeting: 'Eleripin! / Ibòrú, Ibòyè, Ibòsísẹ́!',
+        colorName: 'Verde Folha, Âmbar Dourado & Marfim',
+        bgColor: '#365314',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(250, 204, 21, 0.26) 0%, rgba(54, 83, 20, 0.34) 55%, transparent 85%), linear-gradient(135deg, #1A2E05 0%, #365314 52%, #A16207 100%)',
+        isLight: false,
+        svgType: 'orunmila',
+        fundamento: 'Orunmilá é a divindade primordial da sabedoria, do destino e da testemunha da criação (Eleripin). Presente no momento em que cada espírito escolhe o seu Ori antes de encarnar, revelou à humanidade o sistema oracular de Ifá como mapa de orientação e equilíbrio.',
+        caracteristicas: 'Lucidez superior, serenidade analítica, paciência, memória cósmica, ética rigorosa e capacidade de enxergar as causas e consequências de cada escolha.',
+        atuacao: 'Orienta o alinhamento do Ori (consciência e destino pessoal), dissolve confusões mentais, esclarece encruzilhadas de vida e ensina a corrigir rotas com sabedoria antes que o desequilíbrio se instale.',
+        elementos: 'Dia: Domingo / Quinta-feira • Chakras: Frontal (visão e discernimento) e Coronário (sabedoria) • Cor: Verde e Amarelo / Marrom • Vela: Branca, Verde ou Amarela • Ponto de força: Palmeiras (Ikin), altares de estudo e locais de silêncio • Ervas: Folha-da-costa, akokô, alecrim, alfazema',
+        mitologiaEgipcia: 'Thoth (Sabedoria Escrita e Oráculo)',
+        mitologiaGrega: 'Apolo (Oráculo de Delfos)',
+        qualidadesLabel: 'Principais Aspectos',
+        qualidades: [
+          { nome: 'Eleripin', desc: 'A testemunha da criação, que conhece o pacto original e o caminho de cada Ori.' },
+          { nome: 'Ifá (Oráculo)', desc: 'A sabedoria codificada nos Odùs para guiar decisões justas e restaurar a harmonia.' }
+        ]
+      },
+      {
+        id: 'onile',
+        name: 'Onilé',
+        trono: 'Sustentação da Terra',
+        greeting: 'Ìbà Onilé! / Mojubá Ilê!',
+        colorName: 'Terracota, Barro Escuro & Verde Musgo',
+        bgColor: '#431407',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(217, 119, 6, 0.24) 0%, rgba(67, 20, 7, 0.38) 55%, transparent 85%), linear-gradient(135deg, #1C0A05 0%, #431407 52%, #78350F 100%)',
+        isLight: false,
+        svgType: 'onile',
+        fundamento: 'Onilé é a divindade primordial da própria Terra seca e fecunda (Ilê), a dona do solo sobre o qual caminhamos, plantamos e construímos. Em contraponto ao movimento incessante de Exu Orixá, Onilé representa a firmeza imóvel, a acolhida telúrica e a base material de toda a existência.',
+        caracteristicas: 'Estabilidade absoluta, gravidade, silêncio acolhedor, generosidade que sustenta todos os seres sem distinção e respeito aos limites naturais.',
+        atuacao: 'Aterra energias dispersas, fortalece o vínculo com o corpo e com a realidade material, abençoa a moradia e o sustento e absorve excessos psíquicos e emocionais para o seio da terra.',
+        elementos: 'Dia: Segunda-feira / Quinta-feira • Chakras: Básico e Estrela da Terra (ancoragem total) • Cor: Terracota, Marrom e Preto • Vela: Marrom ou Branca • Ponto de força: Solo virgem, campos e terra seca • Ervas: Folha-da-costa, boldo, manjericão, erva-baleeira',
+        mitologiaEgipcia: 'Geb (A Terra)',
+        mitologiaGrega: 'Gaia (Terra Primordial)',
+        qualidadesLabel: 'Principais Aspectos',
+        qualidades: [
+          { nome: 'Aiyê / Ilê', desc: 'A própria superfície viva da Terra que acolhe, sustenta e recebe de volta toda forma material.' },
+          { nome: 'Da Ancoragem', desc: 'Atua na estabilização do campo energético, trazendo presença, equilíbrio e firmeza prática.' }
         ]
       }
     ]
@@ -647,7 +758,7 @@ const PYRAMID_LEVELS = [
         qualidades: [
           { nome: 'Da Calunga Grande', desc: 'Atuam em alto-mar espiritual descarregando miasmas e renovando o equilíbrio emocional.' },
           { nome: 'Seu Martim Pescador', desc: 'Orienta quem se sente perdido, trazendo direção, simplicidade e calma nas tempestades.' },
-          { nome: 'Seu Zé do Mar / Marujo João', desc: 'Lava cargas emocionais pesadas e fortalece a estabilidade interior.' },
+          { nome: 'Seu Zé do Mar / Marujo João', desc: 'Lava cargas emocionais pesadas e fortalece a estabilidade interior.' }
         ]
       },
       {
@@ -775,6 +886,34 @@ const PYRAMID_LEVELS = [
         ]
       }
     ]
+  },
+  {
+    id: 'nivel-5',
+    shortTitle: 'Advertência',
+    fullTitle: 'Espiritualidade Inferior',
+    description: 'Aviso sobre espíritos desencarnados (Eguns) que podem se passar por Orixás.',
+    entities: [
+      {
+        id: 'egum',
+        name: 'Egum',
+        trono: 'Não é Orixá',
+        greeting: 'Cuidado e Discernimento',
+        colorName: 'Vermelho Alerta, Cinza Fumaça & Preto',
+        bgColor: '#1C1917',
+        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(220, 38, 38, 0.22) 0%, rgba(28, 25, 23, 0.45) 55%, transparent 85%), linear-gradient(135deg, #09090B 0%, #1C1917 52%, #450A0A 100%)',
+        isLight: false,
+        isWarningCard: true,
+        svgType: 'egum',
+        fundamento: 'Egum não é um Orixá, nem uma divindade da natureza. Trata-se de um espírito desencarnado - frequentemente desorientado, preso a paixões materiais, mágoas ou desequilíbrios. Este card foi inserido em oposição direta aos Orixás Funfuns e à Mãe Divina exclusivamente como uma nota de advertência e proteção espiritual.',
+        caracteristicas: 'Em ambientes ou práticas sem fundamento, estudo e vigilância, Eguns e espíritos mistificadores podem se passar por Orixás, guias ou guardiões para obter atenção, alimento energético ou controle sobre o médium e os consulentes. Costumam incentivar vaidade, medo, divisão, dependência emocional ou atitudes contrárias à caridade.',
+        atuacao: 'A verdadeira atuação espiritual de um Orixá ou guia de luz sempre promove equilíbrio, lucidez, humildade e liberdade de consciência. Diante de qualquer manifestação que gere ameaça, ego inflamado, confusão mental ou promessas ilusórias, o recomendado é o recolhimento, a oração, o estudo sério e o afastamento da prática até que haja discernimento.',
+        elementos: '',
+        mitologiaEgipcia: '',
+        mitologiaGrega: '',
+        qualidadesLabel: '',
+        qualidades: []
+      }
+    ]
   }
 ];
 
@@ -807,24 +946,32 @@ function createSacredSVG(type) {
     `,
     'oxossi': `
       <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="2 5" class="svg-orbit-cw" opacity="0.6"/>
-      <path d="M56 144 C44 96, 96 44, 144 56" stroke-width="2.2" stroke-linecap="round"/>
-      <line x1="56" y1="144" x2="144" y2="56" stroke-width="1.1" opacity="0.65"/>
-      <line x1="48" y1="152" x2="152" y2="48" stroke-width="2.2" stroke-linecap="round" class="svg-pulse"/>
-      <polyline points="134,48 152,48 152,66" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M68 132 C58 94, 94 58, 132 68" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="68" y1="132" x2="132" y2="68" stroke-width="1.1" opacity="0.65"/>
+      <line x1="62" y1="138" x2="138" y2="62" stroke-width="2.2" stroke-linecap="round" class="svg-pulse"/>
+      <polyline points="122,62 138,62 138,78" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
     `,
     'xango': `
       <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="8 4" class="svg-orbit-cw" opacity="0.55"/>
-      <line x1="100" y1="34" x2="100" y2="168" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M100 58 C74 44, 52 52, 48 74 C52 96, 74 104, 100 90" stroke-width="2.2" stroke-linejoin="round" class="svg-pulse"/>
-      <path d="M100 58 C126 44, 148 52, 152 74 C148 96, 126 104, 100 90" stroke-width="2.2" stroke-linejoin="round" class="svg-pulse"/>
-      <polygon points="100,124 122,158 78,158" stroke-width="1.5" opacity="0.7"/>
+      <g class="svg-pulse">
+        <g transform="translate(100, 100) scale(0.84) translate(-100, -100)">
+          <line x1="100" y1="50" x2="100" y2="156" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="100" cy="159" r="3.5" fill="currentColor"/>
+          <path d="M100 62 C82 62, 66 54, 52 46 C44 64, 44 84, 52 102 C66 94, 82 86, 100 86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M100 62 C118 62, 134 54, 148 46 C156 64, 156 84, 148 102 C134 94, 118 86, 100 86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+      </g>
     `,
     'ogum': `
       <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="5 5" class="svg-orbit-cw" opacity="0.6"/>
-      <polygon points="100,28 110,126 100,136 90,126" stroke-width="2" stroke-linejoin="round" class="svg-pulse"/>
-      <line x1="68" y1="126" x2="132" y2="126" stroke-width="2.4" stroke-linecap="round"/>
-      <line x1="100" y1="136" x2="100" y2="168" stroke-width="2.4" stroke-linecap="round"/>
-      <circle cx="100" cy="171" r="4" fill="currentColor"/>
+      <g class="svg-pulse">
+        <g transform="translate(100, 100) scale(0.84) translate(-100, -100)">
+          <polygon points="100,28 110,126 100,136 90,126" stroke-width="2" stroke-linejoin="round"/>
+          <line x1="68" y1="126" x2="132" y2="126" stroke-width="2.4" stroke-linecap="round"/>
+          <line x1="100" y1="136" x2="100" y2="168" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="100" cy="171" r="4" fill="currentColor"/>
+        </g>
+      </g>
     `,
     'obaluae': `
       <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="3 4" class="svg-orbit-cw" opacity="0.65"/>
@@ -874,9 +1021,18 @@ function createSacredSVG(type) {
     `,
     'iansa': `
       <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="8 4" class="svg-orbit-cw" opacity="0.65"/>
-      <polyline points="112,34 78,98 110,98 84,166" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="svg-pulse"/>
-      <path d="M44 74 Q74 62 104 74" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
-      <path d="M96 130 Q126 118 156 130" stroke-width="1.5" stroke-linecap="round" opacity="0.7"/>
+      <g class="svg-pulse">
+        <g transform="translate(100, 100) scale(0.84) translate(-100, -100)">
+          <line x1="100" y1="98" x2="100" y2="158" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="100" cy="161" r="3.5" fill="currentColor"/>
+          <rect x="91" y="90" width="18" height="10" rx="3" stroke-width="2"/>
+          <path d="M100 90 C94 68, 72 52, 56 44" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M100 90 C97 64, 86 48, 78 36" stroke-width="2" stroke-linecap="round"/>
+          <path d="M100 90 V34" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M100 90 C103 64, 114 48, 122 36" stroke-width="2" stroke-linecap="round"/>
+          <path d="M100 90 C106 68, 128 52, 144 44" stroke-width="2.1" stroke-linecap="round"/>
+        </g>
+      </g>
     `,
     'nana': `
       <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="4 6" class="svg-orbit-cw" opacity="0.6"/>
@@ -891,7 +1047,7 @@ function createSacredSVG(type) {
       <line x1="100" y1="44" x2="100" y2="156" stroke-width="2"/>
       <line x1="66" y1="84" x2="134" y2="84" stroke-width="2"/>
     `,
-	'logun-ede': `
+    'logun-ede': `
       <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="4 4" class="svg-orbit-cw" opacity="0.6"/>
       <circle cx="100" cy="86" r="28" stroke-width="1.8" class="svg-pulse"/>
       <line x1="56" y1="130" x2="144" y2="42" stroke-width="2" stroke-linecap="round"/>
@@ -941,10 +1097,14 @@ function createSacredSVG(type) {
     `,
     'boiadeiros': `
       <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="6 4" class="svg-orbit-cw" opacity="0.6"/>
-      <g transform="rotate(-18 100 84)">
-        <ellipse cx="100" cy="84" rx="46" ry="26" stroke-width="2.2" class="svg-pulse"/>
+      <g class="svg-pulse">
+        <g transform="rotate(-18 100 84)">
+          <ellipse cx="100" cy="84" rx="46" ry="26" stroke-width="2.2"/>
+          <ellipse cx="100" cy="84" rx="38" ry="18" stroke-width="1" stroke-dasharray="4 4" opacity="0.55"/>
+        </g>
+        <circle cx="72" cy="103" r="5" stroke-width="1.8" fill="none"/>
+        <path d="M72 108 C64 134, 88 156, 126 150 C142 147, 148 136, 138 130" stroke-width="2.1" stroke-linecap="round"/>
       </g>
-      <path d="M74 104 C64 134, 92 156, 128 152" stroke-width="2" stroke-linecap="round"/>
     `,
     'baianos': `
       <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="4 4" class="svg-orbit-cw" opacity="0.6"/>
@@ -986,6 +1146,68 @@ function createSacredSVG(type) {
       <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="2 5" class="svg-orbit-cw" opacity="0.65"/>
       <polygon points="100,40 152,100 100,160 48,100" stroke-width="2" stroke-linejoin="round" class="svg-pulse"/>
       <path d="M84 86 L100 70 L116 86 M84 114 L100 130 L116 114" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    `,
+    'danko': `
+      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="6 4" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="100" r="52" stroke-width="1.5" opacity="0.8"/>
+      <line x1="100" y1="36" x2="100" y2="164" stroke-width="2.1" stroke-linecap="round"/>
+      <path d="M72 78 Q100 50 128 78" stroke-width="1.8" stroke-linecap="round" class="svg-pulse"/>
+      <path d="M72 128 Q100 112 128 128" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="100" cy="100" r="6" fill="currentColor"/>
+    `,
+    'exu-orixa': `
+      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="5 5" class="svg-orbit-cw" opacity="0.62"/>
+      <g class="svg-pulse">
+        <g transform="translate(100, 100) scale(0.86) translate(-100, -100)">
+          <line x1="100" y1="38" x2="100" y2="162" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="48" y1="100" x2="152" y2="100" stroke-width="2.2" stroke-linecap="round"/>
+          <polyline points="100,38 90,52 110,52 100,38" stroke-width="1.8" fill="currentColor"/>
+          <polyline points="100,162 90,148 110,148 100,162" stroke-width="1.8"/>
+          <circle cx="100" cy="100" r="16" stroke-width="2"/>
+          <circle cx="100" cy="100" r="4" fill="currentColor"/>
+        </g>
+      </g>
+    `,
+    'orunmila': `
+      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="4 4" class="svg-orbit-cw" opacity="0.62"/>
+      <g class="svg-pulse">
+        <g transform="translate(100, 100) scale(0.88) translate(-100, -100)">
+          <circle cx="100" cy="100" r="54" stroke-width="1.8"/>
+          <line x1="100" y1="46" x2="100" y2="154" stroke-width="1.6"/>
+          <line x1="46" y1="100" x2="154" y2="100" stroke-width="1.6"/>
+          <circle cx="76" cy="76" r="4" fill="currentColor"/>
+          <circle cx="124" cy="76" r="4" fill="currentColor"/>
+          <circle cx="76" cy="124" r="4" fill="currentColor"/>
+          <circle cx="124" cy="124" r="4" fill="currentColor"/>
+          <polygon points="100,68 132,100 100,132 68,100" stroke-width="1.7" stroke-linejoin="round"/>
+        </g>
+      </g>
+    `,
+    'onile': `
+      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="7 5" class="svg-orbit-cw" opacity="0.6"/>
+      <g class="svg-pulse">
+        <g transform="translate(100, 100) scale(0.88) translate(-100, -100)">
+          <rect x="54" y="54" width="92" height="92" stroke-width="2" stroke-linejoin="round"/>
+          <polygon points="100,146 140,74 60,74" stroke-width="1.8" stroke-linejoin="round"/>
+          <line x1="44" y1="114" x2="156" y2="114" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="100" cy="96" r="6" fill="currentColor"/>
+        </g>
+      </g>
+    `,
+    'iku': `
+      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="2 6" class="svg-orbit-cw" opacity="0.55"/>
+      <circle cx="100" cy="100" r="52" stroke-width="1.8" class="svg-pulse"/>
+      <line x1="60" y1="60" x2="140" y2="140" stroke-width="1.6" opacity="0.75"/>
+      <line x1="140" y1="60" x2="60" y2="140" stroke-width="1.6" opacity="0.75"/>
+      <circle cx="100" cy="100" r="14" stroke-width="1.6"/>
+    `,
+    'egum': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.45"/>
+      <g class="svg-pulse">
+        <polygon points="100,56 142,130 58,130" stroke-width="2.2" stroke-linejoin="round"/>
+        <line x1="100" y1="80" x2="100" y2="106" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="100" cy="118" r="3" fill="currentColor"/>
+      </g>
     `
   };
 
@@ -995,7 +1217,7 @@ function createSacredSVG(type) {
 const savedAmbient = localStorage.getItem('atman_ambient_enabled');
 const state = {
   activeLevelIndex: 0,
-  activeEntityIndexByLevel: [0, 0, 0, 0],
+  activeEntityIndexByLevel: [0, 0, 0, 0, 0],
   currentEntity: PYRAMID_LEVELS[0].entities[0],
   lastAppliedEntityId: null,
   ambientEnabled: savedAmbient !== null
@@ -1102,6 +1324,8 @@ function setupObservers() {
 
   verticalContainer.addEventListener('touchstart', (e) => {
     if (isAnyOverlayOpen()) return;
+    const card = e.target.closest('.entity-card');
+    if (card && card.scrollHeight > card.clientHeight) return; 
     if (e.touches.length !== 1) return;
     touchStartY = e.touches[0].clientY;
     touchStartX = e.touches[0].clientX;
@@ -1762,26 +1986,25 @@ function openEntityModal(entityOrId) {
     : '';
 
   const modalBody = document.getElementById('modal-body');
-  modalBody.innerHTML = `
-    <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm" style="border-color: var(--surface-border); background: var(--surface-hover);">
-      <span class="opacity-80 font-medium">Prefere ouvir?</span>
-      <button
-        id="btn-narrate-entity"
-        type="button"
-        aria-pressed="false"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-semibold cursor-pointer hover:opacity-85 active:scale-95 transition"
-        style="border-color: var(--surface-border); background: var(--surface-glass);"
-      >
-        <svg id="narrate-icon-play" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <polygon points="6 4 20 12 6 20 6 4" stroke-linejoin="round" />
-        </svg>
-        <svg id="narrate-icon-stop" class="w-3.5 h-3.5 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <rect x="6" y="6" width="12" height="12" rx="2" />
-        </svg>
-        <span id="narrate-btn-label">Ouvir texto</span>
-      </button>
+
+  const avisosBodyHtml = entity.isWarningCard
+    ? `
+    <div class="space-y-1.5">
+      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Nota de Esclarecimento</h3>
+      <p class="opacity-95">${entity.fundamento}</p>
     </div>
 
+    <div class="space-y-1.5">
+      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Alerta sobre Mistificação</h3>
+      <p class="opacity-95">${entity.caracteristicas}</p>
+    </div>
+
+    <div class="space-y-1.5">
+      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Discernimento e Postura</h3>
+      <p class="opacity-95">${entity.atuacao}</p>
+    </div>
+    `
+    : `
     <div class="space-y-1.5">
       <h3 class="text-xs uppercase tracking-widest font-bold opacity-70">Fundamento & Trono</h3>
       <p class="opacity-95">${entity.fundamento}</p>
@@ -1812,9 +2035,31 @@ function openEntityModal(entityOrId) {
         ${elementosHtml}
       </div>
     </div>
-	
-	${qualidadesHtml}
-	
+
+    ${qualidadesHtml}
+    `;
+
+  modalBody.innerHTML = `
+    <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm" style="border-color: var(--surface-border); background: var(--surface-hover);">
+      <span class="opacity-80 font-medium">Prefere ouvir?</span>
+      <button
+        id="btn-narrate-entity"
+        type="button"
+        aria-pressed="false"
+        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-semibold cursor-pointer hover:opacity-85 active:scale-95 transition"
+        style="border-color: var(--surface-border); background: var(--surface-glass);"
+      >
+        <svg id="narrate-icon-play" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polygon points="6 4 20 12 6 20 6 4" stroke-linejoin="round" />
+        </svg>
+        <svg id="narrate-icon-stop" class="w-3.5 h-3.5 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <rect x="6" y="6" width="12" height="12" rx="2" />
+        </svg>
+        <span id="narrate-btn-label">Ouvir texto</span>
+      </button>
+    </div>
+
+    ${avisosBodyHtml}
   `;
 
   const narrateBtn = document.getElementById('btn-narrate-entity');
@@ -1848,7 +2093,6 @@ function openEntityModal(entityOrId) {
       modalBody.scrollTop = 0;
     }
   });
-
 }
 
 function closeEntityModal() {
