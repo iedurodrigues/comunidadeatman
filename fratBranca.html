@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Fraternidade Branca</title>
+	
+	<meta name="theme-color" content="#F8FAFC" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+	<meta name="author" content="Comunidade Atman">
+    <meta name="description" content="Aprenda sobre a Fraternidade Branca">
+    <meta name="keywords" content="xamanismo, cura, autoconhecimento, comunidade atman, medicinas da floresta, psicanálise, fraternidade branca, espiritualidade, londrina, rolândia">
+
+    <meta property="og:title" content="Fraternidade Branca">
+    <meta property="og:description" content="Aprenda sobre a Fraternidade Branca">
+    <meta property="og:image" content="Resources/arqvIMG/LogoCirc.png">
+    <meta property="og:url" content="https://comunidadeatman.org/fraternidadebranca">
+    <meta property="og:type" content="website">
+
+    <link rel="icon" type="image/x-icon" href="Resources/arqvIMG/LogoCirc.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="Resources/arqvIMG/ico512.png">
+    <link rel="apple-touch-icon" href="Resources/arqvIMG/ico512.png">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+	<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="Resources/codStyle/stFraternidade.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com" />
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+
+<body class="theme-light antialiased selection:bg-slate-500/20">
+  <div id="bg-layer-a" class="bg-gradient-layer is-visible" aria-hidden="true"></div>
+  <div id="bg-layer-b" class="bg-gradient-layer" aria-hidden="true"></div>
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <a
+    href="index.html"
+    title="Voltar para a página inicial"
+    aria-label="Voltar para a página inicial"
+    style="top: calc(2.25rem + env(safe-area-inset-top, 0px));"
+    class="fixed left-4 sm:left-6 z-30 glass-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center shadow-sm cursor-pointer"
+  >
+    <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M3 10.5L12 3l9 7.5" stroke-linecap="round" stroke-linejoin="round" />
+      <path d="M5 9.5V19a1 1 0 001 1h12a1 1 0 001-1V9.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </a>
+
+  <div
+    style="top: calc(2.25rem + env(safe-area-inset-top, 0px));"
+    class="fixed right-4 sm:right-6 z-30 flex items-center gap-2 sm:gap-2.5"
+  >
+    <button
+      id="btn-toggle-ambient"
+      type="button"
+      aria-pressed="true"
+      title="Luzes e brilho de fundo: ativados"
+      aria-label="Alternar brilho e símbolos flutuantes no fundo"
+      class="glass-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center shadow-sm cursor-pointer shrink-0"
+    >
+      <svg id="ambient-toggle-icon" class="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0 transition-opacity duration-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+        <path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z" stroke-linejoin="round" />
+        <circle cx="18.5" cy="17.5" r="1.5" />
+        <circle cx="6" cy="17" r="1" />
+        <line id="ambient-off-slash" x1="4" y1="20" x2="20" y2="4" stroke-width="2" stroke-linecap="round" class="hidden" />
+      </svg>
+    </button>
+
+    <button
+      id="btn-open-search-header"
+      type="button"
+      title="Buscar característica"
+      aria-label="Abrir busca das Características"
+      class="glass-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center shadow-sm cursor-pointer shrink-0"
+    >
+      <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="7" />
+        <line x1="20" y1="20" x2="16.2" y2="16.2" stroke-linecap="round" />
+      </svg>
+    </button>
+  </div>
+
+  <div
+    id="search-overlay"
+    style="padding-top: calc(6rem + env(safe-area-inset-top, 0px));"
+    class="fixed inset-0 z-50 hidden items-start justify-center px-4 bg-black/50 backdrop-blur-md transition-opacity"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="search-dialog-title"
+  >
+    <div
+      id="search-box-container"
+      style="background: var(--modal-bg); border-color: var(--surface-border); color: var(--text-primary);"
+      class="w-full max-w-xl rounded-3xl border shadow-2xl overflow-hidden modal-panel-animate"
+    >
+      <div class="p-4 sm:p-5 border-b" style="border-color: var(--surface-border);">
+        <div class="flex items-center justify-between mb-2">
+          <span id="search-dialog-title" class="text-xs uppercase tracking-widest font-semibold opacity-70">
+            Busca na Pirâmide Sagrada
+          </span>
+          <button
+            id="btn-close-search"
+            type="button"
+            class="p-1.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition cursor-pointer"
+            aria-label="Fechar busca"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="relative flex items-center">
+          <svg class="w-5 h-5 absolute left-3.5 opacity-60 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="20" y1="20" x2="16.2" y2="16.2" stroke-linecap="round" />
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            autocomplete="off"
+            placeholder="Digite nome ou palavra-chave (ex: arcanjo, mestre, elohim...)"
+            style="border-color: var(--surface-border); color: var(--text-primary);"
+            class="w-full pl-11 pr-10 py-3 rounded-2xl bg-transparent border text-base focus:outline-none focus:ring-2"
+          />
+          <button
+            id="btn-clear-search"
+            type="button"
+            class="hidden absolute right-3 p-1 rounded-full opacity-70 hover:opacity-100 cursor-pointer"
+            aria-label="Limpar texto"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M15 9l-6 6M9 9l6 6" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+      <div id="search-results" class="max-h-80 overflow-y-auto modal-scroll divide-y" style="border-color: var(--surface-border);">
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="detail-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center detail-modal-overlay bg-black/55 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-entity-title"
+  >
+    <div
+      style="background: var(--modal-bg); border-color: var(--surface-border); color: var(--text-primary);"
+      class="w-full detail-modal-card rounded-3xl border shadow-2xl flex flex-col overflow-hidden modal-panel-animate"
+    >
+      <div class="px-5 py-4 sm:px-7 sm:py-5 border-b flex items-center justify-between gap-4" style="border-color: var(--surface-border);">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div id="modal-mini-svg" class="w-12 h-12 shrink-0 rounded-2xl flex items-center justify-center border" style="border-color: var(--surface-border);"></div>
+          <div class="min-w-0">
+            <p id="modal-level-badge" class="text-[11px] uppercase tracking-widest font-semibold opacity-70 truncate"></p>
+            <h2 id="modal-entity-title" class="font-display text-xl sm:text-2xl font-bold truncate"></h2>
+            <p id="modal-greeting" class="text-xs sm:text-sm italic opacity-85 truncate"></p>
+          </div>
+        </div>
+
+        <button
+          id="btn-close-modal"
+          type="button"
+          class="p-2.5 rounded-full border shrink-0 hover:opacity-80 transition cursor-pointer"
+          style="border-color: var(--surface-border);"
+          aria-label="Fechar leitura"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6L6 18M6 6l12 12" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="modal-body" class="p-5 sm:p-7 overflow-y-auto modal-scroll space-y-5 text-sm sm:text-base leading-relaxed">
+      </div>
+
+      <div class="px-5 py-3 sm:px-7 border-t flex items-center justify-center text-xs opacity-80" style="border-color: var(--surface-border);">
+        <span id="modal-color-label" class="flex items-center gap-2 font-medium"></span>
+      </div>
+    </div>
+  </div>
+
+  <button
+    id="nav-left"
+    type="button"
+    aria-label="Anterior neste nível"
+    class="fixed left-2.5 sm:left-5 top-1/2 -translate-y-1/2 z-20 glass-pill w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center shadow-md cursor-pointer"
+  >
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <button
+    id="nav-right"
+    type="button"
+    aria-label="Próximo neste nível"
+    class="fixed right-2.5 sm:right-5 top-1/2 -translate-y-1/2 z-20 glass-pill w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center shadow-md cursor-pointer"
+  >
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+      <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+  </button>
+
+  <nav
+    aria-label="Navegação Hierárquica em Pirâmide"
+    style="bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px)); background: var(--surface-glass); border: 1px solid var(--surface-border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--text-primary);"
+    class="fixed left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5 sm:gap-4 px-3.5 py-2 rounded-3xl shadow-lg max-w-[95vw]"
+  >
+    <button
+      id="nav-up"
+      type="button"
+      title="Subir nível na Pirâmide"
+      aria-label="Subir nível na Pirâmide"
+      class="p-2 rounded-full hover:opacity-75 transition cursor-pointer disabled:opacity-25 disabled:cursor-not-allowed"
+    >
+      <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M18 15l-6-6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <div id="pyramid-minimap" class="flex flex-col items-center gap-1 select-none" role="tablist" aria-label="Níveis da Pirâmide">
+    </div>
+
+    <div class="hidden md:flex flex-col text-left pr-1 min-w-[140px]">
+      <span id="minimap-level-name" class="text-[11px] font-semibold uppercase tracking-wider opacity-75 leading-tight"></span>
+      <span id="minimap-position" class="text-xs font-medium opacity-95 leading-tight"></span>
+    </div>
+
+    <button
+      id="nav-down"
+      type="button"
+      title="Descer nível na Pirâmide"
+      aria-label="Descer nível na Pirâmide"
+      class="p-2 rounded-full hover:opacity-75 transition cursor-pointer disabled:opacity-25 disabled:cursor-not-allowed"
+    >
+      <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
+  </nav>
+
+  <main id="pyramid-vertical" aria-label="Conteúdo da Pirâmide da Umbanda">
+  </main>
+
+<script src="Resources/codJava/appFraternidade.js" defer></script>
+
+</body>
+</html>
