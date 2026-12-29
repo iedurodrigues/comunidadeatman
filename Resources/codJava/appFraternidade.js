@@ -29,7 +29,7 @@ const PYRAMID_LEVELS = [
         bgGradient: 'radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.96) 0%, rgba(254, 249, 195, 0.34) 48%, transparent 82%), linear-gradient(135deg, #E0F2FE 0%, #FFFFFF 50%, #FCE7F3 100%)',
         isLight: true,
         svgType: 'chama-trina',
-        fundamento: 'No ápice da hierarquia da Grande Fraternidade Branca reside a Presença EU SOU (o Cristo Pessoal e a Centelha Divina individualizada em cada ser). Sua manifestação no coração humano ocorre através da Chama Trina — o equilíbrio perfeito entre o Poder Divino (Azul), a Sabedoria (Dourado) e o Amor Incondicional (Rosa).',
+        fundamento: 'No ápice da hierarquia da Grande Fraternidade Branca reside a Presença EU SOU (o Cristo Pessoal e a Centelha Divina individualizada em cada ser). Sua manifestação no coração humano ocorre através da Chama Trina - o equilíbrio perfeito entre o Poder Divino (Azul), a Sabedoria (Dourado) e o Amor Incondicional (Rosa).',
         caracteristicas: 'Representa a síntese absoluta de todos os Sete Raios antes de qualquer desdobramento vibracional. É a fonte de soberania espiritual, discernimento, amor universal e vontade divina que habita o centro silencioso da consciência.',
         atuacao: 'Irradia clareza, alinhamento interior e conexão direta com a Fonte Criadora. Quando equilibrada, a Chama Trina dissolve a ilusão de separação e guia cada escolha com retidão, compaixão e lucidez.',
         vibracoes: 'Dia: Todos os dias • Chakra: Cardíaco (Câmara Secreta do Coração) • Cor: Branco Cristalino (Síntese Azul, Dourado e Rosa) • Símbolo: Chama Trina e Círculo Infinito • Templo Etérico: O próprio coração humano em estado de presença',
