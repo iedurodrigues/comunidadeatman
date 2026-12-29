@@ -602,19 +602,25 @@ function navigateTo(levelIdx, entityIdx, openModalAfter = false) {
   const levelSection = verticalContainer.querySelector(`.pyramid-level[data-level-index="${clampedLevel}"]`);
   const track = levelSection ? levelSection.querySelector('.level-track') : null;
 
-  if (track) {
+    if (track) {
     const targetSlide = track.querySelector(`.entity-slide[data-entity-index="${clampedEntity}"]`);
     if (targetSlide) {
       clearTimeout(track._snapTimer);
-      track.style.scrollSnapType = 'none';
 
       if (openModalAfter) {
-        track.scrollTo({
-          left: targetSlide.offsetLeft,
-          behavior: 'auto'
+
+        track.style.scrollSnapType = 'none';
+        track.style.scrollBehavior = 'auto';
+        track.scrollLeft = targetSlide.offsetLeft;
+
+        requestAnimationFrame(() => {
+          track.scrollLeft = targetSlide.offsetLeft;
+          track.style.scrollBehavior = '';
+          track.style.scrollSnapType = '';
         });
-        track.style.scrollSnapType = '';
       } else {
+
+        track.style.scrollSnapType = 'none';
         track.scrollTo({
           left: targetSlide.offsetLeft,
           behavior: 'smooth'
