@@ -64,7 +64,7 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Liderança justa, determinação, lealdade, obediência à lei espiritual, discernimento e proteção contra influências dissonantes. Transmuta o medo, a indecisão, o autoritarismo e o apego ao controle pessoal.',
         atuacao: 'Fortalece o propósito de vida, corta laços energéticos nocivos através da Espada Flamejante, ampara momentos de crise com coragem e inspira decisões firmes baseadas na verdade.',
         vibracoes: 'Dia: Domingo • Chakra: Laríngeo (Poder da Palavra e da Vontade) • Cor: Azul Safira • Símbolo: Espada de Luz Azul e Escudo • Templo Etérico: Darjeeling (Índia) e Banff (Canadá)',
-        oracao: 'Amado Arcanjo Miguel e Bem-Amado Mestre El Morya, envolvei-me em vosso manto de Luz Azul Safira. Com a Espada Flamejante, cortai toda energia dissonante, medo ou ilusão ao meu redor. Que a Vontade Divina se manifeste com fé, coragem e retidão em todos os meus caminhos. Assim é.',
+        oracao: 'Em nome da Amada Presença Divina EU SOU em mim, invoco o Raio Azul do Poder e da Vontade de Deus. Amado Mestre El Morya e Arcanjo Miguel, envolvam-me em seu manto de luz azul safira. Cortem e libertem com a espada flamejante tudo o que não pertence à Luz. EU SOU a fé em ação, EU SOU a proteção invencível aqui e agora. Assim é, está feito!',
 		hierarquiaLabel: 'Hierarquia & Portadores do Raio Azul',
         hierarquia: [
           { nome: 'Elohim: Hércules e Amazônia', desc: 'Arquitetos cósmicos da força divina, da decisão e da determinação criadora.' },
@@ -87,7 +87,7 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Lucidez, paciência, compreensão profunda, foco nos estudos, serenidade analítica e abertura à verdade. Transmuta a ignorância, a vaidade intelectual, a confusão mental e o orgulho.',
         atuacao: 'Clareia decisões complexas, auxilia estudantes, pesquisadores e terapeutas, expande a percepção intuitiva e ajuda a transformar conhecimento em sabedoria prática.',
         vibracoes: 'Dia: Segunda-feira • Chakra: Coronário (Iluminação e Conexão Superior) • Cor: Amarelo Dourado • Símbolo: Lótus de Mil Pétalas e Chama Solar • Templo Etérico: Royal Teton (EUA)',
-        oracao: 'Amado Mestre Lanto e Arcanjo Jofiel, derramai a Chama Dourada da Sabedoria sobre minha mente e meu coração. Dissolvei toda confusão mental e iluminai minhas escolhas com discernimento, serenidade e compreensão verdadeira. Eu Sou a luz da Sabedoria Divina em ação. Assim é.',
+        oracao: 'EU SOU a constância na procura da perfeição. EU SOU a sabedoria que revela o poder e o amor do Pai. Amados Mestres Lanto e Kuthumi, e Arcanjo Jofiel, derramem a Chama Dourada da iluminação sobre a minha mente. EU SOU o discernimento perfeito, a clareza e a inteligência divina em ação na minha vida.',
 		hierarquiaLabel: 'Hierarquia & Portadores do Raio Dourado',
         hierarquia: [
           { nome: 'Elohim: Cassiopeia e Minerva', desc: 'Soberanos da percepção cósmica e da luz que dissolve as sombras da ignorância.' },
@@ -110,7 +110,7 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Ternura, diplomacia, empatia, perdão genuíno, apreço artístico e sensibilidade criadora. Transmuta a mágoa, o ciúme, o egoísmo, a carência afetiva e a intolerância.',
         atuacao: 'Harmoniza relacionamentos e ambientes familiares, cultiva o amor-próprio saudável, inspira a arte elevada e dissolve conflitos através da escuta e da compaixão.',
         vibracoes: 'Dia: Terça-feira • Chakra: Cardíaco (Centro do Amor Universal) • Cor: Rosa • Símbolo: Rosa Dourada e Estrela de Seis Pontas • Templo Etérico: Château de Liberté (França)',
-        oracao: 'Amada Mestra Rowena e Arcanjo Chamuel, preenchei o meu ser e os meus relacionamentos com a Chama Rosa do Amor Incondicional. Curai toda mágoa, ressentimento ou dureza, e despertai em mim a compaixão, a gratidão e a verdadeira harmonia fraterna. Assim é.',
+        oracao: 'Bem-amada Presença Divina EU SOU em mim, bem-amada Mestra Rowena e Arcanjo Samuel, acendam em meu coração a Chama Rosa do Amor Incondicional. Que o Amor Divino dissolva toda mágoa, julgamento e desarmonia. EU SOU o amor, a compaixão e a gratidão manifestados em cada pensamento, palavra e atitude.',
 		hierarquiaLabel: 'Hierarquia & Portadores do Raio Rosa',
         hierarquia: [
           { nome: 'Elohim: Órion e Angélica', desc: 'Guardiões do amor cósmico e da atração magnética que sustenta a harmonia entre os mundos.' },
@@ -133,7 +133,7 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Integridade, simplicidade, ordem, inspiração artística, elevação estética e clareza de intenções. Transmuta a estagnação, a desordem mental, o desânimo e a impureza emocional.',
         atuacao: 'Auxilia na purificação de hábitos e pensamentos, inspira arquitetos, músicos e criadores, traz disciplina leve para o cotidiano e prepara a consciência para saltos evolutivos.',
         vibracoes: 'Dia: Quarta-feira • Chakra: Básico (A Base da Ascensão da Luz) • Cor: Branco Cristal • Símbolo: Pirâmide de Luz e Lírio Branco • Templo Etérico: Luxor (Egito)',
-        oracao: 'Amado Mestre Serapis Bey e Arcanjo Gabriel, banhai minha alma na pureza da Chama Branca Cristalina. Elevai meus pensamentos, purificai meus hábitos e alinha-me com a beleza, a ordem e a disciplina luminosa da Ascensão. Assim é.',
+        oracao: 'Em nome da Presença EU SOU, invoco o Mestre Seraphis Bey, o Arcanjo Gabriel e os Elohim Astrea e Pureza. Derramem a Chama Branco-Cristal da Ascensão sobre todo o meu ser. Purifiquem meus corpos físico, mental e emocional, elevando a minha vibração ao padrão da perfeição divina. EU SOU a pureza e a luz da ressurreição.',
 		hierarquiaLabel: 'Hierarquia & Portadores do Raio Branco',
         hierarquia: [
           { nome: 'Elohim: Claire e Astréa', desc: 'Sustentam a pureza original do plano divino e o círculo cósmico que dissolve densidades.' },
@@ -156,7 +156,7 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Objetividade científica aliada à espiritualidade, rigor ético, poder de concentração, franqueza e capacidade curadora. Transmuta a ilusão, a desonestidade, a doença e a escassez.',
         atuacao: 'Apoia médicos, terapeutas e cientistas, ilumina diagnósticos e buscas pela verdade, equilibra a saúde energética e manifesta abundância com propósito.',
         vibracoes: 'Dia: Quinta-feira • Chakra: Frontal (Visão da Verdade e Consagração) • Cor: Verde Esmeralda • Símbolo: Caduceu de Luz e Esmeralda • Templo Etérico: Ilha de Creta (Grécia)',
-        oracao: 'Amado Mestre Hilarion e Arcanjo Rafael, irradiai a Chama Verde Esmeralda da Cura e da Verdade sobre todo o meu ser. Restaurai o equilíbrio perfeito em minha saúde física, mental e emocional, e guiai meus passos pela luz da verdade. Assim é.',
+        oracao: 'Amada Presença EU SOU, invoco a Chama Verde da Cura e da Verdade. Amado Mestre Hilarion e Arcanjo Rafael, envolvam cada célula, órgão e átomo do meu corpo físico com a luz verde-esmeralda. Que toda doença, dor ou ilusão seja dissolvida agora. EU SOU a saúde perfeita, a verdade e o equilíbrio divino.',
 		hierarquiaLabel: 'Hierarquia & Portadores do Raio Verde',
         hierarquia: [
           { nome: 'Elohim: Vista (Ciclope) e Cristal', desc: 'Soberanos da visão concentrada, da música das esferas e da verdade imaculada.' },
@@ -179,7 +179,7 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Altruísmo, serenidade em meio ao caos, empatia prática, doação silenciosa e equilíbrio emocional. Transmuta a ansiedade, a agitação, o fanatismo religioso e o ressentimento.',
         atuacao: 'Traz calma para situações de conflito, apoia trabalhadores sociais e cuidadores, dissolve tensões nervosas e ancora a paz verdadeira no cotidiano.',
         vibracoes: 'Dia: Sexta-feira • Chakra: Plexo Solar (Paz Emocional e Serviço) • Cor: Rubi com Dourado • Símbolo: Pomba da Paz e Cálice Dourado • Templo Etérico: Monte das Oliveiras / Arábia',
-        oracao: 'Amada Mestra Nada e Arcanjo Uriel, ancorai em meu coração a Paz da Chama Rubi-Dourada. Acalmai toda inquietação e ansiedade, e fortalecei em mim o espírito de humildade, gratidão e serviço amoroso ao próximo. Assim é.',
+        oracao: 'Em nome do EU SOU O QUE EU SOU, invoco a Chama Rubi-Dourada da Paz e da Devoção. Amada Mestra Nada, Mestre Jesus e Arcanjo Uriel, preencham meu ser e meu lar com a serenidade suprema. Que eu seja um instrumento da paz, do perdão e do serviço desinteressado à humanidade.',
 		hierarquiaLabel: 'Hierarquia & Portadores do Raio Rubi-Dourado',
         hierarquia: [
           { nome: 'Elohim: Tranquilino e Pacífica', desc: 'Irradiam a serenidade cósmica que acalma tempestades emocionais e mentais.' },
@@ -202,7 +202,7 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Renovação, elegância espiritual, desapego, senso de justiça restauradora, capacidade de perdoar e diplomacia. Transmuta ressentimentos antigos, culpa, rigidez e padrões repetitivos.',
         atuacao: 'Limpa memórias emocionais dolorosas, acelera a liberação de carmas pesados, renova ambientes carregados e abre caminho para a liberdade de consciência.',
         vibracoes: 'Dia: Sábado • Chakra: Sacro / Esplênico (Transmutação e Renovação) • Cor: Violeta Ametista • Símbolo: Cruz de Malta Violeta e Chama Transmutadora • Templo Etérico: Caverna dos Símbolos (EUA) e Transilvânia',
-        oracao: 'Amado Mestre Saint Germain e Arcanjo Zadkiel, invocamos o Fogo Violeta da Transmutação sobre minha vida e meus caminhos. Dissolvei todos os registros de dor, culpa e carma denso, transformando-os em pura luz, perdão e liberdade espiritual. Assim é.',
+        oracao: 'EU SOU um ser de Fogo Violeta, EU SOU a pureza que Deus deseja. Amado Mestre Saint Germain e Arcanjo Ezequiel, envolvam-me num pilar de Chama Violeta transmutadora. Consumam e dissolvam toda energia mal qualificada, carma negativo e limitação do passado, presente e futuro, transformando tudo em luz e liberdade.',
 		hierarquiaLabel: 'Hierarquia & Portadores do Raio Violeta',
         hierarquia: [
           { nome: 'Elohim: Arcturus e Vitória', desc: 'Arquitetos do ritmo cósmico, da inovação e da liberdade evolutiva.' },
