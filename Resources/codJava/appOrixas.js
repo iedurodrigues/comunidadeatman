@@ -1400,15 +1400,24 @@ function navigateTo(levelIdx, entityIdx, openModalAfter = false) {
   if (track) {
     const targetSlide = track.querySelector(`.entity-slide[data-entity-index="${clampedEntity}"]`);
     if (targetSlide) {
-      track.style.scrollSnapType = 'none';
-      track.scrollTo({
-        left: targetSlide.offsetLeft,
-        behavior: 'smooth'
-      });
       clearTimeout(track._snapTimer);
-      track._snapTimer = setTimeout(() => {
+      track.style.scrollSnapType = 'none';
+
+      if (openModalAfter) {
+        track.scrollTo({
+          left: targetSlide.offsetLeft,
+          behavior: 'auto'
+        });
         track.style.scrollSnapType = '';
-      }, 450);
+      } else {
+        track.scrollTo({
+          left: targetSlide.offsetLeft,
+          behavior: 'smooth'
+        });
+        track._snapTimer = setTimeout(() => {
+          track.style.scrollSnapType = '';
+        }, 450);
+      }
     }
   }
 
@@ -1416,7 +1425,7 @@ function navigateTo(levelIdx, entityIdx, openModalAfter = false) {
 
   if (openModalAfter) {
     const entity = PYRAMID_LEVELS[clampedLevel].entities[clampedEntity];
-    setTimeout(() => openEntityModal(entity), 280);
+    setTimeout(() => openEntityModal(entity), 120);
   }
 }
 
