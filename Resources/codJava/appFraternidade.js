@@ -33,6 +33,7 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Representa a síntese absoluta de todos os Sete Raios antes de qualquer desdobramento vibracional. É a fonte de soberania espiritual, discernimento, amor universal e vontade divina que habita o centro silencioso da consciência.',
         atuacao: 'Irradia clareza, alinhamento interior e conexão direta com a Fonte Criadora. Quando equilibrada, a Chama Trina dissolve a ilusão de separação e guia cada escolha com retidão, compaixão e lucidez.',
         vibracoes: 'Dia: Todos os dias • Chakra: Cardíaco (Câmara Secreta do Coração) • Cor: Branco Cristalino (Síntese Azul, Dourado e Rosa) • Símbolo: Chama Trina e Círculo Infinito • Templo Etérico: O próprio coração humano em estado de presença',
+		oracao: 'Amada Presença EU SOU, eu vos reverencio em meu coração. Selai minha mente, minhas emoções e meu corpo na Luz da Chama Trina. Que o Poder Azul, a Sabedoria Dourada e o Amor Rosa atuem em perfeito equilíbrio através de mim, agora e sempre. Assim é.',
         hierarquiaLabel: 'Hierarquia & Aspectos da Unidade',
         hierarquia: [
           { nome: 'Alfa e Ômega (O Todo)', desc: 'A polaridade cósmica primordial de onde emanam todos os raios e hierarquias de luz.' },
@@ -63,7 +64,8 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Liderança justa, determinação, lealdade, obediência à lei espiritual, discernimento e proteção contra influências dissonantes. Transmuta o medo, a indecisão, o autoritarismo e o apego ao controle pessoal.',
         atuacao: 'Fortalece o propósito de vida, corta laços energéticos nocivos através da Espada Flamejante, ampara momentos de crise com coragem e inspira decisões firmes baseadas na verdade.',
         vibracoes: 'Dia: Domingo • Chakra: Laríngeo (Poder da Palavra e da Vontade) • Cor: Azul Safira • Símbolo: Espada de Luz Azul e Escudo • Templo Etérico: Darjeeling (Índia) e Banff (Canadá)',
-        hierarquiaLabel: 'Hierarquia & Portadores do Raio Azul',
+        oracao: 'Amado Arcanjo Miguel e Bem-Amado Mestre El Morya, envolvei-me em vosso manto de Luz Azul Safira. Com a Espada Flamejante, cortai toda energia dissonante, medo ou ilusão ao meu redor. Que a Vontade Divina se manifeste com fé, coragem e retidão em todos os meus caminhos. Assim é.',
+		hierarquiaLabel: 'Hierarquia & Portadores do Raio Azul',
         hierarquia: [
           { nome: 'Elohim: Hércules e Amazônia', desc: 'Arquitetos cósmicos da força divina, da decisão e da determinação criadora.' },
           { nome: 'Arcanjo e Arquia: Miguel e Fé', desc: 'Defensores da luz, senhores da Espada Flamejante que secciona ilusões e protege os caminhos.' },
@@ -85,7 +87,8 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Lucidez, paciência, compreensão profunda, foco nos estudos, serenidade analítica e abertura à verdade. Transmuta a ignorância, a vaidade intelectual, a confusão mental e o orgulho.',
         atuacao: 'Clareia decisões complexas, auxilia estudantes, pesquisadores e terapeutas, expande a percepção intuitiva e ajuda a transformar conhecimento em sabedoria prática.',
         vibracoes: 'Dia: Segunda-feira • Chakra: Coronário (Iluminação e Conexão Superior) • Cor: Amarelo Dourado • Símbolo: Lótus de Mil Pétalas e Chama Solar • Templo Etérico: Royal Teton (EUA)',
-        hierarquiaLabel: 'Hierarquia & Portadores do Raio Dourado',
+        oracao: 'Amado Mestre Lanto e Arcanjo Jofiel, derramai a Chama Dourada da Sabedoria sobre minha mente e meu coração. Dissolvei toda confusão mental e iluminai minhas escolhas com discernimento, serenidade e compreensão verdadeira. Eu Sou a luz da Sabedoria Divina em ação. Assim é.',
+		hierarquiaLabel: 'Hierarquia & Portadores do Raio Dourado',
         hierarquia: [
           { nome: 'Elohim: Cassiopeia e Minerva', desc: 'Soberanos da percepção cósmica e da luz que dissolve as sombras da ignorância.' },
           { nome: 'Arcanjo e Arquia: Jofiel e Constância', desc: 'Irradiam iluminação, clareza de pensamento e perseverança na busca da verdade.' },
@@ -96,7 +99,7 @@ const PYRAMID_LEVELS = [
       {
         id: 'raio-rosa',
         name: '3º Raio • Rosa',
-        trono: 'Amor Incondicional & Compaixão',
+        trono: 'Amor & Compaixão',
         greeting: 'Eu Sou o Amor Divino em plena manifestação.',
         colorName: 'Rosa Quartzo & Dourado Rosé',
         bgColor: '#BE185D',
@@ -107,7 +110,8 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Ternura, diplomacia, empatia, perdão genuíno, apreço artístico e sensibilidade criadora. Transmuta a mágoa, o ciúme, o egoísmo, a carência afetiva e a intolerância.',
         atuacao: 'Harmoniza relacionamentos e ambientes familiares, cultiva o amor-próprio saudável, inspira a arte elevada e dissolve conflitos através da escuta e da compaixão.',
         vibracoes: 'Dia: Terça-feira • Chakra: Cardíaco (Centro do Amor Universal) • Cor: Rosa • Símbolo: Rosa Dourada e Estrela de Seis Pontas • Templo Etérico: Château de Liberté (França)',
-        hierarquiaLabel: 'Hierarquia & Portadores do Raio Rosa',
+        oracao: 'Amada Mestra Rowena e Arcanjo Chamuel, preenchei o meu ser e os meus relacionamentos com a Chama Rosa do Amor Incondicional. Curai toda mágoa, ressentimento ou dureza, e despertai em mim a compaixão, a gratidão e a verdadeira harmonia fraterna. Assim é.',
+		hierarquiaLabel: 'Hierarquia & Portadores do Raio Rosa',
         hierarquia: [
           { nome: 'Elohim: Órion e Angélica', desc: 'Guardiões do amor cósmico e da atração magnética que sustenta a harmonia entre os mundos.' },
           { nome: 'Arcanjo e Arquia: Chamuel e Caridade', desc: 'Mensageiros do conforto afetivo, da gratidão e da restauração dos vínculos de paz.' },
@@ -118,7 +122,7 @@ const PYRAMID_LEVELS = [
       {
         id: 'raio-branco',
         name: '4º Raio • Branco',
-        trono: 'Pureza, Arte & Ascensão',
+        trono: 'Arte & Ascensão',
         greeting: 'Eu Sou a Pureza e a Luz da Ressurreição.',
         colorName: 'Branco Cristalino & Prata Luminescente',
         bgColor: '#E2E8F0',
@@ -129,7 +133,8 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Integridade, simplicidade, ordem, inspiração artística, elevação estética e clareza de intenções. Transmuta a estagnação, a desordem mental, o desânimo e a impureza emocional.',
         atuacao: 'Auxilia na purificação de hábitos e pensamentos, inspira arquitetos, músicos e criadores, traz disciplina leve para o cotidiano e prepara a consciência para saltos evolutivos.',
         vibracoes: 'Dia: Quarta-feira • Chakra: Básico (A Base da Ascensão da Luz) • Cor: Branco Cristal • Símbolo: Pirâmide de Luz e Lírio Branco • Templo Etérico: Luxor (Egito)',
-        hierarquiaLabel: 'Hierarquia & Portadores do Raio Branco',
+        oracao: 'Amado Mestre Serapis Bey e Arcanjo Gabriel, banhai minha alma na pureza da Chama Branca Cristalina. Elevai meus pensamentos, purificai meus hábitos e alinha-me com a beleza, a ordem e a disciplina luminosa da Ascensão. Assim é.',
+		hierarquiaLabel: 'Hierarquia & Portadores do Raio Branco',
         hierarquia: [
           { nome: 'Elohim: Claire e Astréa', desc: 'Sustentam a pureza original do plano divino e o círculo cósmico que dissolve densidades.' },
           { nome: 'Arcanjo e Arquia: Gabriel e Esperança', desc: 'Anunciadores da renovação, da disciplina sagrada e da clareza do propósito da alma.' },
@@ -151,7 +156,8 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Objetividade científica aliada à espiritualidade, rigor ético, poder de concentração, franqueza e capacidade curadora. Transmuta a ilusão, a desonestidade, a doença e a escassez.',
         atuacao: 'Apoia médicos, terapeutas e cientistas, ilumina diagnósticos e buscas pela verdade, equilibra a saúde energética e manifesta abundância com propósito.',
         vibracoes: 'Dia: Quinta-feira • Chakra: Frontal (Visão da Verdade e Consagração) • Cor: Verde Esmeralda • Símbolo: Caduceu de Luz e Esmeralda • Templo Etérico: Ilha de Creta (Grécia)',
-        hierarquiaLabel: 'Hierarquia & Portadores do Raio Verde',
+        oracao: 'Amado Mestre Hilarion e Arcanjo Rafael, irradiai a Chama Verde Esmeralda da Cura e da Verdade sobre todo o meu ser. Restaurai o equilíbrio perfeito em minha saúde física, mental e emocional, e guiai meus passos pela luz da verdade. Assim é.',
+		hierarquiaLabel: 'Hierarquia & Portadores do Raio Verde',
         hierarquia: [
           { nome: 'Elohim: Vista (Ciclope) e Cristal', desc: 'Soberanos da visão concentrada, da música das esferas e da verdade imaculada.' },
           { nome: 'Arcanjo e Arquia: Rafael e Mãe Maria', desc: 'Grandes sustentadores da cura física e emocional, da consagração e do amparo maternal.' },
@@ -173,7 +179,8 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Altruísmo, serenidade em meio ao caos, empatia prática, doação silenciosa e equilíbrio emocional. Transmuta a ansiedade, a agitação, o fanatismo religioso e o ressentimento.',
         atuacao: 'Traz calma para situações de conflito, apoia trabalhadores sociais e cuidadores, dissolve tensões nervosas e ancora a paz verdadeira no cotidiano.',
         vibracoes: 'Dia: Sexta-feira • Chakra: Plexo Solar (Paz Emocional e Serviço) • Cor: Rubi com Dourado • Símbolo: Pomba da Paz e Cálice Dourado • Templo Etérico: Monte das Oliveiras / Arábia',
-        hierarquiaLabel: 'Hierarquia & Portadores do Raio Rubi-Dourado',
+        oracao: 'Amada Mestra Nada e Arcanjo Uriel, ancorai em meu coração a Paz da Chama Rubi-Dourada. Acalmai toda inquietação e ansiedade, e fortalecei em mim o espírito de humildade, gratidão e serviço amoroso ao próximo. Assim é.',
+		hierarquiaLabel: 'Hierarquia & Portadores do Raio Rubi-Dourado',
         hierarquia: [
           { nome: 'Elohim: Tranquilino e Pacífica', desc: 'Irradiam a serenidade cósmica que acalma tempestades emocionais e mentais.' },
           { nome: 'Arcanjo e Arquia: Uriel e Aurora', desc: 'Guardiões da paz, do serviço fraterno e do amparo espiritual nas horas difíceis.' },
@@ -184,7 +191,7 @@ const PYRAMID_LEVELS = [
       {
         id: 'raio-violeta',
         name: '7º Raio • Violeta',
-        trono: 'Transmutação, Liberdade & Perdão',
+        trono: 'Transmutação & Perdão',
         greeting: 'Eu Sou um ser de Fogo Violeta, Eu Sou a pureza que Deus deseja.',
         colorName: 'Violeta Ametista & Lavanda Real',
         bgColor: '#6D28D9',
@@ -195,7 +202,8 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Renovação, elegância espiritual, desapego, senso de justiça restauradora, capacidade de perdoar e diplomacia. Transmuta ressentimentos antigos, culpa, rigidez e padrões repetitivos.',
         atuacao: 'Limpa memórias emocionais dolorosas, acelera a liberação de carmas pesados, renova ambientes carregados e abre caminho para a liberdade de consciência.',
         vibracoes: 'Dia: Sábado • Chakra: Sacro / Esplênico (Transmutação e Renovação) • Cor: Violeta Ametista • Símbolo: Cruz de Malta Violeta e Chama Transmutadora • Templo Etérico: Caverna dos Símbolos (EUA) e Transilvânia',
-        hierarquiaLabel: 'Hierarquia & Portadores do Raio Violeta',
+        oracao: 'Amado Mestre Saint Germain e Arcanjo Zadkiel, invocamos o Fogo Violeta da Transmutação sobre minha vida e meus caminhos. Dissolvei todos os registros de dor, culpa e carma denso, transformando-os em pura luz, perdão e liberdade espiritual. Assim é.',
+		hierarquiaLabel: 'Hierarquia & Portadores do Raio Violeta',
         hierarquia: [
           { nome: 'Elohim: Arcturus e Vitória', desc: 'Arquitetos do ritmo cósmico, da inovação e da liberdade evolutiva.' },
           { nome: 'Arcanjo e Arquia: Zadkiel e Ametista', desc: 'Senhores da invocação do Fogo Violeta, da misericórdia e do perdão liberador.' },
@@ -225,7 +233,8 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Compaixão planetária, paciência milenar, firmeza inabalável, visão panorâmica da evolução e sacrifício amoroso pelo despertar da humanidade.',
         atuacao: 'Inspira os grandes ciclos de renovação coletiva, sustenta os conselhos de luz da Terra e coordena a atuação integrada dos Sete Raios.',
         vibracoes: 'Dia: Todos os ciclos sagrados • Chakra: Estrela da Alma • Cor: Dourado e Branco Estelar • Símbolo: Sol Alado e Chama de Shambala • Templo Etérico: Shambala (Deserto de Gobi)',
-        hierarquiaLabel: 'Conselho & Sustentadores',
+        oracao: 'Grande Ancião dos Dias, Sanat Kumara, sustentai a Chama da Vida na Terra e em meu coração. Que a luz de Shambala inspire sabedoria, coragem e amor em toda a humanidade neste ciclo de renovação. Assim é.',
+		hierarquiaLabel: 'Conselho & Sustentadores',
         hierarquia: [
           { nome: 'Sanat Kumara', desc: 'Regente primordial da Hierarquia Espiritual da Terra e guardião da Chama de Shambala.' },
           { nome: 'Senhor Gautama (Buda)', desc: 'Atual Senhor do Mundo, irradiando o equilíbrio sereno do Caminho do Meio.' },
@@ -236,7 +245,7 @@ const PYRAMID_LEVELS = [
       {
         id: 'senhores-carma',
         name: 'Conselho Cármico',
-        trono: 'Justiça & Misericórdia',
+        trono: 'Misericórdia',
         greeting: 'Que toda ação encontre equilíbrio, aprendizado e luz.',
         colorName: 'Púrpura Profundo & Prata',
         bgColor: '#3B0764',
@@ -247,7 +256,8 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Imparcialidade amorosa, lucidez cósmica, memória dos ciclos da alma e equidade absoluta entre rigor e compaixão.',
         atuacao: 'Avalia os pedidos de dispensação espiritual, auxilia almas no planejamento de suas encarnações e harmoniza o saldo energético coletivo.',
         vibracoes: 'Dia: Solstícios e ciclos anuais • Chakra: Frontal e Coronário • Cor: Púrpura, Dourado e Branco • Símbolo: Balança de Luz e Roda do Tempo • Templo Etérico: Royal Teton',
-        hierarquiaLabel: 'Principais Representantes',
+        oracao: 'Amado Conselho Cármico, peço humildemente sabedoria e misericórdia para aprender com cada experiência da minha jornada. Que toda dívida ou desequilíbrio seja transmutado em consciência, paz e serviço ao bem comum. Assim é.',
+		hierarquiaLabel: 'Principais Representantes',
         hierarquia: [
           { nome: 'Pórtia (Deusa da Justiça)', desc: 'Sustenta a balança entre a lei cósmica e a oportunidade de redenção.' },
           { nome: 'Kwan Yin (Deusa da Misericórdia)', desc: 'Irradia a compaixão infinita que suaviza o rigor da lei.' },
@@ -278,7 +288,8 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Costuma se manifestar através de promessas grandiosas, títulos autoimpostos, exclusividade espiritual, medo, dependência de gurus ou desprezo pela vida simples e prática.',
         atuacao: 'A verdadeira atuação dos Mestres e dos Raios sempre promove simplicidade, responsabilidade pessoal, paz, senso crítico e liberdade de consciência. Diante de qualquer ensinamento que gere vaidade, medo ou isolamento, o caminho seguro é o recolhimento, o estudo sério e o retorno à humildade.',
         vibracoes: '',
-        hierarquiaLabel: '',
+        oracao: '',
+		hierarquiaLabel: '',
         hierarquia: []
       }
     ]
@@ -331,10 +342,12 @@ function createSacredSVG(type) {
     'raio-branco': `
       <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="6 4" class="svg-orbit-cw" opacity="0.6"/>
       <g class="svg-pulse">
-        <polygon points="100,36 156,144 44,144" stroke-width="2.1" stroke-linejoin="round"/>
-        <line x1="100" y1="36" x2="100" y2="144" stroke-width="1.4" opacity="0.7"/>
-        <circle cx="100" cy="108" r="14" stroke-width="1.8"/>
-        <circle cx="100" cy="108" r="3.5" fill="currentColor"/>
+        <g transform="translate(100 100) scale(0.82) translate(-100 -100)">
+          <polygon points="100,36 156,144 44,144" stroke-width="2.1" stroke-linejoin="round"/>
+          <line x1="100" y1="36" x2="100" y2="144" stroke-width="1.4" opacity="0.7"/>
+          <circle cx="100" cy="108" r="14" stroke-width="1.8"/>
+          <circle cx="100" cy="108" r="3.5" fill="currentColor"/>
+        </g>
       </g>
     `,
     'raio-verde': `
@@ -374,13 +387,19 @@ function createSacredSVG(type) {
       </g>
     `,
     'carma': `
-      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="6 4" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="100" r="82" stroke-width="1.2" stroke-dasharray="6 4" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="100" r="64" stroke-width="0.9" stroke-dasharray="2 6" class="svg-orbit-ccw" opacity="0.5"/>
       <g class="svg-pulse">
-        <line x1="100" y1="42" x2="100" y2="158" stroke-width="2.2" stroke-linecap="round"/>
-        <line x1="52" y1="74" x2="148" y2="74" stroke-width="2.2" stroke-linecap="round"/>
-        <path d="M52 74 L38 112 H66 Z" stroke-width="1.8" stroke-linejoin="round"/>
-        <path d="M148 74 L134 112 H162 Z" stroke-width="1.8" stroke-linejoin="round"/>
-        <line x1="74" y1="158" x2="126" y2="158" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="100" y1="36" x2="100" y2="154" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="100" cy="40" r="5" stroke-width="1.6"/>
+        <path d="M72 154 H128 L118 144 H82 Z" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M44 74 Q72 64 100 72 Q128 64 156 74" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="100" cy="72" r="7" stroke-width="1.8"/>
+        <circle cx="100" cy="72" r="2.5" fill="currentColor"/>
+        <path d="M44 74 L30 112 M44 74 L58 112" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+        <path d="M26 112 Q44 126 62 112 Z" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M156 74 L142 112 M156 74 L170 112" stroke-width="1.4" stroke-linecap="round" opacity="0.85"/>
+        <path d="M138 112 Q156 126 174 112 Z" stroke-width="1.8" stroke-linejoin="round"/>
       </g>
     `,
     'alerta': `
@@ -969,6 +988,10 @@ function startNarration(entity) {
     speechParts.push(`${labelHierarquia}: ${listaFalada}.`);
   }
 
+  if (entity.oracao) {
+    speechParts.push(`Oração e Decreto: ${stripHtmlCodes(entity.oracao)}.`);
+  }
+  
   const utterance = new SpeechSynthesisUtterance(speechParts.join(' '));
   currentUtterance = utterance;
   utterance.lang = 'pt-BR';
@@ -1089,9 +1112,22 @@ function openEntityModal(entityOrId) {
     ? 'rgba(23, 23, 23, 0.14)'
     : 'rgba(255, 255, 255, 0.20)';
 
+  const bgOracao = entity.isLight
+    ? 'rgba(23, 23, 23, 0.14)'
+    : 'rgba(255, 255, 255, 0.20)';
+
+  const oracaoHtml = entity.oracao
+    ? `
+    <div class="p-4 rounded-2xl border space-y-2" style="border-color: var(--surface-border); background: ${bgOracao};">
+      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Oração / Decreto</h3>
+      <p class="text-xs sm:text-sm italic opacity-95 leading-relaxed">“${entity.oracao}”</p>
+    </div>
+    `
+    : '';
+	
   const hierarquiaHtml = Array.isArray(entity.hierarquia) && entity.hierarquia.length > 0
     ? `
-    <div class="p-4 rounded-2xl border space-y-2" style="border-color: var(--surface-border); background: ${bgHierarquia};">
+    <div class="p-4 rounded-2xl border space-y-2" style="border-color: var(--surface-border); background: var(--surface-hover);">
       <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">${entity.hierarquiaLabel || 'Hierarquia & Portadores do Raio'}</h3>
       <div class="space-y-1.5">
         ${entity.hierarquia.map((q) => `<p class="text-xs sm:text-sm opacity-95 leading-relaxed">• <strong>${q.nome}:</strong> ${q.desc}</p>`).join('')}
@@ -1137,6 +1173,7 @@ function openEntityModal(entityOrId) {
 
     ${vibracoesHtml}
     ${hierarquiaHtml}
+    ${oracaoHtml}
     `;
 
   modalBody.innerHTML = `
