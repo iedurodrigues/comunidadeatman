@@ -132,7 +132,7 @@ html, body {
 }
 
 .entity-card {
-  width: 100%;
+  width: min(calc(100vw - 2rem), 26rem);
   max-width: 26rem;
   height: auto;
   max-height: calc(100dvh - 12rem);
@@ -141,14 +141,23 @@ html, body {
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
   scrollbar-width: thin;
-  scrollbar-color: rgba(128, 128, 128, 0.35) transparent;
-  background: var(--surface-glass);
-  border: 1px solid var(--surface-border);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 42, 0.36) 0%,
+    rgba(15, 23, 42, 0.24) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  box-shadow:
+    0 24px 60px -15px rgba(0, 0, 0, 0.50),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-radius: 1.75rem;
   padding: 1.5rem 1.35rem;
-  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.16);
+
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -158,6 +167,15 @@ html, body {
   transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, border-color 0.55s ease, background-color 0.55s ease;
   transform: scale(0.94);
   opacity: 0.72;
+}
+
+body.theme-light .entity-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.84) 0%,
+    rgba(255, 255, 255, 0.68) 100%
+  );
+  border: 1px solid rgba(15, 23, 42, 0.16);
 }
 
 .entity-card > :first-child {
@@ -177,16 +195,16 @@ html, body {
 }
 
 .entity-card::-webkit-scrollbar-thumb {
-  background-color: rgba(128, 128, 128, 0.35);
+  background-color: rgba(255, 255, 255, 0.28);
   border-radius: 9999px;
 }
 
 .entity-card::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(128, 128, 128, 0.55);
+  background-color: rgba(255, 255, 255, 0.45);
 }
 
-.entity-card::-webkit-scrollbar {
-  display: none;
+body.theme-light .entity-card::-webkit-scrollbar-thumb {
+  background-color: rgba(15, 23, 42, 0.28);
 }
 
 .sacred-symbol-svg {
@@ -194,16 +212,31 @@ html, body {
   height: clamp(8rem, 24vh, 11rem);
   flex-shrink: 0;
   overflow: visible;
+  filter: drop-shadow(0 0 14px rgba(255, 245, 200, 0.55))
+          drop-shadow(0 0 28px rgba(147, 197, 253, 0.35));
+}
+
+body.theme-light .sacred-symbol-svg {
+  filter: drop-shadow(0 0 10px rgba(217, 119, 6, 0.25));
 }
 
 @media (min-width: 768px) {
   .entity-card {
+    width: min(calc(100vw - 6rem), 36rem);
     max-width: 36rem;
-    height: min(37rem, 100%);
-    justify-content: space-evenly;
-    gap: 0;
-    padding: clamp(1.35rem, 3vh, 2.25rem) 2.5rem;
+    height: min(35rem, 100%);
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 2rem 2.5rem;
     border-radius: 2.25rem;
+  }
+
+  .entity-card > :first-child {
+    margin-top: 0;
+  }
+
+  .entity-card > :last-child {
+    margin-bottom: 0;
   }
 
   .sacred-symbol-svg {
@@ -214,9 +247,10 @@ html, body {
 
 @media (min-width: 1024px) {
   .entity-card {
+    width: min(calc(100vw - 8rem), 44rem);
     max-width: 44rem;
-    height: min(40rem, 100%);
-    padding: clamp(1.5rem, 3.5vh, 2.5rem) 3.25rem;
+    height: min(38rem, 100%);
+    padding: 2.25rem 3.25rem;
   }
 
   .sacred-symbol-svg {
@@ -228,6 +262,47 @@ html, body {
 .entity-slide.is-active .entity-card {
   transform: scale(1);
   opacity: 1;
+}
+
+.card-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.32rem 0.9rem;
+  border-radius: 9999px;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(15, 23, 42, 0.32);
+  backdrop-filter: blur(8px);
+}
+
+body.theme-light .card-badge-pill {
+  border-color: rgba(15, 23, 42, 0.14);
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.card-read-btn {
+  border-radius: 0.9rem;
+  background: rgba(15, 23, 42, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  padding: 0.6rem 1.5rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background-color 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+}
+
+.card-read-btn:hover {
+  background: rgba(15, 23, 42, 0.46);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+
+body.theme-light .card-read-btn {
+  border-color: rgba(15, 23, 42, 0.18);
+  background: rgba(255, 255, 255, 0.75);
 }
 
 @keyframes sacredSpin {
@@ -405,4 +480,13 @@ body.is-overlay-open .level-track {
     background: rgba(250, 204, 21, 0.85);
     box-shadow: 0 0 18px 4px rgba(250, 204, 21, 0.7);
   }
+}
+
+.bg-gradient-layer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035; 
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
