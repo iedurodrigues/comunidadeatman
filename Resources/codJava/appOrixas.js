@@ -1274,25 +1274,25 @@ function renderPyramid() {
 
       slide.innerHTML = `
         <div class="entity-card">
-          <div class="w-full flex items-center justify-center mb-1.5 md:mb-2.5">
-            <span class="text-[11px] md:text-xs uppercase tracking-widest font-semibold opacity-75 text-center truncate">
+          <div class="w-full flex items-center justify-center mb-1">
+            <span class="card-badge-pill opacity-90 truncate max-w-full">
               ${level.shortTitle} • ${entity.trono}
             </span>
           </div>
 
-          <h1 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight mb-1.5 md:mb-3">
+          <h1 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight mt-1 mb-1">
             ${entity.name}
           </h1>
 
-          <div class="my-1 sm:my-2 md:my-2.5 flex items-center justify-center">
+          <div class="my-1 sm:my-2 flex items-center justify-center">
             ${createSacredSVG(entity.svgType)}
           </div>
 
-          <div class="mt-1.5 md:mt-2.5 mb-3 md:mb-5 flex flex-col items-center">
-            <span class="text-[11px] sm:text-xs uppercase tracking-widest font-semibold opacity-70 mb-0.5">
+          <div class="mt-1 mb-4 flex flex-col items-center px-2">
+            <span class="text-[11px] sm:text-xs uppercase tracking-widest font-semibold opacity-75 mb-0.5">
               Saudação:
             </span>
-            <p class="text-sm sm:text-base md:text-lg italic opacity-90">
+            <p class="text-sm sm:text-base md:text-lg italic opacity-95 leading-relaxed">
               “${entity.greeting}”
             </p>
           </div>
@@ -1300,8 +1300,7 @@ function renderPyramid() {
           <button
             type="button"
             data-read-entity="${entity.id}"
-            class="w-full sm:w-auto px-5 py-2.5 md:px-8 md:py-3 rounded-2xl border text-sm sm:text-base md:text-lg font-medium tracking-wide cursor-pointer hover:opacity-90 active:scale-[0.98] transition shadow-sm shrink-0"
-            style="border-color: var(--surface-border); background: var(--surface-hover);"
+            class="card-read-btn w-full sm:w-auto cursor-pointer active:scale-[0.98] shrink-0"
           >
             leia sobre <span class="underline underline-offset-4 font-semibold">${entity.name}</span> aqui
           </button>
