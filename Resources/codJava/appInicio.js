@@ -830,7 +830,7 @@ function abrirModalSobre() {
             </p>
         </div>
 
-        <hr><small><b>Compilação:</b> 33.0, de 01 de Dezembro de 2026</small>
+        <hr><small><b>Compilação:</b> 34.0, de 01 de Janeiro de 2027</small>
     `, {
         categoria: 'Institucional'
     });
