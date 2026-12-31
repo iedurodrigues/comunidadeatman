@@ -130,7 +130,6 @@ html, body {
   padding: calc(4.75rem + env(safe-area-inset-top, 0px)) 1.25rem calc(6.5rem + env(safe-area-inset-bottom, 0px)) 1.25rem;
 }
 
-/* === CARD PRINCIPAL (estilo vidro & luz, sem duplicações) === */
 .entity-card {
   width: min(calc(100vw - 2rem), 26rem);
   max-width: 26rem;
@@ -225,16 +224,23 @@ body.theme-light .sacred-symbol-svg {
   filter: drop-shadow(0 0 10px rgba(217, 119, 6, 0.25));
 }
 
-/* === RESPONSIVO (mesma largura/altura do site dos Orixás) === */
 @media (min-width: 768px) {
   .entity-card {
     width: min(calc(100vw - 6rem), 36rem);
     max-width: 36rem;
-    height: min(37rem, 100%);
-    justify-content: space-evenly;
-    gap: 0;
-    padding: clamp(1.35rem, 3vh, 2.25rem) 2.5rem;
+    height: min(35rem, 100%);
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 2rem 2.5rem;
     border-radius: 2.25rem;
+  }
+
+  .entity-card > :first-child {
+    margin-top: 0;
+  }
+
+  .entity-card > :last-child {
+    margin-bottom: 0;
   }
 
   .sacred-symbol-svg {
@@ -247,8 +253,8 @@ body.theme-light .sacred-symbol-svg {
   .entity-card {
     width: min(calc(100vw - 8rem), 44rem);
     max-width: 44rem;
-    height: min(40rem, 100%);
-    padding: clamp(1.5rem, 3.5vh, 2.5rem) 3.25rem;
+    height: min(38rem, 100%);
+    padding: 2.25rem 3.25rem;
   }
 
   .sacred-symbol-svg {
@@ -262,7 +268,6 @@ body.theme-light .sacred-symbol-svg {
   opacity: 1;
 }
 
-/* Selo em pílula e botão em vidro */
 .card-badge-pill {
   display: inline-flex;
   align-items: center;
@@ -480,9 +485,3 @@ body.is-overlay-open .level-track {
     box-shadow: 0 0 18px 4px rgba(250, 204, 21, 0.7);
   }
 }
-```[cite: 8]
-
-### O que foi corrigido no seu arquivo:
-* Removido o **bloco `.entity-card` duplicado** no final do CSS, que estava anulando as media queries de `768px` (`36rem`) e `1024px` (`44rem`).
-* Removido o **`.entity-card::-webkit-scrollbar { display: none; }`** duplicado que escondia a barra de rolagem.
-* Mantidos os estilos de **vidro translúcido, pílula no topo, botão em vidro e brilho (*glow*)** no SVG sagrado, tanto no tema escuro quanto no tema claro (`body.theme-light`).[cite: 8]
