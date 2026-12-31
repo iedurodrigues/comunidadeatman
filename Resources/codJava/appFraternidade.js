@@ -21,7 +21,7 @@ const PYRAMID_LEVELS = [
     entities: [
       {
         id: 'presenca-eu-sou',
-        name: 'A Presença EU SOU & Chama Trina',
+        name: 'EU SOU & Chama Trina',
         trono: 'Unidade Primordial',
         greeting: 'Eu Sou a Luz do Mundo em ação.',
         colorName: 'Branco Cristalino, Azul, Dourado & Rosa',
@@ -311,71 +311,110 @@ function createSacredSVG(type) {
         <line x1="68" y1="150" x2="132" y2="150" stroke-width="2" stroke-linecap="round"/>
       </g>
     `,
-    'raio-azul': `
-      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="6 4" class="svg-orbit-cw" opacity="0.6"/>
-      <polygon points="100,28 162,136 38,136" stroke-width="1.5" opacity="0.65"/>
-      <polygon points="100,172 162,64 38,64" stroke-width="1.5" opacity="0.65"/>
+'raio-azul': `
+      <circle cx="100" cy="100" r="82" stroke-width="1.1" stroke-dasharray="6 4" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="100" r="68" stroke-width="0.9" stroke-dasharray="2 6" class="svg-orbit-ccw" opacity="0.45"/>
       <g class="svg-pulse">
-        <polygon points="100,36 108,128 100,136 92,128" stroke-width="2.1" stroke-linejoin="round"/>
-        <line x1="72" y1="128" x2="128" y2="128" stroke-width="2.3" stroke-linecap="round"/>
-        <line x1="100" y1="136" x2="100" y2="162" stroke-width="2.3" stroke-linecap="round"/>
-        <circle cx="100" cy="165" r="3.5" fill="currentColor"/>
+        <!-- Estrela de 6 pontas (escudo de proteção) -->
+        <polygon points="100,30 160,134 40,134" stroke-width="1.35" stroke-linejoin="round" opacity="0.58"/>
+        <polygon points="100,170 160,66 40,66" stroke-width="1.35" stroke-linejoin="round" opacity="0.58"/>
+        <!-- Espada Flamejante de São Miguel -->
+        <polygon points="100,36 107,120 100,128 93,120" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="100" y1="42" x2="100" y2="122" stroke-width="1.1" opacity="0.7"/>
+        <path d="M68 124 Q100 132 132 124" stroke-width="2.3" stroke-linecap="round"/>
+        <circle cx="68" cy="124" r="2.5" fill="currentColor"/>
+        <circle cx="132" cy="124" r="2.5" fill="currentColor"/>
+        <line x1="100" y1="128" x2="100" y2="156" stroke-width="2.4" stroke-linecap="round"/>
+        <polygon points="100,156 106,163 100,170 94,163" stroke-width="1.4" fill="currentColor" opacity="0.9"/>
       </g>
     `,
     'raio-dourado': `
-      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="4 4" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="100" r="82" stroke-width="1.1" stroke-dasharray="4 5" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="100" r="64" stroke-width="0.9" opacity="0.4"/>
       <g class="svg-pulse">
-        <circle cx="100" cy="100" r="30" stroke-width="2"/>
-        <circle cx="100" cy="100" r="10" fill="currentColor" opacity="0.85"/>
-        <path d="M100 32 V56 M100 144 V168 M32 100 H56 M144 100 H168 M52 52 L69 69 M131 131 L148 148 M148 52 L131 69 M69 131 L52 148" stroke-width="2" stroke-linecap="round"/>
+        <!-- Pétalas de lótus (sabedoria) -->
+        <path d="M100 32 C112 58, 112 72, 100 84 C88 72, 88 58, 100 32 Z" stroke-width="1.5" opacity="0.8"/>
+        <path d="M100 168 C112 142, 112 128, 100 116 C88 128, 88 142, 100 168 Z" stroke-width="1.5" opacity="0.8"/>
+        <path d="M32 100 C58 88, 72 88, 84 100 C72 112, 58 112, 32 100 Z" stroke-width="1.5" opacity="0.8"/>
+        <path d="M168 100 C142 88, 128 88, 116 100 C128 112, 142 112, 168 100 Z" stroke-width="1.5" opacity="0.8"/>
+        <!-- Raios diagonais -->
+        <path d="M52 52 L74 74 M148 52 L126 74 M52 148 L74 126 M148 148 L126 126" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+        <!-- Núcleo solar -->
+        <circle cx="100" cy="100" r="26" stroke-width="2"/>
+        <circle cx="100" cy="100" r="14" stroke-width="1.3" opacity="0.7"/>
+        <circle cx="100" cy="100" r="5" fill="currentColor"/>
       </g>
     `,
     'raio-rosa': `
-      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="3 5" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="100" r="82" stroke-width="1.1" stroke-dasharray="3 5" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="100" r="66" stroke-width="0.9" stroke-dasharray="5 5" class="svg-orbit-ccw" opacity="0.45"/>
       <g class="svg-pulse">
-        <polygon points="100,40 152,130 48,130" stroke-width="1.8" stroke-linejoin="round"/>
-        <polygon points="100,160 152,70 48,70" stroke-width="1.8" stroke-linejoin="round"/>
-        <circle cx="100" cy="100" r="18" stroke-width="1.8"/>
-        <circle cx="100" cy="100" r="4" fill="currentColor"/>
+        <!-- Estrela do Amor (harmonia) -->
+        <polygon points="100,40 152,130 48,130" stroke-width="1.6" stroke-linejoin="round" opacity="0.7"/>
+        <polygon points="100,160 152,70 48,70" stroke-width="1.6" stroke-linejoin="round" opacity="0.7"/>
+        <!-- Rosa geométrica central -->
+        <circle cx="100" cy="100" r="22" stroke-width="1.9"/>
+        <path d="M100 78 C114 88, 114 112, 100 122 C86 112, 86 88, 100 78 Z" stroke-width="1.4" opacity="0.85"/>
+        <path d="M78 100 C88 86, 112 86, 122 100 C112 114, 88 114, 78 100 Z" stroke-width="1.4" opacity="0.85"/>
+        <circle cx="100" cy="100" r="4.5" fill="currentColor"/>
       </g>
     `,
     'raio-branco': `
-      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="6 4" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="100" r="82" stroke-width="1.1" stroke-dasharray="6 4" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="100" r="66" stroke-width="0.9" stroke-dasharray="2 6" class="svg-orbit-ccw" opacity="0.45"/>
       <g class="svg-pulse">
-        <g transform="translate(100 100) scale(0.82) translate(-100 -100)">
-          <polygon points="100,36 156,144 44,144" stroke-width="2.1" stroke-linejoin="round"/>
-          <line x1="100" y1="36" x2="100" y2="144" stroke-width="1.4" opacity="0.7"/>
+        <g transform="translate(100 100) scale(0.80) translate(-100 -100)">
+          <!-- Pirâmide da Ascensão -->
+          <polygon points="100,32 162,146 38,146" stroke-width="2.1" stroke-linejoin="round"/>
+          <polygon points="100,56 140,132 60,132" stroke-width="1.2" stroke-linejoin="round" opacity="0.55"/>
+          <line x1="100" y1="32" x2="100" y2="146" stroke-width="1.3" opacity="0.65"/>
+          <!-- Esfera cristalina central -->
           <circle cx="100" cy="108" r="14" stroke-width="1.8"/>
-          <circle cx="100" cy="108" r="3.5" fill="currentColor"/>
+          <circle cx="100" cy="108" r="4" fill="currentColor"/>
         </g>
       </g>
     `,
     'raio-verde': `
-      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="4 5" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="100" r="82" stroke-width="1.1" stroke-dasharray="4 5" class="svg-orbit-cw" opacity="0.6"/>
       <g class="svg-pulse">
-        <line x1="100" y1="42" x2="100" y2="164" stroke-width="2.2" stroke-linecap="round"/>
-        <line x1="62" y1="54" x2="138" y2="54" stroke-width="2" stroke-linecap="round"/>
-        <path d="M100 62 C132 72, 68 92, 100 104 C132 116, 68 136, 100 148" stroke-width="1.8" stroke-linecap="round"/>
-        <path d="M100 62 C68 72, 132 92, 100 104 C68 116, 132 136, 100 148" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+        <!-- Asas estilizadas da cura (Caduceu) -->
+        <path d="M98 62 C78 48, 52 50, 40 60 C56 64, 72 68, 94 74" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M102 62 C122 48, 148 50, 160 60 C144 64, 128 68, 106 74" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <!-- Haste central -->
+        <line x1="100" y1="46" x2="100" y2="164" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="100" cy="44" r="5" stroke-width="1.6"/>
+        <!-- Espirais duplas (equilíbrio vital) -->
+        <path d="M100 68 C130 78, 70 96, 100 110 C130 124, 70 142, 100 154" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M100 68 C70 78, 130 96, 100 110 C70 124, 130 142, 100 154" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+        <circle cx="100" cy="110" r="3" fill="currentColor"/>
       </g>
     `,
     'raio-rubi': `
-      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="5 5" class="svg-orbit-cw" opacity="0.6"/>
+      <circle cx="100" cy="100" r="82" stroke-width="1.1" stroke-dasharray="5 5" class="svg-orbit-cw" opacity="0.6"/>
       <g class="svg-pulse">
-        <path d="M62 56 H138 L124 106 C118 122, 82 122, 76 106 Z" stroke-width="2" stroke-linejoin="round"/>
-        <line x1="100" y1="120" x2="100" y2="158" stroke-width="2.2" stroke-linecap="round"/>
-        <line x1="74" y1="158" x2="126" y2="158" stroke-width="2.2" stroke-linecap="round"/>
-        <circle cx="100" cy="84" r="10" stroke-width="1.6"/>
+        <!-- Halo de paz acima do cálice -->
+        <path d="M74 48 Q100 32 126 48" stroke-width="1.4" stroke-linecap="round" opacity="0.65"/>
+        <!-- Chama / gota de devoção -->
+        <path d="M100 44 C112 60, 114 70, 100 80 C86 70, 88 60, 100 44 Z" stroke-width="1.7" stroke-linejoin="round"/>
+        <!-- Cálice Dourado do Serviço -->
+        <path d="M64 76 H136 L124 114 C118 128, 82 128, 76 114 Z" stroke-width="2" stroke-linejoin="round"/>
+        <line x1="100" y1="124" x2="100" y2="156" stroke-width="2.3" stroke-linecap="round"/>
+        <path d="M72 158 H128 L118 149 H82 Z" stroke-width="1.8" stroke-linejoin="round"/>
+        <circle cx="100" cy="102" r="4" fill="currentColor" opacity="0.9"/>
       </g>
     `,
     'raio-violeta': `
-      <circle cx="100" cy="100" r="80" stroke-width="1.2" stroke-dasharray="8 4" class="svg-orbit-cw" opacity="0.65"/>
+      <circle cx="100" cy="100" r="82" stroke-width="1.1" stroke-dasharray="8 4" class="svg-orbit-cw" opacity="0.65"/>
+      <circle cx="100" cy="100" r="66" stroke-width="0.9" stroke-dasharray="2 6" class="svg-orbit-ccw" opacity="0.48"/>
       <g class="svg-pulse">
-        <polygon points="100,100 84,42 116,42" stroke-width="1.9" stroke-linejoin="round"/>
-        <polygon points="100,100 84,158 116,158" stroke-width="1.9" stroke-linejoin="round"/>
-        <polygon points="100,100 42,84 42,116" stroke-width="1.9" stroke-linejoin="round"/>
-        <polygon points="100,100 158,84 158,116" stroke-width="1.9" stroke-linejoin="round"/>
-        <circle cx="100" cy="100" r="8" fill="currentColor"/>
+        <!-- Cruz de Malta Violeta (transmutação e liberdade) -->
+        <polygon points="100,100 80,38 100,46 120,38" stroke-width="1.9" stroke-linejoin="round"/>
+        <polygon points="100,100 80,162 100,154 120,162" stroke-width="1.9" stroke-linejoin="round"/>
+        <polygon points="100,100 38,80 46,100 38,120" stroke-width="1.9" stroke-linejoin="round"/>
+        <polygon points="100,100 162,80 154,100 162,120" stroke-width="1.9" stroke-linejoin="round"/>
+        <!-- Núcleo alquímico -->
+        <circle cx="100" cy="100" r="14" stroke-width="1.7"/>
+        <circle cx="100" cy="100" r="5" fill="currentColor"/>
       </g>
     `,
     'sanat-kumara': `
