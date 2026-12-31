@@ -86,6 +86,8 @@ let audioPausado = false;
 let filaLeituraAudio = [];
 let indiceLeituraAudio = 0;
 let timerPausaAudio = null;
+let wakeLockNarrador = null;
+let solicitandoWakeLock = false;
 
 let dadosFotosGaleria = [];
 let indexFotoAtual = -1;
@@ -746,6 +748,45 @@ function atualizarBotaoAudioModal(estado) {
     }
 }
 
+async function solicitarTelaAtiva() {
+    if (!('wakeLock' in navigator) || !executandoAudio || audioPausado) return;
+    if (document.visibilityState !== 'visible') return;
+    if (wakeLockNarrador || solicitandoWakeLock) return;
+
+    solicitandoWakeLock = true;
+    try {
+        const sentinel = await navigator.wakeLock.request('screen');
+
+        if (!executandoAudio || audioPausado || document.visibilityState !== 'visible') {
+            await sentinel.release();
+            return;
+        }
+
+        wakeLockNarrador = sentinel;
+        sentinel.addEventListener('release', () => {
+            if (wakeLockNarrador === sentinel) {
+                wakeLockNarrador = null;
+            }
+        });
+    } catch (erro) {
+        console.warn('Não foi possível manter a tela ativa:', erro.message);
+    } finally {
+        solicitandoWakeLock = false;
+    }
+}
+
+async function liberarTelaAtiva() {
+    if (!wakeLockNarrador) return;
+
+    const sentinel = wakeLockNarrador;
+    wakeLockNarrador = null;
+    try {
+        await sentinel.release();
+    } catch (erro) {
+        console.warn('Não foi possível liberar o bloqueio de tela:', erro.message);
+    }
+}
+
 function pararLeituraAudio() {
     if (timerPausaAudio) {
         clearTimeout(timerPausaAudio);
@@ -758,6 +799,7 @@ function pararLeituraAudio() {
     indiceLeituraAudio = 0;
     executandoAudio = false;
     audioPausado = false;
+    liberarTelaAtiva();
 }
 
 function abrirModal(titulo, conteudoHtml, opcoes = {}) {
@@ -1010,12 +1052,14 @@ function controlarAudio() {
         }
         audioPausado = true;
         atualizarBotaoAudioModal('pausado');
+        liberarTelaAtiva();
         return;
     }
 
     if (executandoAudio && audioPausado) {
         audioPausado = false;
         atualizarBotaoAudioModal('tocando');
+        solicitarTelaAtiva();
         if (window.speechSynthesis.paused) {
             window.speechSynthesis.resume();
         } else {
@@ -1033,6 +1077,7 @@ function controlarAudio() {
     executandoAudio = true;
     audioPausado = false;
     atualizarBotaoAudioModal('tocando');
+    solicitarTelaAtiva();
     falarProximoBlocoAudio();
 }
 
@@ -1111,6 +1156,12 @@ function inicializarAppInicio() {
         if (e.key === 'Escape') fecharModal();
     });
 
+	document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && executandoAudio && !audioPausado) {
+            solicitarTelaAtiva();
+        }
+    });
+	
     const palcoLb = document.getElementById('lightbox-palco');
     if (palcoLb) {
         palcoLb.addEventListener('click', (e) => {
