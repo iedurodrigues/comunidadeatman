@@ -1,15 +1,19 @@
 let ultimaCorAplicada = '';
+let isProgrammaticScroll = false;
+
 function atualizarCorNavegador(corHex) {
   if (ultimaCorAplicada === corHex) return;
   ultimaCorAplicada = corHex;
   document.documentElement.style.backgroundColor = corHex;
   document.body.style.backgroundColor = corHex;
-  const antigas = document.querySelectorAll('meta[name="theme-color"]');
-  const meta = document.createElement('meta');
-  meta.name = 'theme-color';
-  meta.content = corHex;
-  document.head.appendChild(meta);
-  antigas.forEach((tag) => tag.remove());
+
+  let meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', corHex);
 }
 
 const PYRAMID_LEVELS = [
@@ -1361,6 +1365,8 @@ function setupObservers() {
           }
           return;
         }
+		
+		if (isProgrammaticScroll) return;
 
         const slideWidth = track.clientWidth || window.innerWidth;
         const maxIdx = PYRAMID_LEVELS[levelIdx].entities.length - 1;
@@ -1396,31 +1402,36 @@ function navigateTo(levelIdx, entityIdx, openModalAfter = false) {
   const levelSection = verticalContainer.querySelector(`.pyramid-level[data-level-index="${clampedLevel}"]`);
   const track = levelSection ? levelSection.querySelector('.level-track') : null;
 
-    if (track) {
+  if (track) {
     const targetSlide = track.querySelector(`.entity-slide[data-entity-index="${clampedEntity}"]`);
     if (targetSlide) {
       clearTimeout(track._snapTimer);
+      const currentIdx = state.activeEntityIndexByLevel[clampedLevel] || 0;
+      const distance = Math.abs(clampedEntity - currentIdx);
 
-      if (openModalAfter) {
+      // Se for modal ou pulo longo (> 2 cards), salta direto para não estourar a GPU do iOS
+      const shouldJump = openModalAfter || distance > 2;
 
-        track.style.scrollSnapType = 'none';
+      isProgrammaticScroll = true;
+      track.style.scrollSnapType = 'none';
+
+      if (shouldJump) {
         track.style.scrollBehavior = 'auto';
         track.scrollLeft = targetSlide.offsetLeft;
-
         requestAnimationFrame(() => {
           track.scrollLeft = targetSlide.offsetLeft;
           track.style.scrollBehavior = '';
           track.style.scrollSnapType = '';
+          isProgrammaticScroll = false;
         });
       } else {
-        
-        track.style.scrollSnapType = 'none';
         track.scrollTo({
           left: targetSlide.offsetLeft,
           behavior: 'smooth'
         });
         track._snapTimer = setTimeout(() => {
           track.style.scrollSnapType = '';
+          isProgrammaticScroll = false;
         }, 450);
       }
     }
