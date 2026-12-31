@@ -392,6 +392,9 @@ function mudarPaginaProfissionais(direcao) {
     if (novaPagina >= 0 && novaPagina < totalPaginas) {
         paginaAtualProfissionais = novaPagina;
         renderizarProfissionais();
+
+        const secao = document.getElementById('profissionais');
+        if (secao) secao.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 }
 
@@ -568,6 +571,9 @@ function mudarPaginaEstudos(direcao) {
     if (novaPagina >= 0 && novaPagina < totalPaginas) {
         paginaAtualEstudos = novaPagina;
         renderizarEstudos();
+
+        const secao = document.getElementById('estudos');
+        if (secao) secao.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 }
 
@@ -830,7 +836,7 @@ function abrirModalSobre() {
             </p>
         </div>
 
-        <hr><small><b>Compilação:</b> 34.0, de 01 de Janeiro de 2027</small>
+        <hr><small><b>Compilação:</b> 33.0 - de 01 de Dezembro de 2026</small>
     `, {
         categoria: 'Institucional'
     });
