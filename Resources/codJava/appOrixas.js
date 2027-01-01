@@ -871,16 +871,6 @@ function applyActiveEntity(levelIdx, entityIdx) {
     state.lastAppliedEntityId = entity.id;
   }
 
-  if (document.body) {
-    if (entity.isLight) {
-      document.body.classList.remove('theme-dark');
-      document.body.classList.add('theme-light');
-    } else {
-      document.body.classList.remove('theme-light');
-      document.body.classList.add('theme-dark');
-    }
-  }
-
   document.querySelectorAll('.entity-slide').forEach((slide) => {
     const sLevel = Number(slide.dataset.levelIndex);
     const sEntity = Number(slide.dataset.entityIndex);
@@ -1003,22 +993,14 @@ function initAmbientParticles() {
   particles = Array.from({ length: count }, () => createParticle(true));
 }
 
-function drawAmbientSymbol(ctx, p, isLightTheme) {
+function drawAmbientSymbol(ctx, p) {
   ctx.save();
   ctx.translate(p.x, p.y);
   ctx.rotate(p.rotation);
 
-  const strokeColor = isLightTheme
-    ? `rgba(146, 102, 24, ${p.alpha})`
-    : `rgba(255, 255, 255, ${p.alpha})`;
-
-  const glowInner = isLightTheme
-    ? `rgba(245, 158, 11, ${Math.min(0.24, p.alpha + 0.07)})`
-    : `rgba(255, 255, 255, ${Math.min(0.28, p.alpha + 0.09)})`;
-
-  const glowOuter = isLightTheme
-    ? 'rgba(245, 158, 11, 0)'
-    : 'rgba(255, 255, 255, 0)';
+  const strokeColor = `rgba(255, 255, 255, ${p.alpha})`;
+  const glowInner = `rgba(255, 255, 255, ${Math.min(0.28, p.alpha + 0.09)})`;
+  const glowOuter = 'rgba(255, 255, 255, 0)';
 
   ctx.strokeStyle = strokeColor;
   ctx.fillStyle = strokeColor;
@@ -1108,7 +1090,6 @@ function animateAmbient() {
   }
 
   ambientCtx.clearRect(0, 0, canvasWidth, canvasHeight);
-  const isLightTheme = state.currentEntity ? state.currentEntity.isLight : true;
 
   for (let i = 0; i < particles.length; i++) {
     const p = particles[i];
@@ -1461,9 +1442,7 @@ function openEntityModal(entityOrId) {
     `
     : '';
 
-  const bgQualidades = entity.isLight
-    ? 'rgba(23, 23, 23, 0.16)'
-    : 'rgba(255, 255, 255, 0.24)';
+  const bgQualidades = 'rgba(255, 255, 255, 0.24)';
 
   const qualidadesHtml = Array.isArray(entity.qualidades) && entity.qualidades.length > 0
     ? `
