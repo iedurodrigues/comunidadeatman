@@ -1,16 +1,17 @@
-const CACHE_NAME = 'atman-v9';
+const CACHE_NAME = 'atman-v10';
 
 const STATIC_ASSETS = [
   './',
   './index.html',
   './orixas.html',
-  './geometrias.html',
+  './fratBranca.html',
   './Resources/codStyle/stInicio.css',
   './Resources/codStyle/stOrixas.css',
-  './Resources/codStyle/stGeometrias.css',
+  './Resources/codStyle/stFraternidade.css',
+  './Resources/codJava/srcNarrador.js',
   './Resources/codJava/appInicio.js',
   './Resources/codJava/appOrixas.js',
-  './Resources/codJava/appGeometrias.js',
+  './Resources/codJava/appFraternidade.js',
   './Resources/codJson/previsoes.json',
   './Resources/codJson/profissionais.json',
   './Resources/arqvIMG/LogoCirc.png',
@@ -18,7 +19,6 @@ const STATIC_ASSETS = [
   './Resources/arqvIMG/ico512.png'
 ];
 
-// Remove apenas o parâmetro ?t= (cache-buster) para padronizar a chave no cache
 function normalizarUrlCache(requestUrl) {
   const url = new URL(requestUrl);
   url.searchParams.delete('t');
@@ -75,7 +75,11 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
 
-  if (req.method !== 'GET' || url.hostname.includes('onesignal.com')) {
+  if (
+    req.method !== 'GET' ||
+    url.hostname.includes('onesignal.com') ||
+    url.hostname === 'www.gstatic.com'
+  ) {
     return;
   }
 
@@ -87,7 +91,9 @@ self.addEventListener('fetch', (event) => {
         if (res && (res.status === 200 || res.type === 'opaque')) {
           const clone = res.clone();
           const toStore = res.type === 'opaque' ? clone : await criarRespostaLimpa(clone);
-          caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, toStore));
+          event.waitUntil(
+            caches.open(CACHE_NAME).then((cache) => cache.put(cacheKey, toStore))
+          );
         }
         return res;
       })

@@ -1,15 +1,52 @@
 let ultimaCorAplicada = '';
+let isProgrammaticScroll = false;
+let programmaticScrollToken = 0;
+let openModalTimer = null;
+let appFraternidadeInitialized = false;
+
+function lerPreferenciaAmbiente() {
+  try {
+    const salvo = localStorage.getItem('atman_ambient_enabled');
+    if (salvo !== null) return salvo === 'true';
+  } catch (erro) {
+    console.warn('Não foi possível ler preferência de efeitos:', erro);
+  }
+  return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function salvarPreferenciaAmbiente(ativo) {
+  try {
+    localStorage.setItem('atman_ambient_enabled', String(ativo));
+  } catch (erro) {
+    console.warn('Não foi possível salvar preferência de efeitos:', erro);
+  }
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[ch]));
+}
+
 function atualizarCorNavegador(corHex) {
-  if (ultimaCorAplicada === corHex) return;
+  if (!corHex || ultimaCorAplicada === corHex) return;
   ultimaCorAplicada = corHex;
   document.documentElement.style.backgroundColor = corHex;
-  document.body.style.backgroundColor = corHex;
-  const antigas = document.querySelectorAll('meta[name="theme-color"]');
-  const meta = document.createElement('meta');
-  meta.name = 'theme-color';
-  meta.content = corHex;
-  document.head.appendChild(meta);
-  antigas.forEach((tag) => tag.remove());
+  if (document.body) {
+    document.body.style.backgroundColor = corHex;
+  }
+
+  let meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta) {
+    meta = document.createElement('meta');
+    meta.name = 'theme-color';
+    document.head.appendChild(meta);
+  }
+  meta.setAttribute('content', corHex);
 }
 
 const PYRAMID_LEVELS = [
@@ -33,7 +70,7 @@ const PYRAMID_LEVELS = [
         caracteristicas: 'Representa a síntese absoluta de todos os Sete Raios antes de qualquer desdobramento vibracional. É a fonte de soberania espiritual, discernimento, amor universal e vontade divina que habita o centro silencioso da consciência.',
         atuacao: 'Irradia clareza, alinhamento interior e conexão direta com a Fonte Criadora. Quando equilibrada, a Chama Trina dissolve a ilusão de separação e guia cada escolha com retidão, compaixão e lucidez.',
         vibracoes: 'Dia: Todos os dias • Chakra: Cardíaco (Câmara Secreta do Coração) • Cor: Branco Cristalino (Síntese Azul, Dourado e Rosa) • Símbolo: Chama Trina e Círculo Infinito • Templo Etérico: O próprio coração humano em estado de presença',
-		oracao: 'Amada Presença EU SOU, eu vos reverencio em meu coração. Selai minha mente, minhas emoções e meu corpo na Luz da Chama Trina. Que o Poder Azul, a Sabedoria Dourada e o Amor Rosa atuem em perfeito equilíbrio através de mim, agora e sempre. Assim é.',
+        oracao: 'Amada Presença EU SOU, eu vos reverencio em meu coração. Selai minha mente, minhas emoções e meu corpo na Luz da Chama Trina. Que o Poder Azul, a Sabedoria Dourada e o Amor Rosa atuem em perfeito equilíbrio através de mim, agora e sempre. Assim é.',
         hierarquiaLabel: 'Hierarquia & Aspectos da Unidade',
         hierarquia: [
           { nome: 'Alfa e Ômega (O Todo)', desc: 'A polaridade cósmica primordial de onde emanam todos os raios e hierarquias de luz.' },
@@ -65,7 +102,7 @@ const PYRAMID_LEVELS = [
         atuacao: 'Fortalece o propósito de vida, corta laços energéticos nocivos através da Espada Flamejante, ampara momentos de crise com coragem e inspira decisões firmes baseadas na verdade.',
         vibracoes: 'Dia: Domingo • Chakra: Laríngeo (Poder da Palavra e da Vontade) • Cor: Azul Safira • Símbolo: Espada de Luz Azul e Escudo • Templo Etérico: Darjeeling (Índia) e Banff (Canadá)',
         oracao: 'Em nome da Amada Presença Divina EU SOU em mim, invoco o Raio Azul do Poder e da Vontade de Deus. Amado Mestre El Morya e Arcanjo Miguel, envolvam-me em seu manto de luz azul safira. Cortem e libertem com a espada flamejante tudo o que não pertence à Luz. EU SOU a fé em ação, EU SOU a proteção invencível aqui e agora. Assim é, está feito!',
-		hierarquiaLabel: 'Hierarquia & Portadores do Raio Azul',
+        hierarquiaLabel: 'Hierarquia & Portadores do Raio Azul',
         hierarquia: [
           { nome: 'Elohim: Hércules e Amazônia', desc: 'Arquitetos cósmicos da força divina, da decisão e da determinação criadora.' },
           { nome: 'Arcanjo e Arquia: Miguel e Fé', desc: 'Defensores da luz, senhores da Espada Flamejante que secciona ilusões e protege os caminhos.' },
@@ -88,7 +125,7 @@ const PYRAMID_LEVELS = [
         atuacao: 'Clareia decisões complexas, auxilia estudantes, pesquisadores e terapeutas, expande a percepção intuitiva e ajuda a transformar conhecimento em sabedoria prática.',
         vibracoes: 'Dia: Segunda-feira • Chakra: Coronário (Iluminação e Conexão Superior) • Cor: Amarelo Dourado • Símbolo: Lótus de Mil Pétalas e Chama Solar • Templo Etérico: Royal Teton (EUA)',
         oracao: 'EU SOU a constância na procura da perfeição. EU SOU a sabedoria que revela o poder e o amor do Pai. Amados Mestres Lanto e Kuthumi, e Arcanjo Jofiel, derramem a Chama Dourada da iluminação sobre a minha mente. EU SOU o discernimento perfeito, a clareza e a inteligência divina em ação na minha vida.',
-		hierarquiaLabel: 'Hierarquia & Portadores do Raio Dourado',
+        hierarquiaLabel: 'Hierarquia & Portadores do Raio Dourado',
         hierarquia: [
           { nome: 'Elohim: Cassiopeia e Minerva', desc: 'Soberanos da percepção cósmica e da luz que dissolve as sombras da ignorância.' },
           { nome: 'Arcanjo e Arquia: Jofiel e Constância', desc: 'Irradiam iluminação, clareza de pensamento e perseverança na busca da verdade.' },
@@ -111,7 +148,7 @@ const PYRAMID_LEVELS = [
         atuacao: 'Harmoniza relacionamentos e ambientes familiares, cultiva o amor-próprio saudável, inspira a arte elevada e dissolve conflitos através da escuta e da compaixão.',
         vibracoes: 'Dia: Terça-feira • Chakra: Cardíaco (Centro do Amor Universal) • Cor: Rosa • Símbolo: Rosa Dourada e Estrela de Seis Pontas • Templo Etérico: Château de Liberté (França)',
         oracao: 'Bem-amada Presença Divina EU SOU em mim, bem-amada Mestra Rowena e Arcanjo Samuel, acendam em meu coração a Chama Rosa do Amor Incondicional. Que o Amor Divino dissolva toda mágoa, julgamento e desarmonia. EU SOU o amor, a compaixão e a gratidão manifestados em cada pensamento, palavra e atitude.',
-		hierarquiaLabel: 'Hierarquia & Portadores do Raio Rosa',
+        hierarquiaLabel: 'Hierarquia & Portadores do Raio Rosa',
         hierarquia: [
           { nome: 'Elohim: Órion e Angélica', desc: 'Guardiões do amor cósmico e da atração magnética que sustenta a harmonia entre os mundos.' },
           { nome: 'Arcanjo e Arquia: Chamuel e Caridade', desc: 'Mensageiros do conforto afetivo, da gratidão e da restauração dos vínculos de paz.' },
@@ -134,7 +171,7 @@ const PYRAMID_LEVELS = [
         atuacao: 'Auxilia na purificação de hábitos e pensamentos, inspira arquitetos, músicos e criadores, traz disciplina leve para o cotidiano e prepara a consciência para saltos evolutivos.',
         vibracoes: 'Dia: Quarta-feira • Chakra: Básico (A Base da Ascensão da Luz) • Cor: Branco Cristal • Símbolo: Pirâmide de Luz e Lírio Branco • Templo Etérico: Luxor (Egito)',
         oracao: 'Em nome da Presença EU SOU, invoco o Mestre Seraphis Bey, o Arcanjo Gabriel e os Elohim Astrea e Pureza. Derramem a Chama Branco-Cristal da Ascensão sobre todo o meu ser. Purifiquem meus corpos físico, mental e emocional, elevando a minha vibração ao padrão da perfeição divina. EU SOU a pureza e a luz da ressurreição.',
-		hierarquiaLabel: 'Hierarquia & Portadores do Raio Branco',
+        hierarquiaLabel: 'Hierarquia & Portadores do Raio Branco',
         hierarquia: [
           { nome: 'Elohim: Claire e Astréa', desc: 'Sustentam a pureza original do plano divino e o círculo cósmico que dissolve densidades.' },
           { nome: 'Arcanjo e Arquia: Gabriel e Esperança', desc: 'Anunciadores da renovação, da disciplina sagrada e da clareza do propósito da alma.' },
@@ -157,7 +194,7 @@ const PYRAMID_LEVELS = [
         atuacao: 'Apoia médicos, terapeutas e cientistas, ilumina diagnósticos e buscas pela verdade, equilibra a saúde energética e manifesta abundância com propósito.',
         vibracoes: 'Dia: Quinta-feira • Chakra: Frontal (Visão da Verdade e Consagração) • Cor: Verde Esmeralda • Símbolo: Caduceu de Luz e Esmeralda • Templo Etérico: Ilha de Creta (Grécia)',
         oracao: 'Amada Presença EU SOU, invoco a Chama Verde da Cura e da Verdade. Amado Mestre Hilarion e Arcanjo Rafael, envolvam cada célula, órgão e átomo do meu corpo físico com a luz verde-esmeralda. Que toda doença, dor ou ilusão seja dissolvida agora. EU SOU a saúde perfeita, a verdade e o equilíbrio divino.',
-		hierarquiaLabel: 'Hierarquia & Portadores do Raio Verde',
+        hierarquiaLabel: 'Hierarquia & Portadores do Raio Verde',
         hierarquia: [
           { nome: 'Elohim: Vista (Ciclope) e Cristal', desc: 'Soberanos da visão concentrada, da música das esferas e da verdade imaculada.' },
           { nome: 'Arcanjo e Arquia: Rafael e Mãe Maria', desc: 'Grandes sustentadores da cura física e emocional, da consagração e do amparo maternal.' },
@@ -180,7 +217,7 @@ const PYRAMID_LEVELS = [
         atuacao: 'Traz calma para situações de conflito, apoia trabalhadores sociais e cuidadores, dissolve tensões nervosas e ancora a paz verdadeira no cotidiano.',
         vibracoes: 'Dia: Sexta-feira • Chakra: Plexo Solar (Paz Emocional e Serviço) • Cor: Rubi com Dourado • Símbolo: Pomba da Paz e Cálice Dourado • Templo Etérico: Monte das Oliveiras / Arábia',
         oracao: 'Em nome do EU SOU O QUE EU SOU, invoco a Chama Rubi-Dourada da Paz e da Devoção. Amada Mestra Nada, Mestre Jesus e Arcanjo Uriel, preencham meu ser e meu lar com a serenidade suprema. Que eu seja um instrumento da paz, do perdão e do serviço desinteressado à humanidade.',
-		hierarquiaLabel: 'Hierarquia & Portadores do Raio Rubi-Dourado',
+        hierarquiaLabel: 'Hierarquia & Portadores do Raio Rubi-Dourado',
         hierarquia: [
           { nome: 'Elohim: Tranquilino e Pacífica', desc: 'Irradiam a serenidade cósmica que acalma tempestades emocionais e mentais.' },
           { nome: 'Arcanjo e Arquia: Uriel e Aurora', desc: 'Guardiões da paz, do serviço fraterno e do amparo espiritual nas horas difíceis.' },
@@ -203,7 +240,7 @@ const PYRAMID_LEVELS = [
         atuacao: 'Limpa memórias emocionais dolorosas, acelera a liberação de carmas pesados, renova ambientes carregados e abre caminho para a liberdade de consciência.',
         vibracoes: 'Dia: Sábado • Chakra: Sacro / Esplênico (Transmutação e Renovação) • Cor: Violeta Ametista • Símbolo: Cruz de Malta Violeta e Chama Transmutadora • Templo Etérico: Caverna dos Símbolos (EUA) e Transilvânia',
         oracao: 'EU SOU um ser de Fogo Violeta, EU SOU a pureza que Deus deseja. Amado Mestre Saint Germain e Arcanjo Ezequiel, envolvam-me num pilar de Chama Violeta transmutadora. Consumam e dissolvam toda energia mal qualificada, carma negativo e limitação do passado, presente e futuro, transformando tudo em luz e liberdade.',
-		hierarquiaLabel: 'Hierarquia & Portadores do Raio Violeta',
+        hierarquiaLabel: 'Hierarquia & Portadores do Raio Violeta',
         hierarquia: [
           { nome: 'Elohim: Arcturus e Vitória', desc: 'Arquitetos do ritmo cósmico, da inovação e da liberdade evolutiva.' },
           { nome: 'Arcanjo e Arquia: Zadkiel e Ametista', desc: 'Senhores da invocação do Fogo Violeta, da misericórdia e do perdão liberador.' },
@@ -234,7 +271,7 @@ const PYRAMID_LEVELS = [
         atuacao: 'Inspira os grandes ciclos de renovação coletiva, sustenta os conselhos de luz da Terra e coordena a atuação integrada dos Sete Raios.',
         vibracoes: 'Dia: Todos os ciclos sagrados • Chakra: Estrela da Alma • Cor: Dourado e Branco Estelar • Símbolo: Sol Alado e Chama de Shambala • Templo Etérico: Shambala (Deserto de Gobi)',
         oracao: 'Grande Ancião dos Dias, Sanat Kumara, sustentai a Chama da Vida na Terra e em meu coração. Que a luz de Shambala inspire sabedoria, coragem e amor em toda a humanidade neste ciclo de renovação. Assim é.',
-		hierarquiaLabel: 'Conselho & Sustentadores',
+        hierarquiaLabel: 'Conselho & Sustentadores',
         hierarquia: [
           { nome: 'Sanat Kumara', desc: 'Regente primordial da Hierarquia Espiritual da Terra e guardião da Chama de Shambala.' },
           { nome: 'Senhor Gautama (Buda)', desc: 'Atual Senhor do Mundo, irradiando o equilíbrio sereno do Caminho do Meio.' },
@@ -257,7 +294,7 @@ const PYRAMID_LEVELS = [
         atuacao: 'Avalia os pedidos de dispensação espiritual, auxilia almas no planejamento de suas encarnações e harmoniza o saldo energético coletivo.',
         vibracoes: 'Dia: Solstícios e ciclos anuais • Chakra: Frontal e Coronário • Cor: Púrpura, Dourado e Branco • Símbolo: Balança de Luz e Roda do Tempo • Templo Etérico: Royal Teton',
         oracao: 'Amado Conselho Cármico, peço humildemente sabedoria e misericórdia para aprender com cada experiência da minha jornada. Que toda dívida ou desequilíbrio seja transmutado em consciência, paz e serviço ao bem comum. Assim é.',
-		hierarquiaLabel: 'Principais Representantes',
+        hierarquiaLabel: 'Principais Representantes',
         hierarquia: [
           { nome: 'Pórtia (Deusa da Justiça)', desc: 'Sustenta a balança entre a lei cósmica e a oportunidade de redenção.' },
           { nome: 'Kwan Yin (Deusa da Misericórdia)', desc: 'Irradia a compaixão infinita que suaviza o rigor da lei.' },
@@ -289,7 +326,7 @@ const PYRAMID_LEVELS = [
         atuacao: 'A verdadeira atuação dos Mestres e dos Raios sempre promove simplicidade, responsabilidade pessoal, paz, senso crítico e liberdade de consciência. Diante de qualquer ensinamento que gere vaidade, medo ou isolamento, o caminho seguro é o recolhimento, o estudo sério e o retorno à humildade.',
         vibracoes: '',
         oracao: '',
-		hierarquiaLabel: '',
+        hierarquiaLabel: '',
         hierarquia: []
       }
     ]
@@ -311,7 +348,7 @@ function createSacredSVG(type) {
         <line x1="68" y1="150" x2="132" y2="150" stroke-width="2" stroke-linecap="round"/>
       </g>
     `,
-'raio-azul': `
+    'raio-azul': `
       <circle cx="100" cy="100" r="82" stroke-width="1.1" stroke-dasharray="6 4" class="svg-orbit-cw" opacity="0.6"/>
       <circle cx="100" cy="100" r="68" stroke-width="0.9" stroke-dasharray="2 6" class="svg-orbit-ccw" opacity="0.45"/>
       <g class="svg-pulse">
@@ -437,16 +474,14 @@ function createSacredSVG(type) {
   return commonWrapperStart + (shapes[type] || shapes['chama-trina']) + commonWrapperEnd;
 }
 
-const savedAmbient = localStorage.getItem('atman_ambient_enabled');
 const state = {
   activeLevelIndex: 0,
-  activeEntityIndexByLevel: [0, 0, 0, 0],
+  activeEntityIndexByLevel: PYRAMID_LEVELS.map(() => 0),
   currentEntity: PYRAMID_LEVELS[0].entities[0],
   lastAppliedEntityId: null,
-  ambientEnabled: savedAmbient !== null
-    ? savedAmbient === 'true'
-    : !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  isNarrating: false,
+  ambientEnabled: lerPreferenciaAmbiente(),
+  narrationState: 'parado',
+  bgCleanupTimer: null
 };
 
 let pendingSearchTerm = '';
@@ -495,16 +530,22 @@ function renderPyramid() {
       slide.dataset.entityIndex = String(entityIdx);
       slide.dataset.entityId = entity.id;
 
+      const safeLevelTitle = escapeHtml(level.shortTitle);
+      const safeTrono = escapeHtml(entity.trono);
+      const safeName = escapeHtml(entity.name);
+      const safeGreeting = escapeHtml(entity.greeting);
+      const safeId = escapeHtml(entity.id);
+
       slide.innerHTML = `
         <div class="entity-card">
           <div class="w-full flex items-center justify-center mb-1">
             <span class="card-badge-pill opacity-90 truncate max-w-full">
-              ${level.shortTitle} • ${entity.trono}
+              ${safeLevelTitle} • ${safeTrono}
             </span>
           </div>
 
           <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-tight mt-1 mb-1">
-            ${entity.name}
+            ${safeName}
           </h1>
 
           <div class="my-1 sm:my-2 flex items-center justify-center">
@@ -513,16 +554,16 @@ function renderPyramid() {
 
           <div class="mt-1 mb-4 flex flex-col items-center px-2">
             <p class="text-sm sm:text-[15px] italic opacity-90 leading-relaxed">
-              “${entity.greeting}”
+              “${safeGreeting}”
             </p>
           </div>
 
           <button
             type="button"
-            data-read-entity="${entity.id}"
+            data-read-entity="${safeId}"
             class="card-read-btn w-full sm:w-auto cursor-pointer active:scale-[0.98] shrink-0"
           >
-            leia sobre <span class="underline underline-offset-4 font-semibold">${entity.name}</span> aqui
+            leia sobre <span class="underline underline-offset-4 font-semibold">${safeName}</span> aqui
           </button>
         </div>
       `;
@@ -538,33 +579,53 @@ function renderPyramid() {
 }
 
 function setupObservers() {
+  if (!verticalContainer) return;
+
   let touchStartY = 0;
   let touchStartX = 0;
-  let touchIgnoredForScroll = false;
+  let touchTracking = false;
+  let touchStartTime = 0;
+
+  const resetTouchState = () => {
+    touchTracking = false;
+    touchStartX = 0;
+    touchStartY = 0;
+    touchStartTime = 0;
+  };
 
   verticalContainer.addEventListener('touchstart', (e) => {
+    resetTouchState();
     if (isAnyOverlayOpen()) return;
-    const card = e.target.closest('.entity-card');
-    if (card && card.scrollHeight > card.clientHeight) {
-      touchIgnoredForScroll = true;
-      return;
-    }
-    touchIgnoredForScroll = false;
     if (e.touches.length !== 1) return;
+    if (e.target.closest('button, a, input, textarea, select')) return;
+
+    const card = e.target.closest('.entity-card');
+    if (card && card.scrollHeight > card.clientHeight + 2) return;
+
     touchStartY = e.touches[0].clientY;
     touchStartX = e.touches[0].clientX;
+    touchStartTime = Date.now();
+    touchTracking = true;
   }, { passive: true });
 
-  verticalContainer.addEventListener('touchend', (e) => {
-    if (isAnyOverlayOpen() || touchIgnoredForScroll) {
-      touchIgnoredForScroll = false;
-      return;
-    }
-    if (e.changedTouches.length !== 1) return;
-    const deltaY = touchStartY - e.changedTouches[0].clientY;
-    const deltaX = touchStartX - e.changedTouches[0].clientX;
+  verticalContainer.addEventListener('touchcancel', resetTouchState, { passive: true });
 
-    if (Math.abs(deltaY) > 55 && Math.abs(deltaY) > Math.abs(deltaX) * 1.3) {
+  verticalContainer.addEventListener('touchend', (e) => {
+    if (!touchTracking) return;
+
+    const elapsed = Date.now() - touchStartTime;
+    const startY = touchStartY;
+    const startX = touchStartX;
+    resetTouchState();
+
+    if (isAnyOverlayOpen()) return;
+    if (e.changedTouches.length !== 1) return;
+    if (elapsed > 1000) return;
+
+    const deltaY = startY - e.changedTouches[0].clientY;
+    const deltaX = startX - e.changedTouches[0].clientX;
+
+    if (Math.abs(deltaY) > 55 && Math.abs(deltaY) > Math.abs(deltaX) * 1.35) {
       if (deltaY > 0 && state.activeLevelIndex < PYRAMID_LEVELS.length - 1) {
         const nextLevel = state.activeLevelIndex + 1;
         navigateTo(nextLevel, state.activeEntityIndexByLevel[nextLevel] || 0);
@@ -590,7 +651,11 @@ function setupObservers() {
           return;
         }
 
+        if (isProgrammaticScroll) return;
+
         const slideWidth = track.clientWidth || window.innerWidth;
+        if (slideWidth <= 0) return;
+
         const maxIdx = PYRAMID_LEVELS[levelIdx].entities.length - 1;
         const newEntityIdx = Math.min(
           maxIdx,
@@ -616,6 +681,11 @@ function navigateTo(levelIdx, entityIdx, openModalAfter = false) {
   const maxEntity = PYRAMID_LEVELS[clampedLevel].entities.length - 1;
   const clampedEntity = Math.min(maxEntity, Math.max(0, entityIdx));
 
+  if (openModalTimer) {
+    clearTimeout(openModalTimer);
+    openModalTimer = null;
+  }
+
   const wrapper = document.getElementById('pyramid-levels-wrapper');
   if (wrapper) {
     wrapper.style.transform = `translate3d(0, -${clampedLevel * 100}%, 0)`;
@@ -624,32 +694,44 @@ function navigateTo(levelIdx, entityIdx, openModalAfter = false) {
   const levelSection = verticalContainer.querySelector(`.pyramid-level[data-level-index="${clampedLevel}"]`);
   const track = levelSection ? levelSection.querySelector('.level-track') : null;
 
-    if (track) {
+  if (track) {
     const targetSlide = track.querySelector(`.entity-slide[data-entity-index="${clampedEntity}"]`);
     if (targetSlide) {
       clearTimeout(track._snapTimer);
+      const currentIdx = state.activeEntityIndexByLevel[clampedLevel] || 0;
+      const distance = Math.abs(clampedEntity - currentIdx);
 
-      if (openModalAfter) {
+      if (distance > 0 || track.scrollLeft !== targetSlide.offsetLeft) {
+        const shouldJump = openModalAfter || distance > 2;
+        const myToken = ++programmaticScrollToken;
 
+        isProgrammaticScroll = true;
         track.style.scrollSnapType = 'none';
-        track.style.scrollBehavior = 'auto';
-        track.scrollLeft = targetSlide.offsetLeft;
 
-        requestAnimationFrame(() => {
+        if (shouldJump) {
+          track.style.scrollBehavior = 'auto';
           track.scrollLeft = targetSlide.offsetLeft;
-          track.style.scrollBehavior = '';
-          track.style.scrollSnapType = '';
-        });
+          requestAnimationFrame(() => {
+            if (myToken !== programmaticScrollToken) return;
+            track.scrollLeft = targetSlide.offsetLeft;
+            track.style.scrollBehavior = '';
+            track.style.scrollSnapType = '';
+            isProgrammaticScroll = false;
+          });
+        } else {
+          track.scrollTo({
+            left: targetSlide.offsetLeft,
+            behavior: 'smooth'
+          });
+          track._snapTimer = setTimeout(() => {
+            if (myToken !== programmaticScrollToken) return;
+            track.style.scrollSnapType = '';
+            isProgrammaticScroll = false;
+          }, 450);
+        }
       } else {
-
-        track.style.scrollSnapType = 'none';
-        track.scrollTo({
-          left: targetSlide.offsetLeft,
-          behavior: 'smooth'
-        });
-        track._snapTimer = setTimeout(() => {
-          track.style.scrollSnapType = '';
-        }, 450);
+        track.style.scrollSnapType = '';
+        isProgrammaticScroll = false;
       }
     }
   }
@@ -658,7 +740,10 @@ function navigateTo(levelIdx, entityIdx, openModalAfter = false) {
 
   if (openModalAfter) {
     const entity = PYRAMID_LEVELS[clampedLevel].entities[clampedEntity];
-    setTimeout(() => openEntityModal(entity), 120);
+    openModalTimer = setTimeout(() => {
+      openModalTimer = null;
+      openEntityModal(entity);
+    }, 120);
   }
 }
 
@@ -674,24 +759,35 @@ function applyActiveEntity(levelIdx, entityIdx) {
 
   if (state.lastAppliedEntityId !== entity.id) {
     if (bgLayerA && bgLayerB) {
-      const incoming = activeBgSlot === 'a' ? bgLayerB : bgLayerA;
-      const outgoing = activeBgSlot === 'a' ? bgLayerA : bgLayerB;
-      incoming.style.transition = 'none';
-      incoming.style.opacity = '0';
-      incoming.style.zIndex = '1';
-      outgoing.style.zIndex = '0';
-      incoming.style.background = entity.bgGradient;
-      void incoming.offsetWidth;
-      incoming.style.transition = '';
-      incoming.style.opacity = '1';
-      incoming.classList.add('is-visible');
-      clearTimeout(state.bgCleanupTimer);
-      state.bgCleanupTimer = setTimeout(() => {
-        outgoing.classList.remove('is-visible');
-        outgoing.style.opacity = '0';
-      }, 680);
+      if (state.lastAppliedEntityId === null) {
+        bgLayerA.style.background = entity.bgGradient;
+        bgLayerA.style.opacity = '1';
+        bgLayerA.style.zIndex = '1';
+        bgLayerA.classList.add('is-visible');
+        bgLayerB.style.opacity = '0';
+        bgLayerB.style.zIndex = '0';
+        bgLayerB.classList.remove('is-visible');
+        activeBgSlot = 'a';
+      } else {
+        const incoming = activeBgSlot === 'a' ? bgLayerB : bgLayerA;
+        const outgoing = activeBgSlot === 'a' ? bgLayerA : bgLayerB;
+        incoming.style.transition = 'none';
+        incoming.style.opacity = '0';
+        incoming.style.zIndex = '1';
+        outgoing.style.zIndex = '0';
+        incoming.style.background = entity.bgGradient;
+        void incoming.offsetWidth;
+        incoming.style.transition = '';
+        incoming.style.opacity = '1';
+        incoming.classList.add('is-visible');
+        clearTimeout(state.bgCleanupTimer);
+        state.bgCleanupTimer = setTimeout(() => {
+          outgoing.classList.remove('is-visible');
+          outgoing.style.opacity = '0';
+        }, 680);
 
-      activeBgSlot = activeBgSlot === 'a' ? 'b' : 'a';
+        activeBgSlot = activeBgSlot === 'a' ? 'b' : 'a';
+      }
     }
     state.lastAppliedEntityId = entity.id;
   }
@@ -739,14 +835,15 @@ function renderMinimap() {
       dot.type = 'button';
       dot.draggable = false;
       dot.title = `${level.shortTitle}: ${entity.name}`;
+	  dot.setAttribute('role', 'tab');
       dot.setAttribute('aria-label', `${level.shortTitle}: ${entity.name}`);
       dot.setAttribute('aria-selected', String(isCurrent));
       dot.className = `rounded-full transition-all duration-200 cursor-pointer ${
         isCurrent
           ? 'w-3.5 h-1.5 sm:w-4 sm:h-1.5 opacity-100 scale-110'
           : isLevelSaved
-          ? 'w-2 h-1.5 opacity-60 hover:opacity-95'
-          : 'w-1.5 h-1.5 opacity-30 hover:opacity-80'
+            ? 'w-2 h-1.5 opacity-60 hover:opacity-95'
+            : 'w-1.5 h-1.5 opacity-30 hover:opacity-80'
       }`;
       dot.style.backgroundColor = 'currentColor';
       dot.addEventListener('dragstart', (e) => e.preventDefault());
@@ -776,8 +873,16 @@ function renderMinimap() {
 
   if (navUp) navUp.disabled = activeLevelIdx === 0;
   if (navDown) navDown.disabled = activeLevelIdx === PYRAMID_LEVELS.length - 1;
-  if (navLeft) navLeft.style.opacity = activeEntityIdx === 0 ? '0.35' : '1';
-  if (navRight) navRight.style.opacity = activeEntityIdx === activeLevel.entities.length - 1 ? '0.35' : '1';
+  if (navLeft) {
+    const atStart = activeEntityIdx === 0;
+    navLeft.style.opacity = atStart ? '0.35' : '1';
+    navLeft.setAttribute('aria-disabled', String(atStart));
+  }
+  if (navRight) {
+    const atEnd = activeEntityIdx === activeLevel.entities.length - 1;
+    navRight.style.opacity = atEnd ? '0.35' : '1';
+    navRight.setAttribute('aria-disabled', String(atEnd));
+  }
 }
 
 const ambientCanvas = document.getElementById('ambient-canvas');
@@ -956,15 +1061,6 @@ function updateAmbientToggleUI() {
   if (slash) slash.classList.toggle('hidden', state.ambientEnabled);
 }
 
-let currentUtterance = null;
-
-function stripHtmlCodes(rawHtml) {
-  const tempDiv = document.createElement('div');
-  tempDiv.innerHTML = String(rawHtml || '');
-  const cleanText = tempDiv.textContent || tempDiv.innerText || '';
-  return cleanText.replace(/\s*•\s*/g, '. ').replace(/\s+/g, ' ').trim();
-}
-
 function parseVibracoesItems(rawVibracoes) {
   return String(rawVibracoes || '')
     .split(/\s*•\s*/)
@@ -972,86 +1068,100 @@ function parseVibracoesItems(rawVibracoes) {
     .filter(Boolean);
 }
 
-function updateNarrationButtonUI(isPlaying) {
+function updateNarrationButtonUI(estado) {
+  state.narrationState = estado;
+
   const btn = document.getElementById('btn-narrate-entity');
+  const stopBtn = document.getElementById('btn-stop-narration');
   const playIcon = document.getElementById('narrate-icon-play');
-  const stopIcon = document.getElementById('narrate-icon-stop');
+  const pauseIcon = document.getElementById('narrate-icon-pause');
   const label = document.getElementById('narrate-btn-label');
   if (!btn || !label) return;
 
-  btn.setAttribute('aria-pressed', String(isPlaying));
-  if (playIcon) playIcon.classList.toggle('hidden', isPlaying);
-  if (stopIcon) stopIcon.classList.toggle('hidden', !isPlaying);
-  label.textContent = isPlaying ? 'Parar leitura' : 'Ouvir texto';
-}
-
-function stopNarration() {
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-  }
-  currentUtterance = null;
-  state.isNarrating = false;
-  updateNarrationButtonUI(false);
-}
-
-function startNarration(entity) {
-  if (!('speechSynthesis' in window)) {
-    const label = document.getElementById('narrate-btn-label');
-    if (label) label.textContent = 'Indisponível neste navegador';
+  if (estado === 'indisponivel') {
+    btn.disabled = true;
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', 'Narração indisponível neste navegador');
+    if (playIcon) playIcon.classList.remove('hidden');
+    if (pauseIcon) pauseIcon.classList.add('hidden');
+    if (stopBtn) stopBtn.classList.add('hidden');
+    label.textContent = 'Indisponível neste navegador';
     return;
   }
 
-  stopNarration();
+  btn.disabled = false;
+
+  if (estado === 'tocando') {
+    btn.setAttribute('aria-pressed', 'true');
+    btn.setAttribute('aria-label', 'Pausar leitura');
+    if (playIcon) playIcon.classList.add('hidden');
+    if (pauseIcon) pauseIcon.classList.remove('hidden');
+    if (stopBtn) stopBtn.classList.remove('hidden');
+    label.textContent = 'Pausar';
+  } else if (estado === 'pausado') {
+    btn.setAttribute('aria-pressed', 'true');
+    btn.setAttribute('aria-label', 'Retomar leitura');
+    if (playIcon) playIcon.classList.remove('hidden');
+    if (pauseIcon) pauseIcon.classList.add('hidden');
+    if (stopBtn) stopBtn.classList.remove('hidden');
+    label.textContent = 'Retomar';
+  } else {
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', 'Ouvir texto');
+    if (playIcon) playIcon.classList.remove('hidden');
+    if (pauseIcon) pauseIcon.classList.add('hidden');
+    if (stopBtn) stopBtn.classList.add('hidden');
+    label.textContent = 'Ouvir texto';
+  }
+}
+
+function stopNarration() {
+  if (window.AtmanNarrador && typeof window.AtmanNarrador.parar === 'function') {
+    window.AtmanNarrador.parar();
+  } else if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+  updateNarrationButtonUI('parado');
+}
+
+function buildNarrationBlocks(entity) {
+  if (entity.isWarningCard) {
+    return [
+      `${entity.name}.`,
+      `${entity.trono}.`,
+      `Nota de Esclarecimento: ${entity.fundamento}`,
+      `Alerta sobre Mistificação: ${entity.caracteristicas}`,
+      `Discernimento e Postura: ${entity.atuacao}`
+    ];
+  }
 
   const speechParts = [
-    `${stripHtmlCodes(entity.name)}.`,
-    `${stripHtmlCodes(entity.trono)}.`,
-    `Invocação: ${stripHtmlCodes(entity.greeting)}.`,
-    `Fundamento e Chama: ${stripHtmlCodes(entity.fundamento)}.`,
-    `Características e Virtudes: ${stripHtmlCodes(entity.caracteristicas)}.`,
-    `Atuação Espiritual: ${stripHtmlCodes(entity.atuacao)}.`
+    `${entity.name}.`,
+    `${entity.trono}.`,
+    `Invocação: ${entity.greeting}`,
+    `Fundamento e Chama: ${entity.fundamento}`,
+    `Características e Virtudes: ${entity.caracteristicas}`,
+    `Atuação Espiritual: ${entity.atuacao}`
   ];
 
   const vibracoesItems = parseVibracoesItems(entity.vibracoes);
   if (vibracoesItems.length > 0) {
-    speechParts.push(`Correspondências Vibracionais: ${stripHtmlCodes(vibracoesItems.join('. '))}.`);
+    speechParts.push(`Correspondências Vibracionais: ${vibracoesItems.join('. ')}.`);
   }
 
   if (Array.isArray(entity.hierarquia) && entity.hierarquia.length > 0) {
-    const labelHierarquia = stripHtmlCodes(entity.hierarquiaLabel || 'Hierarquia e Portadores do Raio');
-    const listaFalada = entity.hierarquia
-      .map((q) => `${stripHtmlCodes(q.nome)}: ${stripHtmlCodes(q.desc)}`)
-      .join('. ');
-    speechParts.push(`${labelHierarquia}: ${listaFalada}.`);
+    const labelHierarquia = entity.hierarquiaLabel || 'Hierarquia e Portadores do Raio';
+    speechParts.push(`${labelHierarquia}.`);
+    entity.hierarquia.forEach((q) => {
+      speechParts.push(`${q.nome}: ${q.desc}`);
+    });
   }
 
   if (entity.oracao) {
-    speechParts.push(`Oração e Decreto: ${stripHtmlCodes(entity.oracao)}.`);
+    speechParts.push(`Oração e Decreto: ${entity.oracao}`);
   }
-  
-  const utterance = new SpeechSynthesisUtterance(speechParts.join(' '));
-  currentUtterance = utterance;
-  utterance.lang = 'pt-BR';
-  utterance.rate = 1.0;
 
-  utterance.onstart = () => {
-    state.isNarrating = true;
-    updateNarrationButtonUI(true);
-  };
-  utterance.onend = () => {
-    currentUtterance = null;
-    state.isNarrating = false;
-    updateNarrationButtonUI(false);
-  };
-  utterance.onerror = () => {
-    currentUtterance = null;
-    state.isNarrating = false;
-    updateNarrationButtonUI(false);
-  };
-
-  state.isNarrating = true;
-  updateNarrationButtonUI(true);
-  window.speechSynthesis.speak(utterance);
+  return speechParts;
 }
 
 const detailModal = document.getElementById('detail-modal');
@@ -1067,7 +1177,7 @@ function findEntityById(id) {
 }
 
 function highlightAndScrollToTerm(container, rawTerm) {
-  if (!rawTerm) return;
+  if (!container || !rawTerm) return;
   const normTerm = normalizeText(rawTerm.trim());
   if (!normTerm) return;
 
@@ -1075,7 +1185,9 @@ function highlightAndScrollToTerm(container, rawTerm) {
     acceptNode(node) {
       if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
       const parent = node.parentElement;
-      if (!parent || parent.closest('#btn-narrate-entity')) return NodeFilter.FILTER_REJECT;
+      if (!parent || parent.closest('#modal-audio-controls, #btn-narrate-entity, #btn-stop-narration')) {
+        return NodeFilter.FILTER_REJECT;
+      }
       return NodeFilter.FILTER_ACCEPT;
     }
   });
@@ -1084,14 +1196,16 @@ function highlightAndScrollToTerm(container, rawTerm) {
   let currentNode;
 
   while ((currentNode = walker.nextNode())) {
-    const originalText = currentNode.nodeValue;
-    const normText = normalizeText(originalText);
-    const idx = normText.indexOf(normTerm);
+    const { originalText, normStr, mapStart, mapEnd } = normalizeCharMap(currentNode.nodeValue);
+    const idx = normStr.indexOf(normTerm);
 
-    if (idx !== -1) {
-      const before = originalText.slice(0, idx);
-      const match = originalText.slice(idx, idx + normTerm.length);
-      const after = originalText.slice(idx + normTerm.length);
+    if (idx !== -1 && idx + normTerm.length - 1 < mapEnd.length) {
+      const origStart = mapStart[idx];
+      const origEnd = mapEnd[idx + normTerm.length - 1];
+
+      const before = originalText.slice(0, origStart);
+      const match = originalText.slice(origStart, origEnd);
+      const after = originalText.slice(origEnd);
 
       const mark = document.createElement('mark');
       mark.className = 'search-highlight';
@@ -1118,7 +1232,9 @@ function highlightAndScrollToTerm(container, rawTerm) {
 function openEntityModal(entityOrId) {
   const data = typeof entityOrId === 'string'
     ? findEntityById(entityOrId)
-    : findEntityById(entityOrId.id);
+    : entityOrId && entityOrId.id
+      ? findEntityById(entityOrId.id)
+      : null;
   if (!data) return;
 
   const { level, entity } = data;
@@ -1136,18 +1252,14 @@ function openEntityModal(entityOrId) {
   const vibracoesItems = parseVibracoesItems(entity.vibracoes);
   const vibracoesHtml = vibracoesItems.length > 0
     ? `
-    <div class="p-4 rounded-2xl border space-y-1.5" style="border-color: var(--surface-border); background: var(--surface-hover);">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Correspondências Vibracionais</h3>
-      <div class="space-y-1">
-        ${vibracoesItems.map((item) => `<p class="text-xs sm:text-sm opacity-95 font-medium leading-relaxed">• ${item}</p>`).join('')}
+      <div class="p-4 rounded-2xl border space-y-1.5" style="border-color: var(--surface-border); background: var(--surface-hover);">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Correspondências Vibracionais</h3>
+        <div class="space-y-1">
+          ${vibracoesItems.map((item) => `<p class="text-xs sm:text-sm opacity-95 font-medium leading-relaxed">• ${escapeHtml(item)}</p>`).join('')}
+        </div>
       </div>
-    </div>
     `
     : '';
-
-  const bgHierarquia = entity.isLight
-    ? 'rgba(23, 23, 23, 0.14)'
-    : 'rgba(255, 255, 255, 0.20)';
 
   const bgOracao = entity.isLight
     ? 'rgba(23, 23, 23, 0.14)'
@@ -1155,21 +1267,21 @@ function openEntityModal(entityOrId) {
 
   const oracaoHtml = entity.oracao
     ? `
-    <div class="p-4 rounded-2xl border space-y-2" style="border-color: var(--surface-border); background: ${bgOracao};">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Oração / Decreto</h3>
-      <p class="text-xs sm:text-sm italic opacity-95 leading-relaxed">“${entity.oracao}”</p>
-    </div>
+      <div class="p-4 rounded-2xl border space-y-2" style="border-color: var(--surface-border); background: ${bgOracao};">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Oração / Decreto</h3>
+        <p class="text-xs sm:text-sm italic opacity-95 leading-relaxed">“${escapeHtml(entity.oracao)}”</p>
+      </div>
     `
     : '';
-	
+
   const hierarquiaHtml = Array.isArray(entity.hierarquia) && entity.hierarquia.length > 0
     ? `
-    <div class="p-4 rounded-2xl border space-y-2" style="border-color: var(--surface-border); background: var(--surface-hover);">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">${entity.hierarquiaLabel || 'Hierarquia & Portadores do Raio'}</h3>
-      <div class="space-y-1.5">
-        ${entity.hierarquia.map((q) => `<p class="text-xs sm:text-sm opacity-95 leading-relaxed">• <strong>${q.nome}:</strong> ${q.desc}</p>`).join('')}
+      <div class="p-4 rounded-2xl border space-y-2" style="border-color: var(--surface-border); background: var(--surface-hover);">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">${escapeHtml(entity.hierarquiaLabel || 'Hierarquia & Portadores do Raio')}</h3>
+        <div class="space-y-1.5">
+          ${entity.hierarquia.map((q) => `<p class="text-xs sm:text-sm opacity-95 leading-relaxed">• <strong>${escapeHtml(q.nome)}:</strong> ${escapeHtml(q.desc)}</p>`).join('')}
+        </div>
       </div>
-    </div>
     `
     : '';
 
@@ -1177,60 +1289,82 @@ function openEntityModal(entityOrId) {
 
   const bodyContentHtml = entity.isWarningCard
     ? `
-    <div class="space-y-1.5">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Nota de Esclarecimento</h3>
-      <p class="opacity-95">${entity.fundamento}</p>
-    </div>
+      <div class="space-y-1.5">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Nota de Esclarecimento</h3>
+        <p class="opacity-95">${escapeHtml(entity.fundamento)}</p>
+      </div>
 
-    <div class="space-y-1.5">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Alerta sobre Mistificação</h3>
-      <p class="opacity-95">${entity.caracteristicas}</p>
-    </div>
+      <div class="space-y-1.5">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Alerta sobre Mistificação</h3>
+        <p class="opacity-95">${escapeHtml(entity.caracteristicas)}</p>
+      </div>
 
-    <div class="space-y-1.5">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Discernimento e Postura</h3>
-      <p class="opacity-95">${entity.atuacao}</p>
-    </div>
+      <div class="space-y-1.5">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Discernimento e Postura</h3>
+        <p class="opacity-95">${escapeHtml(entity.atuacao)}</p>
+      </div>
     `
     : `
-    <div class="space-y-1.5">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-70">Fundamento & Chama</h3>
-      <p class="opacity-95">${entity.fundamento}</p>
-    </div>
+      <div class="space-y-1.5">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-70">Fundamento & Chama</h3>
+        <p class="opacity-95">${escapeHtml(entity.fundamento)}</p>
+      </div>
 
-    <div class="space-y-1.5">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-70">Características & Virtudes</h3>
-      <p class="opacity-95">${entity.caracteristicas}</p>
-    </div>
+      <div class="space-y-1.5">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-70">Características & Virtudes</h3>
+        <p class="opacity-95">${escapeHtml(entity.caracteristicas)}</p>
+      </div>
 
-    <div class="space-y-1.5">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-70">Atuação Espiritual</h3>
-      <p class="opacity-95">${entity.atuacao}</p>
-    </div>
+      <div class="space-y-1.5">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-70">Atuação Espiritual</h3>
+        <p class="opacity-95">${escapeHtml(entity.atuacao)}</p>
+      </div>
 
-    ${vibracoesHtml}
-    ${hierarquiaHtml}
-    ${oracaoHtml}
+      ${vibracoesHtml}
+      ${hierarquiaHtml}
+      ${oracaoHtml}
     `;
 
   modalBody.innerHTML = `
-    <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm" style="border-color: var(--surface-border); background: var(--surface-hover);">
+    <div
+      id="modal-audio-controls"
+      data-narrador-ignorar
+      class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm"
+      style="border-color: var(--surface-border); background: var(--surface-hover);"
+    >
       <span class="opacity-80 font-medium">Prefere ouvir?</span>
-      <button
-        id="btn-narrate-entity"
-        type="button"
-        aria-pressed="false"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-semibold cursor-pointer hover:opacity-85 active:scale-95 transition"
-        style="border-color: var(--surface-border); background: var(--surface-glass);"
-      >
-        <svg id="narrate-icon-play" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <polygon points="6 4 20 12 6 20 6 4" stroke-linejoin="round" />
-        </svg>
-        <svg id="narrate-icon-stop" class="w-3.5 h-3.5 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <rect x="6" y="6" width="12" height="12" rx="2" />
-        </svg>
-        <span id="narrate-btn-label">Ouvir texto</span>
-      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="btn-narrate-entity"
+          type="button"
+          aria-pressed="false"
+          aria-label="Ouvir texto"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-semibold cursor-pointer hover:opacity-85 active:scale-95 transition disabled:opacity-50 disabled:cursor-not-allowed"
+          style="border-color: var(--surface-border); background: var(--surface-glass);"
+        >
+          <svg id="narrate-icon-play" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="6 4 20 12 6 20 6 4" stroke-linejoin="round" />
+          </svg>
+          <svg id="narrate-icon-pause" class="w-3.5 h-3.5 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="6" y="4" width="4" height="16" rx="1" />
+            <rect x="14" y="4" width="4" height="16" rx="1" />
+          </svg>
+          <span id="narrate-btn-label">Ouvir texto</span>
+        </button>
+
+        <button
+          id="btn-stop-narration"
+          type="button"
+          title="Parar leitura"
+          aria-label="Parar leitura"
+          class="hidden inline-flex items-center justify-center w-8 h-8 rounded-full border cursor-pointer hover:opacity-85 active:scale-95 transition"
+          style="border-color: var(--surface-border); background: var(--surface-glass);"
+        >
+          <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="6" y="6" width="12" height="12" rx="2" />
+          </svg>
+        </button>
+      </div>
     </div>
 
     ${bodyContentHtml}
@@ -1239,15 +1373,39 @@ function openEntityModal(entityOrId) {
   const narrateBtn = document.getElementById('btn-narrate-entity');
   if (narrateBtn) {
     narrateBtn.addEventListener('click', () => {
-      if (state.isNarrating) stopNarration();
-      else startNarration(entity);
+      if (!window.AtmanNarrador || typeof window.AtmanNarrador.alternar !== 'function') {
+        updateNarrationButtonUI('indisponivel');
+        return;
+      }
+      window.AtmanNarrador.alternar(() => buildNarrationBlocks(entity), {
+        lang: 'pt-BR',
+        rate: 1.0,
+        pausaEntreBlocosMs: 500,
+        permitirPausa: true,
+        usarWakeLock: true,
+        onEstadoChange: updateNarrationButtonUI,
+        onIndisponivel: () => updateNarrationButtonUI('indisponivel')
+      });
     });
   }
 
-  document.getElementById('modal-color-label').innerHTML = `
-    <span class="inline-block w-3.5 h-3.5 rounded-full border" style="background: ${entity.bgGradient}; border-color: var(--surface-border);"></span>
-    Irradiação: ${entity.colorName}
-  `;
+  const stopBtn = document.getElementById('btn-stop-narration');
+  if (stopBtn) {
+    stopBtn.addEventListener('click', () => stopNarration());
+  }
+
+  updateNarrationButtonUI('parado');
+
+  const colorLabelEl = document.getElementById('modal-color-label');
+  if (colorLabelEl) {
+    colorLabelEl.innerHTML = '';
+    const swatch = document.createElement('span');
+    swatch.className = 'inline-block w-3.5 h-3.5 rounded-full border shrink-0';
+    swatch.style.background = entity.bgGradient;
+    swatch.style.borderColor = 'var(--surface-border)';
+    colorLabelEl.appendChild(swatch);
+    colorLabelEl.appendChild(document.createTextNode(`Irradiação: ${entity.colorName}`));
+  }
 
   modalBody.scrollTop = 0;
   detailModal.classList.remove('hidden');
@@ -1274,6 +1432,33 @@ const searchOverlay = document.getElementById('search-overlay');
 const searchInput = document.getElementById('search-input');
 const searchResultsEl = document.getElementById('search-results');
 const btnClearSearch = document.getElementById('btn-clear-search');
+
+function normalizeCharMap(rawText) {
+  const originalText = String(rawText || '').normalize('NFC');
+  let normStr = '';
+  const mapStart = [];
+  const mapEnd = [];
+
+  let i = 0;
+  while (i < originalText.length) {
+    const codePoint = originalText.codePointAt(i);
+    const charLen = codePoint > 0xffff ? 2 : 1;
+    const rawChar = originalText.slice(i, i + charLen);
+    const normChunk = rawChar
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+
+    for (let k = 0; k < normChunk.length; k++) {
+      normStr += normChunk[k];
+      mapStart.push(i);
+      mapEnd.push(i + charLen);
+    }
+    i += charLen;
+  }
+
+  return { originalText, normStr, mapStart, mapEnd };
+}
 
 function normalizeText(str) {
   return str.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -1307,14 +1492,16 @@ function getMatchSnippet(entity, normQuery) {
 
   for (const f of fields) {
     if (!f.text) continue;
-    const normField = normalizeText(f.text);
-    const idx = normField.indexOf(normQuery);
-    if (idx !== -1) {
-      const start = Math.max(0, idx - 32);
-      const end = Math.min(f.text.length, idx + normQuery.length + 58);
+    const { originalText, normStr, mapStart, mapEnd } = normalizeCharMap(f.text);
+    const idx = normStr.indexOf(normQuery);
+    if (idx !== -1 && idx + normQuery.length - 1 < mapEnd.length) {
+      const origStart = mapStart[idx];
+      const origEnd = mapEnd[idx + normQuery.length - 1];
+      const start = Math.max(0, origStart - 32);
+      const end = Math.min(originalText.length, origEnd + 58);
       const prefix = start > 0 ? '...' : '';
-      const suffix = end < f.text.length ? '...' : '';
-      return `${f.label}: ${prefix}${f.text.slice(start, end)}${suffix}`;
+      const suffix = end < originalText.length ? '...' : '';
+      return `${f.label}: ${prefix}${originalText.slice(start, end)}${suffix}`;
     }
   }
   return `${entity.trono} • “${entity.greeting}”`;
@@ -1351,7 +1538,7 @@ function renderSearchResults(rawQuery) {
   if (matches.length === 0) {
     searchResultsEl.innerHTML = `
       <div class="p-8 text-center opacity-75 text-sm">
-        Nenhum raio ou mestre encontrado para “<strong>${query}</strong>”. Tente termos como <em>Miguel, cura, violeta, Saint Germain, amor, sabedoria</em> ou <em>El Morya</em>.
+        Nenhum raio ou mestre encontrado para “<strong>${escapeHtml(query)}</strong>”. Tente termos como <em>Miguel, cura, violeta, Saint Germain, amor, sabedoria</em> ou <em>El Morya</em>.
       </div>
     `;
     return;
@@ -1360,23 +1547,23 @@ function renderSearchResults(rawQuery) {
   searchResultsEl.innerHTML = matches
     .map(
       (item) => `
-      <button
-        type="button"
-        data-jump-level="${item.lIdx}"
-        data-jump-entity="${item.eIdx}"
-        class="w-full text-left px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer"
-      >
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="inline-block w-2.5 h-2.5 rounded-full shrink-0 border" style="background-color: ${item.entity.bgColor}; border-color: var(--surface-border);"></span>
-            <span class="font-display font-bold text-sm sm:text-base truncate">${item.entity.name}</span>
-            <span class="text-[11px] uppercase tracking-wider opacity-65 shrink-0">• ${item.level.shortTitle}</span>
+        <button
+          type="button"
+          data-jump-level="${item.lIdx}"
+          data-jump-entity="${item.eIdx}"
+          class="w-full text-left px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-[var(--surface-hover)] transition cursor-pointer"
+        >
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full shrink-0 border" style="background-color: ${escapeHtml(item.entity.bgColor)}; border-color: var(--surface-border);"></span>
+              <span class="font-display font-bold text-sm sm:text-base truncate">${escapeHtml(item.entity.name)}</span>
+              <span class="text-[11px] uppercase tracking-wider opacity-65 shrink-0">• ${escapeHtml(item.level.shortTitle)}</span>
+            </div>
+            <p class="text-xs opacity-80 mt-1 line-clamp-2">${escapeHtml(item.snippet)}</p>
           </div>
-          <p class="text-xs opacity-80 mt-1 line-clamp-2">${item.snippet}</p>
-        </div>
-        <span class="text-xs font-semibold opacity-70 shrink-0">Ir →</span>
-      </button>
-    `
+          <span class="text-xs font-semibold opacity-70 shrink-0">Ir →</span>
+        </button>
+      `
     )
     .join('');
 }
@@ -1384,7 +1571,7 @@ function renderSearchResults(rawQuery) {
 function bindEvents() {
   document.getElementById('btn-toggle-ambient').addEventListener('click', () => {
     state.ambientEnabled = !state.ambientEnabled;
-    localStorage.setItem('atman_ambient_enabled', String(state.ambientEnabled));
+    salvarPreferenciaAmbiente(state.ambientEnabled);
     updateAmbientToggleUI();
     if (state.ambientEnabled) {
       startAmbientAnimation();
@@ -1439,6 +1626,7 @@ function bindEvents() {
   });
 
   window.addEventListener('beforeunload', stopNarration);
+  window.addEventListener('pagehide', stopNarration);
 
   window.addEventListener('wheel', (e) => {
     if (!isAnyOverlayOpen()) return;
@@ -1450,22 +1638,37 @@ function bindEvents() {
     if (e.target === detailModal) closeEntityModal();
   });
 
-  let overlayTouchStartX = 0;
-  let overlayTouchStartY = 0;
+  [detailModal, searchOverlay].filter(Boolean).forEach((overlayEl) => {
+    let overlayTouchStartX = 0;
+    let overlayTouchStartY = 0;
+    let overlayTouchActive = false;
 
-  [detailModal, searchOverlay].forEach((overlayEl) => {
+    const resetOverlayTouch = () => {
+      overlayTouchActive = false;
+      overlayTouchStartX = 0;
+      overlayTouchStartY = 0;
+    };
+
     overlayEl.addEventListener('touchstart', (e) => {
+      resetOverlayTouch();
       if (e.touches.length !== 1) return;
       overlayTouchStartX = e.touches[0].clientX;
       overlayTouchStartY = e.touches[0].clientY;
+      overlayTouchActive = true;
     }, { passive: true });
 
+    overlayEl.addEventListener('touchcancel', resetOverlayTouch, { passive: true });
+    overlayEl.addEventListener('touchend', resetOverlayTouch, { passive: true });
+
     overlayEl.addEventListener('touchmove', (e) => {
-      if (e.touches.length !== 1) return;
+      if (!overlayTouchActive || e.touches.length !== 1) return;
       const dx = Math.abs(e.touches[0].clientX - overlayTouchStartX);
       const dy = Math.abs(e.touches[0].clientY - overlayTouchStartY);
       const insideScrollable = e.target.closest('#modal-body, #search-results');
-      if (!insideScrollable || dx > dy) e.preventDefault();
+
+      if (!insideScrollable || dx > dy) {
+        e.preventDefault();
+      }
     }, { passive: false });
   });
 
@@ -1523,10 +1726,21 @@ function bindEvents() {
   });
 }
 
-renderPyramid();
-setupObservers();
-applyActiveEntity(0, 0);
-initAmbientParticles();
-updateAmbientToggleUI();
-startAmbientAnimation();
-bindEvents();
+function initAppFraternidade() {
+  if (appFraternidadeInitialized) return;
+  appFraternidadeInitialized = true;
+
+  renderPyramid();
+  setupObservers();
+  applyActiveEntity(0, 0);
+  initAmbientParticles();
+  updateAmbientToggleUI();
+  startAmbientAnimation();
+  bindEvents();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initAppFraternidade);
+} else {
+  initAppFraternidade();
+}

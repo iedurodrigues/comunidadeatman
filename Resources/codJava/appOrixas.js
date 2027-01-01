@@ -1,11 +1,191 @@
 let ultimaCorAplicada = '';
 let isProgrammaticScroll = false;
+let programmaticScrollToken = 0;
+let openModalTimer = null;
+let appOrixasInitialized = false;
+
+const STORAGE_KEY_AMBIENT = 'atman_ambient_enabled';
+
+const DICIONARIO_FONETICO_ORIXAS = {
+  'Orixás Funfuns e a Mãe Divina': 'Orixás Fumfúns e a Mãe Divina',
+  'Kosi ewé, kosi Orixá': 'Côsi euê, côsi Orixá',
+  'Ibòrú, Ibòyè, Ibòsísẹ́': 'Iború, Iboiê, Ibocicé',
+  'Laroyê Exu! Exu é Mojubá!': 'Laroiê Echú! Echú é Mojubá!',
+  'Logun Ô!': 'Logúm Ô!',
+  'Locirê Logun!': 'Locirê Logúm!',
+  'Ewê Ô!': 'Euê Ô!',
+  'Ewé Assá!': 'Euê Assá!',
+  'Akirô Obá Iê': 'Aquirô Obá Iê',
+  'Kaô Kabecilê': 'Caô Cabecilê',
+  'Ora Iê Iê': 'Orá Iê Iê',
+  'Adoci Yabá': 'Adoci Iabá',
+  'Ìbà Olookun': 'Ibá Olocúm',
+  'Ìbà Onilé': 'Ibá Onilê',
+  'Ìbà Iku': 'Ibá Icú',
+  'Mojubá Ilê': 'Mojubá Ilê',
+  'Iroko Issô': 'Irôcô Issô',
+  'Okê Caboclo': 'Oquê Caboclo',
+  'Okê Arô': 'Oquê Arô',
+  'Saluba Nanã': 'Salubá Nanã',
+  'Rirrô Euá': 'Rirrô Euá',
+  'Oni Beijada': 'Oni Beijada',
+  'Exus Mirins': 'Echús Mirins',
+  'Oyá Mesan': 'Oiá Messã',
+  'Oyá Balé': 'Oiá Balé',
+  'Oyá Padê': 'Oiá Padê',
+  'Oyá Topé': 'Oiá Topé',
+  'Oiá-Tempo': 'Oiá Têmpo',
+  'Logun-Edé': 'Logúm-Edé',
+  'Exê Babá': 'Echê Babá',
+  'axis mundi': 'áxis múndi',
+  'Olodumare': 'Olodumarê',
+  'Obatalá': 'Obatalá',
+  'Oxalufã': 'Ochalufã',
+  'Oxaguiã': 'Ochaguiã',
+  'Odudua': 'Oduduá',
+  'Olorum': 'Olorúm',
+  'Funfuns': 'Fumfúns',
+  'Oxalá': 'Ochalá',
+  'Oxum': 'Ochúm',
+  'Oxóssi': 'Ochóssi',
+  'Oxumaré': 'Ochumarê',
+  'Olocum': 'Olocúm',
+  'Olookun': 'Olocúm',
+  'Oromilá': 'Oromilá',
+  'Xangô': 'Changô',
+  'Oxê': 'Ochê',
+  'Ogunhê': 'Ogunhê',
+  'Xoroquê': 'Choroquê',
+  'Obaluaê': 'Obaluaê',
+  'Ajagun': 'Ajagúm',
+  'Jagun': 'Jagúm',
+  'Xapanã': 'Chapanã',
+  'Sapatá': 'Sapatá',
+  'Iemanjá': 'Iemanjá',
+  'Asesú': 'Asesú',
+  'Ogunté': 'Ogunté',
+  'Sessu': 'Sessú',
+  'Sobá': 'Sobá',
+  'Iroko': 'Irôcô',
+  'Danko': 'Dancô',
+  'Elegbara': 'Elegbará',
+  'Elegbá': 'Elegbá',
+  'Enugbarijó': 'Enugbarijô',
+  'Laroyê': 'Laroiê',
+  'Mojubá': 'Mojubá',
+  'Logunan': 'Logunã',
+  'Bessém': 'Bessém',
+  'Daná-Daná': 'Daná-Daná',
+  'Ibualama': 'Ibualama',
+  'Mutalambo': 'Mutalambo',
+  'Erinlé': 'Erinlé',
+  'Inlé': 'Inlé',
+  'Otin': 'Otím',
+  'Abebê': 'Abebê',
+  'Ipondá': 'Ipondá',
+  'Opará': 'Opará',
+  'Apará': 'Apará',
+  'Abalô': 'Abalô',
+  'Pandá': 'Pandá',
+  'Karê': 'Carê',
+  'Afonjá': 'Afonjá',
+  'Aganju': 'Aganjú',
+  'Airá': 'Airá',
+  'Baru': 'Barú',
+  'Oyó': 'Oió',
+  'Ossain': 'Ossãe',
+  'Agué': 'Aguê',
+  'Katendê': 'Catendê',
+  'Egunitá': 'Egunitá',
+  'Kaliê': 'Caliê',
+  'Eparrey': 'Eparrêi',
+  'Oyá': 'Oiá',
+  'Buruquê': 'Buruquê',
+  'Omolu': 'Omolú',
+  'Yewá': 'Ieuá',
+  'Euá': 'Euá',
+  'Yabás': 'Iabás',
+  'Yabá': 'Iabá',
+  'Orunmilá': 'Orunmilá',
+  'Eleripin': 'Eleripím',
+  'Odùs': 'Odús',
+  'Ikin': 'Iquím',
+  'akokô': 'acocô',
+  'Onilé': 'Onilê',
+  'Orun': 'Orúm',
+  'Aiyê': 'Aiê',
+  'Ilê': 'Ilê',
+  'Ori': 'Orí',
+  'Iku': 'Icú',
+  'Exus': 'Echús',
+  'Xetruá': 'Chetruá',
+  'Optchá': 'Optchá',
+  'Navizala': 'Navizala',
+  'Ibejada': 'Ibejada',
+  'Erês': 'Erês',
+  'Doum': 'Doum',
+  'Eguns': 'Egúns',
+  'Egum': 'Egúm',
+  'Kundalini': 'Cundalini',
+  'Shakti': 'Chácti',
+  'Kali': 'Cáli',
+  'Chakras': 'Chácras',
+  'Chakra': 'Chácra',
+  'Ptah-Hotep': 'Ptá-Rótep',
+  'Ptah': 'Ptá',
+  'Thoth': 'Tóti',
+  'Maat': 'Maát',
+  'Hathor': 'Rátor',
+  'Neith': 'Nêiti',
+  'Sekhmet': 'Sékmet',
+  'Seshat': 'Séchat',
+  'Djed': 'Djéd',
+  'Upuaut': 'Upuáuti',
+  'Nunet': 'Nunêt',
+  'Hapi': 'Rápi',
+  'Tefnut': 'Tefnút',
+  'Bastet': 'Bástet',
+  'Bes': 'Bés',
+  'Tânatos': 'Tânatos',
+  'Hécate': 'Écate',
+  'Héracles': 'Eracles',
+  'Tique': 'Tíque',
+  'Asclépio': 'Asclépio',
+  'Onúris': 'Onúris'
+};
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function readLocalStorage(key) {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function writeLocalStorage(key, value) {
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // Armazenamento indisponível (ex.: navegação privada restrita)
+  }
+}
 
 function atualizarCorNavegador(corHex) {
-  if (ultimaCorAplicada === corHex) return;
+  if (!corHex || ultimaCorAplicada === corHex) return;
   ultimaCorAplicada = corHex;
   document.documentElement.style.backgroundColor = corHex;
-  document.body.style.backgroundColor = corHex;
+  if (document.body) {
+    document.body.style.backgroundColor = corHex;
+  }
 
   let meta = document.querySelector('meta[name="theme-color"]');
   if (!meta) {
@@ -1217,17 +1397,17 @@ function createSacredSVG(type) {
 
   return commonWrapperStart + (shapes[type] || shapes['apex-crown']) + commonWrapperEnd;
 }
-
-const savedAmbient = localStorage.getItem('atman_ambient_enabled');
+const savedAmbient = readLocalStorage(STORAGE_KEY_AMBIENT);
 const state = {
   activeLevelIndex: 0,
-  activeEntityIndexByLevel: [0, 0, 0, 0, 0],
+  activeEntityIndexByLevel: PYRAMID_LEVELS.map(() => 0),
   currentEntity: PYRAMID_LEVELS[0].entities[0],
   lastAppliedEntityId: null,
   ambientEnabled: savedAmbient !== null
     ? savedAmbient === 'true'
     : !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  isNarrating: false,
+  narrationState: 'parado',
+  bgCleanupTimer: null
 };
 
 let pendingSearchTerm = '';
@@ -1239,20 +1419,30 @@ let activeBgSlot = 'a';
 const minimapEl = document.getElementById('pyramid-minimap');
 const minimapLevelNameEl = document.getElementById('minimap-level-name');
 const minimapPositionEl = document.getElementById('minimap-position');
+const detailModal = document.getElementById('detail-modal');
+const searchOverlay = document.getElementById('search-overlay');
+const searchInput = document.getElementById('search-input');
+const searchResultsEl = document.getElementById('search-results');
+const btnClearSearch = document.getElementById('btn-clear-search');
+const ambientCanvas = document.getElementById('ambient-canvas');
+const ambientCtx = ambientCanvas ? ambientCanvas.getContext('2d') : null;
 
 function isAnyOverlayOpen() {
-  return (
-    !detailModal.classList.contains('hidden') ||
-    !searchOverlay.classList.contains('hidden')
-  );
+  const detailOpen = detailModal ? !detailModal.classList.contains('hidden') : false;
+  const searchOpen = searchOverlay ? !searchOverlay.classList.contains('hidden') : false;
+  return detailOpen || searchOpen;
 }
 
 function syncOverlayLockState() {
-  document.body.classList.toggle('is-overlay-open', isAnyOverlayOpen());
+  if (document.body) {
+    document.body.classList.toggle('is-overlay-open', isAnyOverlayOpen());
+  }
 }
 
 function renderPyramid() {
+  if (!verticalContainer) return;
   verticalContainer.innerHTML = '';
+
   const wrapper = document.createElement('div');
   wrapper.id = 'pyramid-levels-wrapper';
 
@@ -1276,16 +1466,22 @@ function renderPyramid() {
       slide.dataset.entityIndex = String(entityIdx);
       slide.dataset.entityId = entity.id;
 
+      const safeLevelTitle = escapeHtml(level.shortTitle);
+      const safeTrono = escapeHtml(entity.trono);
+      const safeName = escapeHtml(entity.name);
+      const safeGreeting = escapeHtml(entity.greeting);
+      const safeId = escapeHtml(entity.id);
+
       slide.innerHTML = `
         <div class="entity-card">
           <div class="w-full flex items-center justify-center mb-1">
             <span class="card-badge-pill opacity-90 truncate max-w-full">
-              ${level.shortTitle} • ${entity.trono}
+              ${safeLevelTitle} • ${safeTrono}
             </span>
           </div>
 
           <h1 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight mt-1 mb-1">
-            ${entity.name}
+            ${safeName}
           </h1>
 
           <div class="my-1 sm:my-2 flex items-center justify-center">
@@ -1297,16 +1493,16 @@ function renderPyramid() {
               Saudação:
             </span>
             <p class="text-sm sm:text-base md:text-lg italic opacity-95 leading-relaxed">
-              “${entity.greeting}”
+              “${safeGreeting}”
             </p>
           </div>
 
           <button
             type="button"
-            data-read-entity="${entity.id}"
+            data-read-entity="${safeId}"
             class="card-read-btn w-full sm:w-auto cursor-pointer active:scale-[0.98] shrink-0"
           >
-            leia sobre <span class="underline underline-offset-4 font-semibold">${entity.name}</span> aqui
+            leia sobre <span class="underline underline-offset-4 font-semibold">${safeName}</span> aqui
           </button>
         </div>
       `;
@@ -1322,25 +1518,53 @@ function renderPyramid() {
 }
 
 function setupObservers() {
+  if (!verticalContainer) return;
+
   let touchStartY = 0;
   let touchStartX = 0;
+  let touchTracking = false;
+  let touchStartTime = 0;
+
+  const resetTouchState = () => {
+    touchTracking = false;
+    touchStartX = 0;
+    touchStartY = 0;
+    touchStartTime = 0;
+  };
 
   verticalContainer.addEventListener('touchstart', (e) => {
+    resetTouchState();
     if (isAnyOverlayOpen()) return;
-    const card = e.target.closest('.entity-card');
-    if (card && card.scrollHeight > card.clientHeight) return; 
     if (e.touches.length !== 1) return;
+    if (e.target.closest('button, a, input, textarea, select')) return;
+
+    const card = e.target.closest('.entity-card');
+    if (card && card.scrollHeight > card.clientHeight + 2) return;
+
     touchStartY = e.touches[0].clientY;
     touchStartX = e.touches[0].clientX;
+    touchStartTime = Date.now();
+    touchTracking = true;
   }, { passive: true });
 
+  verticalContainer.addEventListener('touchcancel', resetTouchState, { passive: true });
+
   verticalContainer.addEventListener('touchend', (e) => {
+    if (!touchTracking) return;
+
+    const elapsed = Date.now() - touchStartTime;
+    const startY = touchStartY;
+    const startX = touchStartX;
+    resetTouchState();
+
     if (isAnyOverlayOpen()) return;
     if (e.changedTouches.length !== 1) return;
-    const deltaY = touchStartY - e.changedTouches[0].clientY;
-    const deltaX = touchStartX - e.changedTouches[0].clientX;
+    if (elapsed > 1000) return;
 
-    if (Math.abs(deltaY) > 55 && Math.abs(deltaY) > Math.abs(deltaX) * 1.3) {
+    const deltaY = startY - e.changedTouches[0].clientY;
+    const deltaX = startX - e.changedTouches[0].clientX;
+
+    if (Math.abs(deltaY) > 55 && Math.abs(deltaY) > Math.abs(deltaX) * 1.35) {
       if (deltaY > 0 && state.activeLevelIndex < PYRAMID_LEVELS.length - 1) {
         const nextLevel = state.activeLevelIndex + 1;
         navigateTo(nextLevel, state.activeEntityIndexByLevel[nextLevel] || 0);
@@ -1365,10 +1589,12 @@ function setupObservers() {
           }
           return;
         }
-		
-		if (isProgrammaticScroll) return;
+
+        if (isProgrammaticScroll) return;
 
         const slideWidth = track.clientWidth || window.innerWidth;
+        if (slideWidth <= 0) return;
+
         const maxIdx = PYRAMID_LEVELS[levelIdx].entities.length - 1;
         const newEntityIdx = Math.min(
           maxIdx,
@@ -1390,9 +1616,16 @@ function setupObservers() {
 }
 
 function navigateTo(levelIdx, entityIdx, openModalAfter = false) {
+  if (!verticalContainer) return;
+
   const clampedLevel = Math.min(PYRAMID_LEVELS.length - 1, Math.max(0, levelIdx));
   const maxEntity = PYRAMID_LEVELS[clampedLevel].entities.length - 1;
   const clampedEntity = Math.min(maxEntity, Math.max(0, entityIdx));
+
+  if (openModalTimer) {
+    clearTimeout(openModalTimer);
+    openModalTimer = null;
+  }
 
   const wrapper = document.getElementById('pyramid-levels-wrapper');
   if (wrapper) {
@@ -1409,30 +1642,37 @@ function navigateTo(levelIdx, entityIdx, openModalAfter = false) {
       const currentIdx = state.activeEntityIndexByLevel[clampedLevel] || 0;
       const distance = Math.abs(clampedEntity - currentIdx);
 
-      // Se for modal ou pulo longo (> 2 cards), salta direto para não estourar a GPU do iOS
-      const shouldJump = openModalAfter || distance > 2;
+      if (distance > 0 || track.scrollLeft !== targetSlide.offsetLeft) {
+        const shouldJump = openModalAfter || distance > 2;
+        const myToken = ++programmaticScrollToken;
 
-      isProgrammaticScroll = true;
-      track.style.scrollSnapType = 'none';
+        isProgrammaticScroll = true;
+        track.style.scrollSnapType = 'none';
 
-      if (shouldJump) {
-        track.style.scrollBehavior = 'auto';
-        track.scrollLeft = targetSlide.offsetLeft;
-        requestAnimationFrame(() => {
+        if (shouldJump) {
+          track.style.scrollBehavior = 'auto';
           track.scrollLeft = targetSlide.offsetLeft;
-          track.style.scrollBehavior = '';
-          track.style.scrollSnapType = '';
-          isProgrammaticScroll = false;
-        });
+          requestAnimationFrame(() => {
+            if (myToken !== programmaticScrollToken) return;
+            track.scrollLeft = targetSlide.offsetLeft;
+            track.style.scrollBehavior = '';
+            track.style.scrollSnapType = '';
+            isProgrammaticScroll = false;
+          });
+        } else {
+          track.scrollTo({
+            left: targetSlide.offsetLeft,
+            behavior: 'smooth'
+          });
+          track._snapTimer = setTimeout(() => {
+            if (myToken !== programmaticScrollToken) return;
+            track.style.scrollSnapType = '';
+            isProgrammaticScroll = false;
+          }, 450);
+        }
       } else {
-        track.scrollTo({
-          left: targetSlide.offsetLeft,
-          behavior: 'smooth'
-        });
-        track._snapTimer = setTimeout(() => {
-          track.style.scrollSnapType = '';
-          isProgrammaticScroll = false;
-        }, 450);
+        track.style.scrollSnapType = '';
+        isProgrammaticScroll = false;
       }
     }
   }
@@ -1441,15 +1681,20 @@ function navigateTo(levelIdx, entityIdx, openModalAfter = false) {
 
   if (openModalAfter) {
     const entity = PYRAMID_LEVELS[clampedLevel].entities[clampedEntity];
-    setTimeout(() => openEntityModal(entity), 120);
+    openModalTimer = setTimeout(() => {
+      openModalTimer = null;
+      openEntityModal(entity);
+    }, 120);
   }
 }
 
 function applyActiveEntity(levelIdx, entityIdx) {
+  const level = PYRAMID_LEVELS[levelIdx];
+  const entity = level ? level.entities[entityIdx] : null;
+  if (!level || !entity) return;
+
   state.activeLevelIndex = levelIdx;
   state.activeEntityIndexByLevel[levelIdx] = entityIdx;
-
-  const entity = PYRAMID_LEVELS[levelIdx].entities[entityIdx];
   state.currentEntity = entity;
 
   document.documentElement.style.setProperty('--bg-color', entity.bgColor);
@@ -1457,44 +1702,53 @@ function applyActiveEntity(levelIdx, entityIdx) {
 
   if (state.lastAppliedEntityId !== entity.id) {
     if (bgLayerA && bgLayerB) {
-      const incoming = activeBgSlot === 'a' ? bgLayerB : bgLayerA;
-      const outgoing = activeBgSlot === 'a' ? bgLayerA : bgLayerB;
-      incoming.style.transition = 'none';
-      incoming.style.opacity = '0';
-      incoming.style.zIndex = '1';
-      outgoing.style.zIndex = '0';
-      incoming.style.background = entity.bgGradient;
-      void incoming.offsetWidth;
-      incoming.style.transition = '';
-      incoming.style.opacity = '1';
-      incoming.classList.add('is-visible');
-      clearTimeout(state.bgCleanupTimer);
-      state.bgCleanupTimer = setTimeout(() => {
-        outgoing.classList.remove('is-visible');
-        outgoing.style.opacity = '0';
-      }, 680);
+      if (state.lastAppliedEntityId === null) {
+        bgLayerA.style.background = entity.bgGradient;
+        bgLayerA.style.opacity = '1';
+        bgLayerA.style.zIndex = '1';
+        bgLayerA.classList.add('is-visible');
+        bgLayerB.style.opacity = '0';
+        bgLayerB.style.zIndex = '0';
+        bgLayerB.classList.remove('is-visible');
+        activeBgSlot = 'a';
+      } else {
+        const incoming = activeBgSlot === 'a' ? bgLayerB : bgLayerA;
+        const outgoing = activeBgSlot === 'a' ? bgLayerA : bgLayerB;
+        incoming.style.transition = 'none';
+        incoming.style.opacity = '0';
+        incoming.style.zIndex = '1';
+        outgoing.style.zIndex = '0';
+        incoming.style.background = entity.bgGradient;
+        void incoming.offsetWidth;
+        incoming.style.transition = '';
+        incoming.style.opacity = '1';
+        incoming.classList.add('is-visible');
+        clearTimeout(state.bgCleanupTimer);
+        state.bgCleanupTimer = setTimeout(() => {
+          outgoing.classList.remove('is-visible');
+          outgoing.style.opacity = '0';
+        }, 680);
 
-      activeBgSlot = activeBgSlot === 'a' ? 'b' : 'a';
+        activeBgSlot = activeBgSlot === 'a' ? 'b' : 'a';
+      }
     }
     state.lastAppliedEntityId = entity.id;
   }
 
-  if (entity.isLight) {
-    document.body.classList.remove('theme-dark');
-    document.body.classList.add('theme-light');
-  } else {
-    document.body.classList.remove('theme-light');
-    document.body.classList.add('theme-dark');
+  if (document.body) {
+    if (entity.isLight) {
+      document.body.classList.remove('theme-dark');
+      document.body.classList.add('theme-light');
+    } else {
+      document.body.classList.remove('theme-light');
+      document.body.classList.add('theme-dark');
+    }
   }
 
   document.querySelectorAll('.entity-slide').forEach((slide) => {
     const sLevel = Number(slide.dataset.levelIndex);
     const sEntity = Number(slide.dataset.entityIndex);
-    if (sLevel === levelIdx && sEntity === entityIdx) {
-      slide.classList.add('is-active');
-    } else {
-      slide.classList.remove('is-active');
-    }
+    slide.classList.toggle('is-active', sLevel === levelIdx && sEntity === entityIdx);
   });
 
   renderMinimap();
@@ -1522,14 +1776,15 @@ function renderMinimap() {
       dot.type = 'button';
       dot.draggable = false;
       dot.title = `${level.shortTitle}: ${entity.name}`;
+      dot.setAttribute('role', 'tab');
       dot.setAttribute('aria-label', `${level.shortTitle}: ${entity.name}`);
       dot.setAttribute('aria-selected', String(isCurrent));
       dot.className = `rounded-full transition-all duration-200 cursor-pointer ${
         isCurrent
           ? 'w-3.5 h-1.5 sm:w-4 sm:h-1.5 opacity-100 scale-110'
           : isLevelSaved
-          ? 'w-2 h-1.5 opacity-60 hover:opacity-95'
-          : 'w-1.5 h-1.5 opacity-30 hover:opacity-80'
+            ? 'w-2 h-1.5 opacity-60 hover:opacity-95'
+            : 'w-1.5 h-1.5 opacity-30 hover:opacity-80'
       }`;
       dot.style.backgroundColor = 'currentColor';
       dot.addEventListener('dragstart', (e) => e.preventDefault());
@@ -1559,12 +1814,18 @@ function renderMinimap() {
 
   if (navUp) navUp.disabled = activeLevelIdx === 0;
   if (navDown) navDown.disabled = activeLevelIdx === PYRAMID_LEVELS.length - 1;
-  if (navLeft) navLeft.style.opacity = activeEntityIdx === 0 ? '0.35' : '1';
-  if (navRight) navRight.style.opacity = activeEntityIdx === activeLevel.entities.length - 1 ? '0.35' : '1';
+  if (navLeft) {
+    const atStart = activeEntityIdx === 0;
+    navLeft.style.opacity = atStart ? '0.35' : '1';
+    navLeft.setAttribute('aria-disabled', String(atStart));
+  }
+  if (navRight) {
+    const atEnd = activeEntityIdx === activeLevel.entities.length - 1;
+    navRight.style.opacity = atEnd ? '0.35' : '1';
+    navRight.setAttribute('aria-disabled', String(atEnd));
+  }
 }
 
-const ambientCanvas = document.getElementById('ambient-canvas');
-const ambientCtx = ambientCanvas.getContext('2d');
 const SYMBOL_TYPES = ['orb', 'orb', 'orb', 'star', 'crescent', 'spiral', 'wave', 'triangle', 'cross-dot'];
 let particles = [];
 let ambientRafId = null;
@@ -1572,6 +1833,7 @@ let canvasWidth = 0;
 let canvasHeight = 0;
 
 function resizeAmbientCanvas() {
+  if (!ambientCanvas || !ambientCtx) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvasWidth = window.innerWidth;
   canvasHeight = Math.max(window.innerHeight, ambientCanvas.offsetHeight || window.innerHeight + 80);
@@ -1599,6 +1861,7 @@ function createParticle(randomY = true) {
 }
 
 function initAmbientParticles() {
+  if (!ambientCanvas || !ambientCtx) return;
   resizeAmbientCanvas();
   const count = window.innerWidth < 640 ? 22 : 32;
   particles = Array.from({ length: count }, () => createParticle(true));
@@ -1703,7 +1966,7 @@ function drawAmbientSymbol(ctx, p, isLightTheme) {
 }
 
 function animateAmbient() {
-  if (!state.ambientEnabled || document.hidden) {
+  if (!ambientCtx || !state.ambientEnabled || document.hidden) {
     ambientRafId = null;
     return;
   }
@@ -1732,7 +1995,7 @@ function animateAmbient() {
 }
 
 function startAmbientAnimation() {
-  if (!state.ambientEnabled || document.hidden) return;
+  if (!ambientCtx || !state.ambientEnabled || document.hidden) return;
   if (!ambientRafId) {
     ambientRafId = window.requestAnimationFrame(animateAmbient);
   }
@@ -1749,7 +2012,9 @@ function updateAmbientToggleUI() {
   const btn = document.getElementById('btn-toggle-ambient');
   const icon = document.getElementById('ambient-toggle-icon');
   const slash = document.getElementById('ambient-off-slash');
-  document.body.classList.toggle('low-effects', !state.ambientEnabled);
+  if (document.body) {
+    document.body.classList.toggle('low-effects', !state.ambientEnabled);
+  }
   if (!btn) return;
   btn.setAttribute('aria-pressed', String(state.ambientEnabled));
   btn.title = state.ambientEnabled
@@ -1761,18 +2026,6 @@ function updateAmbientToggleUI() {
   if (slash) {
     slash.classList.toggle('hidden', state.ambientEnabled);
   }
-}
-
-let currentUtterance = null;
-
-function stripHtmlCodes(rawHtml) {
-  const tempDiv = document.createElement('div');
-  tempDiv.innerHTML = String(rawHtml || '');
-  const cleanText = tempDiv.textContent || tempDiv.innerText || '';
-  return cleanText
-    .replace(/\s*•\s*/g, '. ')
-    .replace(/\s+/g, ' ')
-    .trim();
 }
 
 function parseElementosSections(rawElementos) {
@@ -1795,98 +2048,130 @@ function parseElementosSections(rawElementos) {
   return { sincretismoItems, elementosItems };
 }
 
-function updateNarrationButtonUI(isPlaying) {
+function formatSpeechText(rawText) {
+  return String(rawText || '')
+    .replace(/([.!?])\s*\/\s*/g, '$1 ')
+    .replace(/\s*\/\s*/g, ', ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function updateNarrationButtonUI(estado) {
+  state.narrationState = estado;
+
   const btn = document.getElementById('btn-narrate-entity');
+  const stopBtn = document.getElementById('btn-stop-narration');
   const playIcon = document.getElementById('narrate-icon-play');
-  const stopIcon = document.getElementById('narrate-icon-stop');
+  const pauseIcon = document.getElementById('narrate-icon-pause');
   const label = document.getElementById('narrate-btn-label');
   if (!btn || !label) return;
 
-  btn.setAttribute('aria-pressed', String(isPlaying));
-  if (playIcon) playIcon.classList.toggle('hidden', isPlaying);
-  if (stopIcon) stopIcon.classList.toggle('hidden', !isPlaying);
-  label.textContent = isPlaying ? 'Parar leitura' : 'Ouvir texto';
-}
-
-function stopNarration() {
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-  }
-  currentUtterance = null;
-  state.isNarrating = false;
-  updateNarrationButtonUI(false);
-}
-
-function startNarration(entity) {
-  if (!('speechSynthesis' in window)) {
-    const label = document.getElementById('narrate-btn-label');
-    if (label) label.textContent = 'Indisponível neste navegador';
+  if (estado === 'indisponivel') {
+    btn.disabled = true;
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', 'Narração indisponível neste navegador');
+    if (playIcon) playIcon.classList.remove('hidden');
+    if (pauseIcon) pauseIcon.classList.add('hidden');
+    if (stopBtn) stopBtn.classList.add('hidden');
+    label.textContent = 'Indisponível neste navegador';
     return;
   }
 
-  stopNarration();
+  btn.disabled = false;
 
-  const speechParts = [
-    `${stripHtmlCodes(entity.name)}.`,
-    `${stripHtmlCodes(entity.trono)}.`,
-    `Saudação: ${stripHtmlCodes(entity.greeting)}.`,
-    `Fundamento e Trono: ${stripHtmlCodes(entity.fundamento)}.`,
-    `Características e Arquétipo: ${stripHtmlCodes(entity.caracteristicas)}.`,
-    `Atuação Espiritual: ${stripHtmlCodes(entity.atuacao)}.`
+  if (estado === 'tocando') {
+    btn.setAttribute('aria-pressed', 'true');
+    btn.setAttribute('aria-label', 'Pausar leitura');
+    if (playIcon) playIcon.classList.add('hidden');
+    if (pauseIcon) pauseIcon.classList.remove('hidden');
+    if (stopBtn) stopBtn.classList.remove('hidden');
+    label.textContent = 'Pausar';
+  } else if (estado === 'pausado') {
+    btn.setAttribute('aria-pressed', 'true');
+    btn.setAttribute('aria-label', 'Retomar leitura');
+    if (playIcon) playIcon.classList.remove('hidden');
+    if (pauseIcon) pauseIcon.classList.add('hidden');
+    if (stopBtn) stopBtn.classList.remove('hidden');
+    label.textContent = 'Retomar';
+  } else {
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('aria-label', 'Ouvir texto');
+    if (playIcon) playIcon.classList.remove('hidden');
+    if (pauseIcon) pauseIcon.classList.add('hidden');
+    if (stopBtn) stopBtn.classList.add('hidden');
+    label.textContent = 'Ouvir texto';
+  }
+}
+
+function stopNarration() {
+  if (window.AtmanNarrador && typeof window.AtmanNarrador.parar === 'function') {
+    window.AtmanNarrador.parar();
+  } else if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
+  }
+  updateNarrationButtonUI('parado');
+}
+
+function buildNarrationBlocks(entity) {
+  const blocks = [
+    `${formatSpeechText(entity.name)}. ${formatSpeechText(entity.trono)}.`,
+    `Saudação: ${formatSpeechText(entity.greeting)}.`
   ];
 
+  if (entity.isWarningCard) {
+    if (entity.fundamento) blocks.push(`Nota de Esclarecimento. ${formatSpeechText(entity.fundamento)}`);
+    if (entity.caracteristicas) blocks.push(`Alerta sobre Mistificação. ${formatSpeechText(entity.caracteristicas)}`);
+    if (entity.atuacao) blocks.push(`Discernimento e Postura. ${formatSpeechText(entity.atuacao)}`);
+    return blocks;
+  }
+
+  if (entity.fundamento) blocks.push(`Fundamento e Trono. ${formatSpeechText(entity.fundamento)}`);
+  if (entity.caracteristicas) blocks.push(`Características e Arquétipo. ${formatSpeechText(entity.caracteristicas)}`);
+  if (entity.atuacao) blocks.push(`Atuação Espiritual. ${formatSpeechText(entity.atuacao)}`);
+
   if (entity.mitologiaEgipcia || entity.mitologiaGrega) {
-    speechParts.push(
-      `Correspondências Mitológicas: Egípcia: ${stripHtmlCodes(entity.mitologiaEgipcia || '')}. Grega: ${stripHtmlCodes(entity.mitologiaGrega || '')}.`
-    );
+    const mitos = [];
+    if (entity.mitologiaEgipcia) mitos.push(`Egípcia: ${formatSpeechText(entity.mitologiaEgipcia)}`);
+    if (entity.mitologiaGrega) mitos.push(`Grega: ${formatSpeechText(entity.mitologiaGrega)}`);
+    blocks.push(`Correspondências Mitológicas. ${mitos.join('. ')}.`);
   }
 
   const { sincretismoItems, elementosItems } = parseElementosSections(entity.elementos);
   if (sincretismoItems.length > 0) {
-    speechParts.push(`Sincretismo: ${stripHtmlCodes(sincretismoItems.join('. '))}.`);
+    blocks.push(`Sincretismo. ${formatSpeechText(sincretismoItems.join('. '))}.`);
   }
   if (elementosItems.length > 0) {
-    speechParts.push(`Elementos e Pontos de Força: ${stripHtmlCodes(elementosItems.join('. '))}.`);
+    blocks.push(`Elementos e Pontos de Força. ${formatSpeechText(elementosItems.join('. '))}.`);
   }
 
   if (Array.isArray(entity.qualidades) && entity.qualidades.length > 0) {
-    const labelQualidades = stripHtmlCodes(entity.qualidadesLabel || 'Falanges');
-    const listaFalada = entity.qualidades
-      .map((q) => `${stripHtmlCodes(q.nome)}: ${stripHtmlCodes(q.desc)}`)
-      .join('. ');
-    speechParts.push(`${labelQualidades}: ${listaFalada}.`);
+    const labelQualidades = formatSpeechText(entity.qualidadesLabel || 'Falanges');
+    blocks.push(`${labelQualidades}.`);
+    entity.qualidades.forEach((q) => {
+      blocks.push(`${formatSpeechText(q.nome)}: ${formatSpeechText(q.desc)}`);
+    });
   }
-  
-  const fullSpeechText = speechParts.join(' ');
 
-  const utterance = new SpeechSynthesisUtterance(fullSpeechText);
-  currentUtterance = utterance;
-  utterance.lang = 'pt-BR';
-  utterance.rate = 1.0;
-
-  utterance.onstart = () => {
-    state.isNarrating = true;
-    updateNarrationButtonUI(true);
-  };
-
-  utterance.onend = () => {
-    currentUtterance = null;
-    state.isNarrating = false;
-    updateNarrationButtonUI(false);
-  };
-
-  utterance.onerror = () => {
-    currentUtterance = null;
-    state.isNarrating = false;
-    updateNarrationButtonUI(false);
-  };
-
-  state.isNarrating = true;
-  updateNarrationButtonUI(true);
-  window.speechSynthesis.speak(utterance);
+  return blocks;
 }
 
-const detailModal = document.getElementById('detail-modal');
+function toggleNarration(entity) {
+  if (!window.AtmanNarrador || typeof window.AtmanNarrador.alternar !== 'function') {
+    updateNarrationButtonUI('indisponivel');
+    return;
+  }
+
+  window.AtmanNarrador.alternar(() => buildNarrationBlocks(entity), {
+    lang: 'pt-BR',
+    rate: 1.0,
+    pausaEntreBlocosMs: 500,
+    permitirPausa: true,
+    usarWakeLock: true,
+    dicionarioExtra: DICIONARIO_FONETICO_ORIXAS,
+    onEstadoChange: (estado) => updateNarrationButtonUI(estado),
+    onIndisponivel: () => updateNarrationButtonUI('indisponivel')
+  });
+}
 
 function findEntityById(id) {
   for (let l = 0; l < PYRAMID_LEVELS.length; l++) {
@@ -1898,8 +2183,42 @@ function findEntityById(id) {
   return null;
 }
 
+function normalizeCharMap(rawText) {
+  const originalText = String(rawText || '').normalize('NFC');
+  let normStr = '';
+  const mapStart = [];
+  const mapEnd = [];
+
+  let i = 0;
+  while (i < originalText.length) {
+    const codePoint = originalText.codePointAt(i);
+    const charLen = codePoint > 0xffff ? 2 : 1;
+    const rawChar = originalText.slice(i, i + charLen);
+    const normChunk = rawChar
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+
+    for (let k = 0; k < normChunk.length; k++) {
+      normStr += normChunk[k];
+      mapStart.push(i);
+      mapEnd.push(i + charLen);
+    }
+    i += charLen;
+  }
+
+  return { originalText, normStr, mapStart, mapEnd };
+}
+
+function normalizeText(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
 function highlightAndScrollToTerm(container, rawTerm) {
-  if (!rawTerm) return;
+  if (!container || !rawTerm) return;
   const normTerm = normalizeText(rawTerm.trim());
   if (!normTerm) return;
 
@@ -1907,7 +2226,9 @@ function highlightAndScrollToTerm(container, rawTerm) {
     acceptNode(node) {
       if (!node.nodeValue || !node.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
       const parent = node.parentElement;
-      if (!parent || parent.closest('#btn-narrate-entity')) return NodeFilter.FILTER_REJECT;
+      if (!parent || parent.closest('#modal-audio-controls, #btn-narrate-entity, #btn-stop-narration')) {
+        return NodeFilter.FILTER_REJECT;
+      }
       return NodeFilter.FILTER_ACCEPT;
     }
   });
@@ -1916,14 +2237,16 @@ function highlightAndScrollToTerm(container, rawTerm) {
   let currentNode;
 
   while ((currentNode = walker.nextNode())) {
-    const originalText = currentNode.nodeValue;
-    const normText = normalizeText(originalText);
-    const idx = normText.indexOf(normTerm);
+    const { originalText, normStr, mapStart, mapEnd } = normalizeCharMap(currentNode.nodeValue);
+    const idx = normStr.indexOf(normTerm);
 
-    if (idx !== -1) {
-      const before = originalText.slice(0, idx);
-      const match = originalText.slice(idx, idx + normTerm.length);
-      const after = originalText.slice(idx + normTerm.length);
+    if (idx !== -1 && idx + normTerm.length - 1 < mapEnd.length) {
+      const origStart = mapStart[idx];
+      const origEnd = mapEnd[idx + normTerm.length - 1];
+
+      const before = originalText.slice(0, origStart);
+      const match = originalText.slice(origStart, origEnd);
+      const after = originalText.slice(origEnd);
 
       const mark = document.createElement('mark');
       mark.className = 'search-highlight';
@@ -1948,48 +2271,57 @@ function highlightAndScrollToTerm(container, rawTerm) {
 }
 
 function openEntityModal(entityOrId) {
-  let data = null;
-  if (typeof entityOrId === 'string') {
-    data = findEntityById(entityOrId);
-  } else {
-    data = findEntityById(entityOrId.id);
-  }
+  if (!detailModal) return;
+
+  const data = typeof entityOrId === 'string'
+    ? findEntityById(entityOrId)
+    : entityOrId && entityOrId.id
+      ? findEntityById(entityOrId.id)
+      : null;
   if (!data) return;
 
   const { level, entity } = data;
 
   stopNarration();
 
-  document.getElementById('modal-level-badge').textContent = `${level.shortTitle} • ${entity.trono}`;
-  document.getElementById('modal-entity-title').textContent = entity.name;
-  document.getElementById('modal-greeting').textContent = `Saudação: “${entity.greeting}”`;
-
+  const levelBadgeEl = document.getElementById('modal-level-badge');
+  const titleEl = document.getElementById('modal-entity-title');
+  const greetingEl = document.getElementById('modal-greeting');
   const miniSvgContainer = document.getElementById('modal-mini-svg');
-  miniSvgContainer.innerHTML = createSacredSVG(entity.svgType);
-  const svgEl = miniSvgContainer.querySelector('svg');
-  if (svgEl) {
-    svgEl.setAttribute('class', 'w-9 h-9');
+  const modalBody = document.getElementById('modal-body');
+  const colorLabelEl = document.getElementById('modal-color-label');
+
+  if (levelBadgeEl) levelBadgeEl.textContent = `${level.shortTitle} • ${entity.trono}`;
+  if (titleEl) titleEl.textContent = entity.name;
+  if (greetingEl) greetingEl.textContent = `Saudação: “${entity.greeting}”`;
+
+  if (miniSvgContainer) {
+    miniSvgContainer.innerHTML = createSacredSVG(entity.svgType);
+    const svgEl = miniSvgContainer.querySelector('svg');
+    if (svgEl) {
+      svgEl.setAttribute('class', 'w-9 h-9');
+    }
   }
 
   const { sincretismoItems, elementosItems } = parseElementosSections(entity.elementos);
 
   const sincretismoHtml = sincretismoItems
-    .map((item) => `<p class="text-xs sm:text-sm opacity-95 font-medium leading-relaxed">• ${item}</p>`)
+    .map((item) => `<p class="text-xs sm:text-sm opacity-95 font-medium leading-relaxed">• ${escapeHtml(item)}</p>`)
     .join('');
 
   const elementosHtml = elementosItems
-    .map((item) => `<p class="text-xs sm:text-sm opacity-95 font-medium leading-relaxed">• ${item}</p>`)
+    .map((item) => `<p class="text-xs sm:text-sm opacity-95 font-medium leading-relaxed">• ${escapeHtml(item)}</p>`)
     .join('');
 
   const mitologiaHtml = (entity.mitologiaEgipcia || entity.mitologiaGrega)
     ? `
-    <div class="p-4 rounded-2xl border space-y-1.5" style="border-color: var(--surface-border); background: var(--surface-hover);">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Correspondências Mitológicas</h3>
-      <div class="space-y-1">
-        ${entity.mitologiaEgipcia ? `<p class="text-xs sm:text-sm opacity-95 font-medium leading-relaxed">• Egípcia: ${entity.mitologiaEgipcia}</p>` : ''}
-        ${entity.mitologiaGrega ? `<p class="text-xs sm:text-sm opacity-95 font-medium leading-relaxed">• Grega: ${entity.mitologiaGrega}</p>` : ''}
+      <div class="p-4 rounded-2xl border space-y-1.5" style="border-color: var(--surface-border); background: var(--surface-hover);">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Correspondências Mitológicas</h3>
+        <div class="space-y-1">
+          ${entity.mitologiaEgipcia ? `<p class="text-xs sm:text-sm opacity-95 font-medium leading-relaxed">• Egípcia: ${escapeHtml(entity.mitologiaEgipcia)}</p>` : ''}
+          ${entity.mitologiaGrega ? `<p class="text-xs sm:text-sm opacity-95 font-medium leading-relaxed">• Grega: ${escapeHtml(entity.mitologiaGrega)}</p>` : ''}
+        </div>
       </div>
-    </div>
     `
     : '';
 
@@ -1999,111 +2331,139 @@ function openEntityModal(entityOrId) {
 
   const qualidadesHtml = Array.isArray(entity.qualidades) && entity.qualidades.length > 0
     ? `
-    <div class="p-4 rounded-2xl border space-y-2" style="border-color: var(--surface-border); background: ${bgQualidades};">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">${entity.qualidadesLabel || 'Falanges'}</h3>
-      <div class="space-y-1.5">
-        ${entity.qualidades
-          .map((q) => `<p class="text-xs sm:text-sm opacity-95 leading-relaxed">• <strong>${q.nome}:</strong> ${q.desc}</p>`)
-          .join('')}
+      <div class="p-4 rounded-2xl border space-y-2" style="border-color: var(--surface-border); background: ${bgQualidades};">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">${escapeHtml(entity.qualidadesLabel || 'Falanges')}</h3>
+        <div class="space-y-1.5">
+          ${entity.qualidades
+            .map((q) => `<p class="text-xs sm:text-sm opacity-95 leading-relaxed">• <strong>${escapeHtml(q.nome)}:</strong> ${escapeHtml(q.desc)}</p>`)
+            .join('')}
+        </div>
       </div>
-    </div>
     `
     : '';
 
-  const modalBody = document.getElementById('modal-body');
-
   const avisosBodyHtml = entity.isWarningCard
     ? `
-    <div class="space-y-1.5">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Nota de Esclarecimento</h3>
-      <p class="opacity-95">${entity.fundamento}</p>
-    </div>
+      <div class="space-y-1.5">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Nota de Esclarecimento</h3>
+        <p class="opacity-95">${escapeHtml(entity.fundamento)}</p>
+      </div>
 
-    <div class="space-y-1.5">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Alerta sobre Mistificação</h3>
-      <p class="opacity-95">${entity.caracteristicas}</p>
-    </div>
+      <div class="space-y-1.5">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Alerta sobre Mistificação</h3>
+        <p class="opacity-95">${escapeHtml(entity.caracteristicas)}</p>
+      </div>
 
-    <div class="space-y-1.5">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Discernimento e Postura</h3>
-      <p class="opacity-95">${entity.atuacao}</p>
-    </div>
+      <div class="space-y-1.5">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Discernimento e Postura</h3>
+        <p class="opacity-95">${escapeHtml(entity.atuacao)}</p>
+      </div>
     `
     : `
-    <div class="space-y-1.5">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-70">Fundamento & Trono</h3>
-      <p class="opacity-95">${entity.fundamento}</p>
-    </div>
-
-    <div class="space-y-1.5">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-70">Características & Arquétipo</h3>
-      <p class="opacity-95">${entity.caracteristicas}</p>
-    </div>
-
-    <div class="space-y-1.5">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-70">Atuação Espiritual</h3>
-      <p class="opacity-95">${entity.atuacao}</p>
-    </div>
-
-    ${mitologiaHtml}
-
-    <div class="p-4 rounded-2xl border space-y-1.5" style="border-color: var(--surface-border); background: var(--surface-hover);">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Sincretismo</h3>
-      <div class="space-y-1">
-        ${sincretismoHtml}
+      <div class="space-y-1.5">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-70">Fundamento & Trono</h3>
+        <p class="opacity-95">${escapeHtml(entity.fundamento)}</p>
       </div>
-    </div>
 
-    <div class="p-4 rounded-2xl border space-y-1.5" style="border-color: var(--surface-border); background: var(--surface-hover);">
-      <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Elementos e Pontos de Força</h3>
-      <div class="space-y-1">
-        ${elementosHtml}
+      <div class="space-y-1.5">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-70">Características & Arquétipo</h3>
+        <p class="opacity-95">${escapeHtml(entity.caracteristicas)}</p>
       </div>
-    </div>
 
-    ${qualidadesHtml}
+      <div class="space-y-1.5">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-70">Atuação Espiritual</h3>
+        <p class="opacity-95">${escapeHtml(entity.atuacao)}</p>
+      </div>
+
+      ${mitologiaHtml}
+
+      <div class="p-4 rounded-2xl border space-y-1.5" style="border-color: var(--surface-border); background: var(--surface-hover);">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Sincretismo</h3>
+        <div class="space-y-1">
+          ${sincretismoHtml}
+        </div>
+      </div>
+
+      <div class="p-4 rounded-2xl border space-y-1.5" style="border-color: var(--surface-border); background: var(--surface-hover);">
+        <h3 class="text-xs uppercase tracking-widest font-bold opacity-75">Elementos e Pontos de Força</h3>
+        <div class="space-y-1">
+          ${elementosHtml}
+        </div>
+      </div>
+
+      ${qualidadesHtml}
     `;
 
-  modalBody.innerHTML = `
-    <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm" style="border-color: var(--surface-border); background: var(--surface-hover);">
-      <span class="opacity-80 font-medium">Prefere ouvir?</span>
-      <button
-        id="btn-narrate-entity"
-        type="button"
-        aria-pressed="false"
-        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-semibold cursor-pointer hover:opacity-85 active:scale-95 transition"
-        style="border-color: var(--surface-border); background: var(--surface-glass);"
+  if (modalBody) {
+    modalBody.innerHTML = `
+      <div
+        id="modal-audio-controls"
+        data-narrador-ignorar
+        class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm"
+        style="border-color: var(--surface-border); background: var(--surface-hover);"
       >
-        <svg id="narrate-icon-play" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <polygon points="6 4 20 12 6 20 6 4" stroke-linejoin="round" />
-        </svg>
-        <svg id="narrate-icon-stop" class="w-3.5 h-3.5 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-          <rect x="6" y="6" width="12" height="12" rx="2" />
-        </svg>
-        <span id="narrate-btn-label">Ouvir texto</span>
-      </button>
-    </div>
+        <span class="opacity-80 font-medium">Prefere ouvir?</span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="btn-narrate-entity"
+            type="button"
+            aria-pressed="false"
+            aria-label="Ouvir texto"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-semibold cursor-pointer hover:opacity-85 active:scale-95 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            style="border-color: var(--surface-border); background: var(--surface-glass);"
+          >
+            <svg id="narrate-icon-play" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <polygon points="6 4 20 12 6 20 6 4" stroke-linejoin="round" />
+            </svg>
+            <svg id="narrate-icon-pause" class="w-3.5 h-3.5 shrink-0 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="6" y="4" width="4" height="16" rx="1" />
+              <rect x="14" y="4" width="4" height="16" rx="1" />
+            </svg>
+            <span id="narrate-btn-label">Ouvir texto</span>
+          </button>
 
-    ${avisosBodyHtml}
-  `;
+          <button
+            id="btn-stop-narration"
+            type="button"
+            title="Parar leitura"
+            aria-label="Parar leitura"
+            class="hidden inline-flex items-center justify-center w-8 h-8 rounded-full border cursor-pointer hover:opacity-85 active:scale-95 transition"
+            style="border-color: var(--surface-border); background: var(--surface-glass);"
+          >
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <rect x="6" y="6" width="12" height="12" rx="2" />
+            </svg>
+          </button>
+        </div>
+      </div>
 
-  const narrateBtn = document.getElementById('btn-narrate-entity');
-  if (narrateBtn) {
-    narrateBtn.addEventListener('click', () => {
-      if (state.isNarrating) {
-        stopNarration();
-      } else {
-        startNarration(entity);
-      }
-    });
+      ${avisosBodyHtml}
+    `;
+
+    const narrateBtn = document.getElementById('btn-narrate-entity');
+    if (narrateBtn) {
+      narrateBtn.addEventListener('click', () => toggleNarration(entity));
+    }
+
+    const stopBtn = document.getElementById('btn-stop-narration');
+    if (stopBtn) {
+      stopBtn.addEventListener('click', () => stopNarration());
+    }
+
+    updateNarrationButtonUI('parado');
+    modalBody.scrollTop = 0;
   }
 
-  document.getElementById('modal-color-label').innerHTML = `
-    <span class="inline-block w-3.5 h-3.5 rounded-full border" style="background: ${entity.bgGradient}; border-color: var(--surface-border);"></span>
-    Irradiação: ${entity.colorName}
-  `;
+  if (colorLabelEl) {
+    colorLabelEl.innerHTML = '';
+    const swatch = document.createElement('span');
+    swatch.className = 'inline-block w-3.5 h-3.5 rounded-full border shrink-0';
+    swatch.style.background = entity.bgGradient;
+    swatch.style.borderColor = 'var(--surface-border)';
+    colorLabelEl.appendChild(swatch);
+    colorLabelEl.appendChild(document.createTextNode(`Irradiação: ${entity.colorName}`));
+  }
 
-  modalBody.scrollTop = 0;
   detailModal.classList.remove('hidden');
   detailModal.classList.add('flex');
   syncOverlayLockState();
@@ -2112,34 +2472,24 @@ function openEntityModal(entityOrId) {
   pendingSearchTerm = '';
 
   window.requestAnimationFrame(() => {
-    if (termToHighlight) {
+    if (termToHighlight && modalBody) {
       highlightAndScrollToTerm(modalBody, termToHighlight);
-    } else {
+    } else if (modalBody) {
       modalBody.scrollTop = 0;
     }
   });
 }
 
 function closeEntityModal() {
+  if (!detailModal) return;
   stopNarration();
   detailModal.classList.add('hidden');
   detailModal.classList.remove('flex');
   syncOverlayLockState();
 }
 
-const searchOverlay = document.getElementById('search-overlay');
-const searchInput = document.getElementById('search-input');
-const searchResultsEl = document.getElementById('search-results');
-const btnClearSearch = document.getElementById('btn-clear-search');
-
-function normalizeText(str) {
-  return str
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-}
-
 function openSearchOverlay() {
+  if (!searchOverlay || !searchInput) return;
   searchOverlay.classList.remove('hidden');
   searchOverlay.classList.add('flex');
   syncOverlayLockState();
@@ -2148,7 +2498,8 @@ function openSearchOverlay() {
 }
 
 function closeSearchOverlay() {
-  searchInput.blur();
+  if (!searchOverlay) return;
+  if (searchInput) searchInput.blur();
   searchOverlay.classList.add('hidden');
   searchOverlay.classList.remove('flex');
   syncOverlayLockState();
@@ -2164,27 +2515,38 @@ function getMatchSnippet(entity, normQuery) {
     { label: 'Sincretismo / Elementos', text: entity.elementos },
     { label: 'Mitologia Egípcia', text: entity.mitologiaEgipcia || '' },
     { label: 'Mitologia Grega', text: entity.mitologiaGrega || '' },
-    { label: entity.qualidadesLabel || 'Qualidades/Falanges', text: Array.isArray(entity.qualidades) ? entity.qualidades.map((q) => `${q.nome} (${q.desc})`).join(' • ') : '' }
+    {
+      label: entity.qualidadesLabel || 'Qualidades/Falanges',
+      text: Array.isArray(entity.qualidades)
+        ? entity.qualidades.map((q) => `${q.nome} (${q.desc})`).join(' • ')
+        : ''
+    }
   ];
 
   for (const f of fields) {
     if (!f.text) continue;
-    const normField = normalizeText(f.text);
-    const idx = normField.indexOf(normQuery);
-    if (idx !== -1) {
-      const start = Math.max(0, idx - 32);
-      const end = Math.min(f.text.length, idx + normQuery.length + 58);
+    const { originalText, normStr, mapStart, mapEnd } = normalizeCharMap(f.text);
+    const idx = normStr.indexOf(normQuery);
+    if (idx !== -1 && idx + normQuery.length - 1 < mapEnd.length) {
+      const origStart = mapStart[idx];
+      const origEnd = mapEnd[idx + normQuery.length - 1];
+      const start = Math.max(0, origStart - 32);
+      const end = Math.min(originalText.length, origEnd + 58);
       const prefix = start > 0 ? '...' : '';
-      const suffix = end < f.text.length ? '...' : '';
-      return `${f.label}: ${prefix}${f.text.slice(start, end)}${suffix}`;
+      const suffix = end < originalText.length ? '...' : '';
+      return `${f.label}: ${prefix}${originalText.slice(start, end)}${suffix}`;
     }
   }
   return `${entity.trono} • “${entity.greeting}”`;
 }
 
 function renderSearchResults(rawQuery) {
-  const query = rawQuery.trim();
-  btnClearSearch.classList.toggle('hidden', query.length === 0);
+  if (!searchResultsEl) return;
+
+  const query = String(rawQuery || '').trim();
+  if (btnClearSearch) {
+    btnClearSearch.classList.toggle('hidden', query.length === 0);
+  }
   const normQuery = normalizeText(query);
 
   const matches = [];
@@ -2213,7 +2575,7 @@ function renderSearchResults(rawQuery) {
   if (matches.length === 0) {
     searchResultsEl.innerHTML = `
       <div class="p-8 text-center opacity-75 text-sm">
-        Nenhuma força espiritual encontrada para “<strong>${query}</strong>”. Tente termos como <em>mãe, pai, justiça, amor, prosperidade, ervas, vela</em> ou o nome de um Orixá.
+        Nenhuma força espiritual encontrada para “<strong>${escapeHtml(query)}</strong>”. Tente termos como <em>mãe, pai, justiça, amor, prosperidade, ervas, vela</em> ou o nome de um Orixá.
       </div>
     `;
     return;
@@ -2222,39 +2584,44 @@ function renderSearchResults(rawQuery) {
   searchResultsEl.innerHTML = matches
     .map(
       (item) => `
-      <button
-        type="button"
-        data-jump-level="${item.lIdx}"
-        data-jump-entity="${item.eIdx}"
-        class="w-full text-left px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer"
-      >
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="inline-block w-2.5 h-2.5 rounded-full shrink-0 border" style="background-color: ${item.entity.bgColor}; border-color: var(--surface-border);"></span>
-            <span class="font-display font-bold text-sm sm:text-base truncate">${item.entity.name}</span>
-            <span class="text-[11px] uppercase tracking-wider opacity-65 shrink-0">• ${item.level.shortTitle}</span>
+        <button
+          type="button"
+          data-jump-level="${item.lIdx}"
+          data-jump-entity="${item.eIdx}"
+          class="w-full text-left px-5 py-3.5 flex items-center justify-between gap-3 hover:bg-black/5 dark:hover:bg-white/5 transition cursor-pointer"
+        >
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full shrink-0 border" style="background-color: ${escapeHtml(item.entity.bgColor)}; border-color: var(--surface-border);"></span>
+              <span class="font-display font-bold text-sm sm:text-base truncate">${escapeHtml(item.entity.name)}</span>
+              <span class="text-[11px] uppercase tracking-wider opacity-65 shrink-0">• ${escapeHtml(item.level.shortTitle)}</span>
+            </div>
+            <p class="text-xs opacity-80 mt-1 line-clamp-2">${escapeHtml(item.snippet)}</p>
           </div>
-          <p class="text-xs opacity-80 mt-1 line-clamp-2">${item.snippet}</p>
-        </div>
-        <span class="text-xs font-semibold opacity-70 shrink-0">Ir →</span>
-      </button>
-    `
+          <span class="text-xs font-semibold opacity-70 shrink-0">Ir →</span>
+        </button>
+      `
     )
     .join('');
 }
 
 function bindEvents() {
-  document.getElementById('btn-toggle-ambient').addEventListener('click', () => {
-    state.ambientEnabled = !state.ambientEnabled;
-    localStorage.setItem('atman_ambient_enabled', String(state.ambientEnabled));
-    updateAmbientToggleUI();
-    if (state.ambientEnabled) {
-      startAmbientAnimation();
-    } else {
-      stopAmbientAnimation();
-      ambientCtx.clearRect(0, 0, canvasWidth, canvasHeight);
-    }
-  });
+  const btnToggleAmbient = document.getElementById('btn-toggle-ambient');
+  if (btnToggleAmbient) {
+    btnToggleAmbient.addEventListener('click', () => {
+      state.ambientEnabled = !state.ambientEnabled;
+      writeLocalStorage(STORAGE_KEY_AMBIENT, String(state.ambientEnabled));
+      updateAmbientToggleUI();
+      if (state.ambientEnabled) {
+        startAmbientAnimation();
+      } else {
+        stopAmbientAnimation();
+        if (ambientCtx) {
+          ambientCtx.clearRect(0, 0, canvasWidth, canvasHeight);
+        }
+      }
+    });
+  }
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
@@ -2266,47 +2633,66 @@ function bindEvents() {
 
   window.addEventListener('resize', resizeAmbientCanvas, { passive: true });
 
-  document.getElementById('btn-open-search-header').addEventListener('click', openSearchOverlay);
-  document.getElementById('btn-close-search').addEventListener('click', closeSearchOverlay);
+  const btnOpenSearchHeader = document.getElementById('btn-open-search-header');
+  if (btnOpenSearchHeader) {
+    btnOpenSearchHeader.addEventListener('click', openSearchOverlay);
+  }
 
-  searchOverlay.addEventListener('click', (e) => {
-    if (e.target === searchOverlay) closeSearchOverlay();
-  });
+  const btnCloseSearch = document.getElementById('btn-close-search');
+  if (btnCloseSearch) {
+    btnCloseSearch.addEventListener('click', closeSearchOverlay);
+  }
 
-  searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
+  if (searchOverlay) {
+    searchOverlay.addEventListener('click', (e) => {
+      if (e.target === searchOverlay) closeSearchOverlay();
+    });
+  }
 
-  btnClearSearch.addEventListener('click', () => {
-    searchInput.value = '';
-    renderSearchResults('');
-    searchInput.focus();
-  });
+  if (searchInput) {
+    searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
+  }
+
+  if (btnClearSearch && searchInput) {
+    btnClearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      renderSearchResults('');
+      searchInput.focus();
+    });
+  }
 
   document.querySelectorAll('.quick-chip').forEach((chip) => {
     chip.addEventListener('click', () => {
-      searchInput.value = chip.dataset.quickTerm;
+      if (!searchInput) return;
+      searchInput.value = chip.dataset.quickTerm || '';
       renderSearchResults(searchInput.value);
       searchInput.focus();
     });
   });
 
-  searchResultsEl.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-jump-level]');
-    if (!btn) return;
-    const lIdx = Number(btn.dataset.jumpLevel);
-    const eIdx = Number(btn.dataset.jumpEntity);
-    pendingSearchTerm = searchInput.value.trim();
-    closeSearchOverlay();
-    navigateTo(lIdx, eIdx, true);
-  });
+  if (searchResultsEl) {
+    searchResultsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-jump-level]');
+      if (!btn) return;
+      const lIdx = Number(btn.dataset.jumpLevel);
+      const eIdx = Number(btn.dataset.jumpEntity);
+      pendingSearchTerm = searchInput ? searchInput.value.trim() : '';
+      closeSearchOverlay();
+      navigateTo(lIdx, eIdx, true);
+    });
+  }
 
-  verticalContainer.addEventListener('click', (e) => {
-    const readBtn = e.target.closest('[data-read-entity]');
-    if (readBtn) {
-      openEntityModal(readBtn.dataset.readEntity);
-    }
-  });
+  if (verticalContainer) {
+    verticalContainer.addEventListener('click', (e) => {
+      const readBtn = e.target.closest('[data-read-entity]');
+      if (readBtn) {
+        openEntityModal(readBtn.dataset.readEntity);
+      }
+    });
+  }
 
   window.addEventListener('beforeunload', stopNarration);
+  window.addEventListener('pagehide', stopNarration);
 
   window.addEventListener('wheel', (e) => {
     if (!isAnyOverlayOpen()) return;
@@ -2315,23 +2701,41 @@ function bindEvents() {
     }
   }, { passive: false });
 
-  document.getElementById('btn-close-modal').addEventListener('click', closeEntityModal);
-  detailModal.addEventListener('click', (e) => {
-    if (e.target === detailModal) closeEntityModal();
-  });
+  const btnCloseModal = document.getElementById('btn-close-modal');
+  if (btnCloseModal) {
+    btnCloseModal.addEventListener('click', closeEntityModal);
+  }
 
-  let overlayTouchStartX = 0;
-  let overlayTouchStartY = 0;
+  if (detailModal) {
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) closeEntityModal();
+    });
+  }
 
-  [detailModal, searchOverlay].forEach((overlayEl) => {
+  [detailModal, searchOverlay].filter(Boolean).forEach((overlayEl) => {
+    let overlayTouchStartX = 0;
+    let overlayTouchStartY = 0;
+    let overlayTouchActive = false;
+
+    const resetOverlayTouch = () => {
+      overlayTouchActive = false;
+      overlayTouchStartX = 0;
+      overlayTouchStartY = 0;
+    };
+
     overlayEl.addEventListener('touchstart', (e) => {
+      resetOverlayTouch();
       if (e.touches.length !== 1) return;
       overlayTouchStartX = e.touches[0].clientX;
       overlayTouchStartY = e.touches[0].clientY;
+      overlayTouchActive = true;
     }, { passive: true });
 
+    overlayEl.addEventListener('touchcancel', resetOverlayTouch, { passive: true });
+    overlayEl.addEventListener('touchend', resetOverlayTouch, { passive: true });
+
     overlayEl.addEventListener('touchmove', (e) => {
-      if (e.touches.length !== 1) return;
+      if (!overlayTouchActive || e.touches.length !== 1) return;
       const dx = Math.abs(e.touches[0].clientX - overlayTouchStartX);
       const dy = Math.abs(e.touches[0].clientY - overlayTouchStartY);
       const insideScrollable = e.target.closest('#modal-body, #search-results');
@@ -2341,33 +2745,45 @@ function bindEvents() {
       }
     }, { passive: false });
   });
-  
-  document.getElementById('nav-up').addEventListener('click', () => {
-    if (isAnyOverlayOpen()) return;
-    const prevLevel = Math.max(0, state.activeLevelIndex - 1);
-    navigateTo(prevLevel, state.activeEntityIndexByLevel[prevLevel]);
-  });
 
-  document.getElementById('nav-down').addEventListener('click', () => {
-    if (isAnyOverlayOpen()) return;
-    const nextLevel = Math.min(PYRAMID_LEVELS.length - 1, state.activeLevelIndex + 1);
-    navigateTo(nextLevel, state.activeEntityIndexByLevel[nextLevel]);
-  });
+  const navUp = document.getElementById('nav-up');
+  if (navUp) {
+    navUp.addEventListener('click', () => {
+      if (isAnyOverlayOpen()) return;
+      const prevLevel = Math.max(0, state.activeLevelIndex - 1);
+      navigateTo(prevLevel, state.activeEntityIndexByLevel[prevLevel]);
+    });
+  }
 
-  document.getElementById('nav-left').addEventListener('click', () => {
-    if (isAnyOverlayOpen()) return;
-    const lIdx = state.activeLevelIndex;
-    const prevEntity = Math.max(0, state.activeEntityIndexByLevel[lIdx] - 1);
-    navigateTo(lIdx, prevEntity);
-  });
+  const navDown = document.getElementById('nav-down');
+  if (navDown) {
+    navDown.addEventListener('click', () => {
+      if (isAnyOverlayOpen()) return;
+      const nextLevel = Math.min(PYRAMID_LEVELS.length - 1, state.activeLevelIndex + 1);
+      navigateTo(nextLevel, state.activeEntityIndexByLevel[nextLevel]);
+    });
+  }
 
-  document.getElementById('nav-right').addEventListener('click', () => {
-    if (isAnyOverlayOpen()) return;
-    const lIdx = state.activeLevelIndex;
-    const maxE = PYRAMID_LEVELS[lIdx].entities.length - 1;
-    const nextEntity = Math.min(maxE, state.activeEntityIndexByLevel[lIdx] + 1);
-    navigateTo(lIdx, nextEntity);
-  });
+  const navLeft = document.getElementById('nav-left');
+  if (navLeft) {
+    navLeft.addEventListener('click', () => {
+      if (isAnyOverlayOpen()) return;
+      const lIdx = state.activeLevelIndex;
+      const prevEntity = Math.max(0, state.activeEntityIndexByLevel[lIdx] - 1);
+      navigateTo(lIdx, prevEntity);
+    });
+  }
+
+  const navRight = document.getElementById('nav-right');
+  if (navRight) {
+    navRight.addEventListener('click', () => {
+      if (isAnyOverlayOpen()) return;
+      const lIdx = state.activeLevelIndex;
+      const maxE = PYRAMID_LEVELS[lIdx].entities.length - 1;
+      const nextEntity = Math.min(maxE, state.activeEntityIndexByLevel[lIdx] + 1);
+      navigateTo(lIdx, nextEntity);
+    });
+  }
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -2399,10 +2815,21 @@ function bindEvents() {
   });
 }
 
-renderPyramid();
-setupObservers();
-applyActiveEntity(0, 0);
-initAmbientParticles();
-updateAmbientToggleUI();
-startAmbientAnimation();
-bindEvents();
+function initAppOrixas() {
+  if (appOrixasInitialized) return;
+  appOrixasInitialized = true;
+
+  renderPyramid();
+  setupObservers();
+  applyActiveEntity(0, 0);
+  initAmbientParticles();
+  updateAmbientToggleUI();
+  startAmbientAnimation();
+  bindEvents();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initAppOrixas);
+} else {
+  initAppOrixas();
+}
