@@ -14,8 +14,8 @@ const STATIC_ASSETS = [
   './Resources/codJava/appFraternidade.js',
   './Resources/codJson/previsoes.json',
   './Resources/codJson/profissionais.json',
-  'Resources/codJson/piramSite/fraternidade.json'
-  'Resources/codJson/piramSite/orixas.json'
+  './Resources/codJson/piramSite/fraternidade.json',
+  './Resources/codJson/piramSite/orixas.json',
   './Resources/arqvIMG/LogoCirc.png',
   './Resources/arqvIMG/ico192.png',
   './Resources/arqvIMG/ico512.png'

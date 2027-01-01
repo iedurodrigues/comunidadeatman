@@ -754,6 +754,8 @@ function controlarCarrossel(direcao) {
 }
 
 function atualizarBotaoAudioModal(estado) {
+  const btn = document.getElementById('btn-audio-player');
+  const btnStop = document.getElementById('btn-audio-stop');
   const label = document.getElementById('audio-btn-label');
   const iconPlay = document.getElementById('audio-icon-play');
   const iconPause = document.getElementById('audio-icon-pause');
@@ -761,23 +763,41 @@ function atualizarBotaoAudioModal(estado) {
 
   if (estado === 'tocando') {
     label.innerText = 'Pausar';
+    if (btn) {
+      btn.setAttribute('aria-pressed', 'true');
+      btn.setAttribute('aria-label', 'Pausar leitura');
+    }
     if (iconPlay) iconPlay.classList.add('hidden');
     if (iconPause) iconPause.classList.remove('hidden');
+    if (btnStop) btnStop.classList.remove('hidden');
   } else if (estado === 'pausado') {
     label.innerText = 'Retomar';
+    if (btn) {
+      btn.setAttribute('aria-pressed', 'true');
+      btn.setAttribute('aria-label', 'Retomar leitura');
+    }
     if (iconPlay) iconPlay.classList.remove('hidden');
     if (iconPause) iconPause.classList.add('hidden');
+    if (btnStop) btnStop.classList.remove('hidden');
   } else {
     label.innerText = 'Ouvir texto';
+    if (btn) {
+      btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('aria-label', 'Ouvir texto');
+    }
     if (iconPlay) iconPlay.classList.remove('hidden');
     if (iconPause) iconPause.classList.add('hidden');
+    if (btnStop) btnStop.classList.add('hidden');
   }
 }
 
 function pararLeituraAudio() {
   if (window.AtmanNarrador && typeof window.AtmanNarrador.parar === 'function') {
     window.AtmanNarrador.parar();
+  } else if ('speechSynthesis' in window) {
+    window.speechSynthesis.cancel();
   }
+  atualizarBotaoAudioModal('parado');
 }
 
 function abrirModal(titulo, conteudoHtml, opcoes = {}) {
