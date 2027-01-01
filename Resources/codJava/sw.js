@@ -1,4 +1,4 @@
-const CACHE_NAME = 'atman-v10';
+const CACHE_NAME = 'atman-v11';
 
 const STATIC_ASSETS = [
   './',
@@ -14,10 +14,14 @@ const STATIC_ASSETS = [
   './Resources/codJava/appFraternidade.js',
   './Resources/codJson/previsoes.json',
   './Resources/codJson/profissionais.json',
+  'Resources/codJson/piramSite/fraternidade.json'
+  'Resources/codJson/piramSite/orixas.json'
   './Resources/arqvIMG/LogoCirc.png',
   './Resources/arqvIMG/ico192.png',
   './Resources/arqvIMG/ico512.png'
 ];
+
+const ESTILOS_SCRIPTS_IMAGENS_EXT = /\.(css|js|mjs|png|jpe?g|webp|gif|svg|ico|woff2?)(\?.*)?$/i;
 
 function normalizarUrlCache(requestUrl) {
   const url = new URL(requestUrl);
@@ -41,6 +45,26 @@ async function criarRespostaLimpa(response) {
   });
 }
 
+function ehAssetEstatico(request, url) {
+  if (url.origin !== self.location.origin) return false;
+  if (request.mode === 'navigate') return false;
+  if (url.pathname.endsWith('.json')) return false;
+  return ESTILOS_SCRIPTS_IMAGENS_EXT.test(url.pathname) || request.destination === 'image';
+}
+
+async function atualizarCacheEmSegundoPlano(request, cacheKey) {
+  try {
+    const res = await fetch(request);
+    if (!res || (!res.ok && res.type !== 'opaque')) return;
+
+    const clone = res.clone();
+    const toStore = res.type === 'opaque' ? clone : await criarRespostaLimpa(clone);
+    const cache = await caches.open(CACHE_NAME);
+    await cache.put(cacheKey, toStore);
+  } catch {
+  }
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
@@ -52,7 +76,8 @@ self.addEventListener('install', (event) => {
               const cleanRes = await criarRespostaLimpa(res);
               await cache.put(url, cleanRes);
             }
-          } catch (e) {}
+          } catch {
+          }
         })
       );
     })
@@ -84,6 +109,38 @@ self.addEventListener('fetch', (event) => {
   }
 
   const cacheKey = normalizarUrlCache(req.url);
+
+  if (ehAssetEstatico(req, url)) {
+    event.respondWith(
+      (async () => {
+        const cache = await caches.open(CACHE_NAME);
+        const cached =
+          (await cache.match(cacheKey)) ||
+          (await caches.match(req, { ignoreSearch: true }));
+
+        if (cached) {
+          event.waitUntil(atualizarCacheEmSegundoPlano(req, cacheKey));
+          return cached.type === 'opaque' ? cached : criarRespostaLimpa(cached);
+        }
+
+        try {
+          const res = await fetch(req);
+          if (res && (res.ok || res.type === 'opaque')) {
+            const clone = res.clone();
+            const toStore = res.type === 'opaque' ? clone : await criarRespostaLimpa(clone);
+            event.waitUntil(cache.put(cacheKey, toStore));
+          }
+          return res;
+        } catch {
+          return new Response('Sem conexão no momento.', {
+            status: 503,
+            headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+          });
+        }
+      })()
+    );
+    return;
+  }
 
   event.respondWith(
     fetch(req)

@@ -3,9 +3,9 @@ const GITHUB_REPO = 'comunidadeatman';
 
 const CACHE_GITHUB_TTL_MS = 30 * 60 * 1000;
 
-function lerCacheSessionStorage(chave) {
+function lerCacheLocalStorage(chave) {
   try {
-    const bruto = sessionStorage.getItem(chave);
+    const bruto = localStorage.getItem(chave);
     if (!bruto) return null;
 
     const parsed = JSON.parse(bruto);
@@ -15,20 +15,28 @@ function lerCacheSessionStorage(chave) {
 
     return parsed;
   } catch (erro) {
-    console.warn('Não foi possível ler o cache do sessionStorage:', erro);
+    console.warn('Não foi possível ler o cache do localStorage:', erro);
     return null;
   }
 }
 
-function salvarCacheSessionStorage(chave, dados) {
+function salvarCacheLocalStorage(chave, dados) {
   try {
     const payload = {
       salvoEm: Date.now(),
       dados: dados
     };
-    sessionStorage.setItem(chave, JSON.stringify(payload));
+    localStorage.setItem(chave, JSON.stringify(payload));
   } catch (erro) {
-    console.warn('Não foi possível salvar o cache no sessionStorage:', erro);
+    console.warn('Não foi possível salvar o cache no localStorage:', erro);
+  }
+}
+
+function limparCacheLegadoSessionStorage(chave) {
+  try {
+    sessionStorage.removeItem(chave);
+  } catch (_) {
+    // Ignora falhas de acesso ao sessionStorage
   }
 }
 
@@ -51,7 +59,9 @@ function salvarLocalStorage(chave, valor) {
 
 async function buscarListagemGitHubComCache(origem, path, ttlMs = CACHE_GITHUB_TTL_MS) {
   const chaveCache = `atman_gh_lista_${origem}`;
-  const cache = lerCacheSessionStorage(chaveCache);
+  limparCacheLegadoSessionStorage(chaveCache);
+
+  const cache = lerCacheLocalStorage(chaveCache);
 
   if (cache && (Date.now() - cache.salvoEm) < ttlMs) {
     if (typeof window.limparLimiteGitHub === 'function') {
@@ -92,7 +102,7 @@ async function buscarListagemGitHubComCache(origem, path, ttlMs = CACHE_GITHUB_T
       download_url: item.download_url
     }));
 
-  salvarCacheSessionStorage(chaveCache, dadosCompactos);
+  salvarCacheLocalStorage(chaveCache, dadosCompactos);
 
   return { ok: true, dados: dadosCompactos, doCache: false };
 }

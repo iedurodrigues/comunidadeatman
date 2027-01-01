@@ -1,3 +1,5 @@
+const FRATERNIDADE_JSON_URL = 'Resources/codJson/piramSite/fraternidade.json';
+
 let ultimaCorAplicada = '';
 let isProgrammaticScroll = false;
 let programmaticScrollToken = 0;
@@ -49,289 +51,34 @@ function atualizarCorNavegador(corHex) {
   meta.setAttribute('content', corHex);
 }
 
-const PYRAMID_LEVELS = [
-  {
-    id: 'nivel-1',
-    shortTitle: 'Ápice',
-    fullTitle: 'Ápice da Pirâmide • A Fonte Primordial',
-    description: 'A Presença Divina EU SOU e a Chama Trina unificada que sustenta toda a criação.',
-    entities: [
-      {
-        id: 'presenca-eu-sou',
-        name: 'EU SOU & Chama Trina',
-        trono: 'Unidade Primordial',
-        greeting: 'Eu Sou a Luz do Mundo em ação.',
-        colorName: 'Branco Cristalino, Azul, Dourado & Rosa',
-        bgColor: '#F8FAFC',
-        bgGradient: 'radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.96) 0%, rgba(254, 249, 195, 0.34) 48%, transparent 82%), linear-gradient(135deg, #E0F2FE 0%, #FFFFFF 50%, #FCE7F3 100%)',
-        isLight: true,
-        svgType: 'chama-trina',
-        fundamento: 'No ápice da hierarquia da Grande Fraternidade Branca reside a Presença EU SOU (o Cristo Pessoal e a Centelha Divina individualizada em cada ser). Sua manifestação no coração humano ocorre através da Chama Trina - o equilíbrio perfeito entre o Poder Divino (Azul), a Sabedoria (Dourado) e o Amor Incondicional (Rosa).',
-        caracteristicas: 'Representa a síntese absoluta de todos os Sete Raios antes de qualquer desdobramento vibracional. É a fonte de soberania espiritual, discernimento, amor universal e vontade divina que habita o centro silencioso da consciência.',
-        atuacao: 'Irradia clareza, alinhamento interior e conexão direta com a Fonte Criadora. Quando equilibrada, a Chama Trina dissolve a ilusão de separação e guia cada escolha com retidão, compaixão e lucidez.',
-        vibracoes: 'Dia: Todos os dias • Chakra: Cardíaco (Câmara Secreta do Coração) • Cor: Branco Cristalino (Síntese Azul, Dourado e Rosa) • Símbolo: Chama Trina e Círculo Infinito • Templo Etérico: O próprio coração humano em estado de presença',
-        oracao: 'Amada Presença EU SOU, eu vos reverencio em meu coração. Selai minha mente, minhas emoções e meu corpo na Luz da Chama Trina. Que o Poder Azul, a Sabedoria Dourada e o Amor Rosa atuem em perfeito equilíbrio através de mim, agora e sempre. Assim é.',
-        hierarquiaLabel: 'Hierarquia & Aspectos da Unidade',
-        hierarquia: [
-          { nome: 'Alfa e Ômega (O Todo)', desc: 'A polaridade cósmica primordial de onde emanam todos os raios e hierarquias de luz.' },
-          { nome: 'Presença EU SOU', desc: 'A identidade divina individualizada, sempre pura e intacta além das experiências da matéria.' },
-          { nome: 'Santo Cristo Pessoal', desc: 'O mediador interno entre a Presença EU SOU e a personalidade humana encarnada.' },
-          { nome: 'Chama Trina', desc: 'Pluma Azul (Poder/Fé), Pluma Dourada (Sabedoria) e Pluma Rosa (Amor) atuando em unidade.' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'nivel-2',
-    shortTitle: 'Os Sete Raios',
-    fullTitle: 'Os Sete Raios • As Sete Chamas da Criação',
-    description: 'As sete grandes emanações vibracionais da Grande Fraternidade Branca e suas hierarquias de luz.',
-    entities: [
-      {
-        id: 'raio-azul',
-        name: '1º Raio • Azul',
-        trono: 'Vontade, Fé & Proteção',
-        greeting: 'Em nome da Amada Presença EU SOU, que a Vontade Divina se faça em mim.',
-        colorName: 'Azul Safira & Prata Celeste',
-        bgColor: '#1E3A8A',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(96, 165, 250, 0.34) 0%, rgba(30, 58, 138, 0.28) 55%, transparent 85%), linear-gradient(135deg, #0F172A 0%, #1E3A8A 52%, #2563EB 100%)',
-        isLight: false,
-        svgType: 'raio-azul',
-        fundamento: 'O 1º Raio irradia a Vontade Divina, o poder espiritual construtivo, a fé inabalável e a proteção da integridade da alma. É a chama que dá direção, coragem e firmeza para que os propósitos elevados se manifestem no mundo físico.',
-        caracteristicas: 'Liderança justa, determinação, lealdade, obediência à lei espiritual, discernimento e proteção contra influências dissonantes. Transmuta o medo, a indecisão, o autoritarismo e o apego ao controle pessoal.',
-        atuacao: 'Fortalece o propósito de vida, corta laços energéticos nocivos através da Espada Flamejante, ampara momentos de crise com coragem e inspira decisões firmes baseadas na verdade.',
-        vibracoes: 'Dia: Domingo • Chakra: Laríngeo (Poder da Palavra e da Vontade) • Cor: Azul Safira • Símbolo: Espada de Luz Azul e Escudo • Templo Etérico: Darjeeling (Índia) e Banff (Canadá)',
-        oracao: 'Em nome da Amada Presença Divina EU SOU em mim, invoco o Raio Azul do Poder e da Vontade de Deus. Amado Mestre El Morya e Arcanjo Miguel, envolvam-me em seu manto de luz azul safira. Cortem e libertem com a espada flamejante tudo o que não pertence à Luz. EU SOU a fé em ação, EU SOU a proteção invencível aqui e agora. Assim é, está feito!',
-        hierarquiaLabel: 'Hierarquia & Portadores do Raio Azul',
-        hierarquia: [
-          { nome: 'Elohim: Hércules e Amazônia', desc: 'Arquitetos cósmicos da força divina, da decisão e da determinação criadora.' },
-          { nome: 'Arcanjo e Arquia: Miguel e Fé', desc: 'Defensores da luz, senhores da Espada Flamejante que secciona ilusões e protege os caminhos.' },
-          { nome: 'Chohan (Mestre): El Morya', desc: 'Grande mentor da Vontade Divina, da fé disciplinada e da liderança ética na Terra.' },
-          { nome: 'Portadores Humanos: Abraão e Sir Thomas More', desc: 'Exemplos históricos de firmeza de consciência, integridade moral e lealdade aos princípios elevados.' }
-        ]
-      },
-      {
-        id: 'raio-dourado',
-        name: '2º Raio • Dourado',
-        trono: 'Sabedoria & Iluminação',
-        greeting: 'Eu Sou a Sabedoria e a Iluminação Divina em ação.',
-        colorName: 'Amarelo Ouro & Âmbar Solar',
-        bgColor: '#B45309',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(254, 240, 138, 0.42) 0%, rgba(217, 119, 6, 0.25) 55%, transparent 85%), linear-gradient(135deg, #451A03 0%, #B45309 52%, #EAB308 100%)',
-        isLight: false,
-        svgType: 'raio-dourado',
-        fundamento: 'O 2º Raio rege a Sabedoria Divina, a iluminação mental, o discernimento e o verdadeiro conhecimento que transcende a mera acumulação intelectual. É a chama dos grandes instrutores e educadores da humanidade.',
-        caracteristicas: 'Lucidez, paciência, compreensão profunda, foco nos estudos, serenidade analítica e abertura à verdade. Transmuta a ignorância, a vaidade intelectual, a confusão mental e o orgulho.',
-        atuacao: 'Clareia decisões complexas, auxilia estudantes, pesquisadores e terapeutas, expande a percepção intuitiva e ajuda a transformar conhecimento em sabedoria prática.',
-        vibracoes: 'Dia: Segunda-feira • Chakra: Coronário (Iluminação e Conexão Superior) • Cor: Amarelo Dourado • Símbolo: Lótus de Mil Pétalas e Chama Solar • Templo Etérico: Royal Teton (EUA)',
-        oracao: 'EU SOU a constância na procura da perfeição. EU SOU a sabedoria que revela o poder e o amor do Pai. Amados Mestres Lanto e Kuthumi, e Arcanjo Jofiel, derramem a Chama Dourada da iluminação sobre a minha mente. EU SOU o discernimento perfeito, a clareza e a inteligência divina em ação na minha vida.',
-        hierarquiaLabel: 'Hierarquia & Portadores do Raio Dourado',
-        hierarquia: [
-          { nome: 'Elohim: Cassiopeia e Minerva', desc: 'Soberanos da percepção cósmica e da luz que dissolve as sombras da ignorância.' },
-          { nome: 'Arcanjo e Arquia: Jofiel e Constância', desc: 'Irradiam iluminação, clareza de pensamento e perseverança na busca da verdade.' },
-          { nome: 'Chohan (Mestre): Lanto', desc: 'Mestre da sabedoria serena, do respeito à vida e da reverência pela instrução sagrada.' },
-          { nome: 'Portadores Humanos: Confúcio e Pitágoras', desc: 'Pensadores e mestres que traduziram leis cósmicas em ética, filosofia e harmonia matemática.' }
-        ]
-      },
-      {
-        id: 'raio-rosa',
-        name: '3º Raio • Rosa',
-        trono: 'Amor & Compaixão',
-        greeting: 'Eu Sou o Amor Divino em plena manifestação.',
-        colorName: 'Rosa Quartzo & Dourado Rosé',
-        bgColor: '#BE185D',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(251, 207, 232, 0.42) 0%, rgba(190, 24, 93, 0.28) 55%, transparent 85%), linear-gradient(135deg, #500724 0%, #BE185D 52%, #F472B6 100%)',
-        isLight: false,
-        svgType: 'raio-rosa',
-        fundamento: 'O 3º Raio manifesta o Amor Incondicional, a adoração, a gratidão, a beleza e a coesão que mantém o universo unido. É a chama que cura a separação, o julgamento e a dureza emocional.',
-        caracteristicas: 'Ternura, diplomacia, empatia, perdão genuíno, apreço artístico e sensibilidade criadora. Transmuta a mágoa, o ciúme, o egoísmo, a carência afetiva e a intolerância.',
-        atuacao: 'Harmoniza relacionamentos e ambientes familiares, cultiva o amor-próprio saudável, inspira a arte elevada e dissolve conflitos através da escuta e da compaixão.',
-        vibracoes: 'Dia: Terça-feira • Chakra: Cardíaco (Centro do Amor Universal) • Cor: Rosa • Símbolo: Rosa Dourada e Estrela de Seis Pontas • Templo Etérico: Château de Liberté (França)',
-        oracao: 'Bem-amada Presença Divina EU SOU em mim, bem-amada Mestra Rowena e Arcanjo Samuel, acendam em meu coração a Chama Rosa do Amor Incondicional. Que o Amor Divino dissolva toda mágoa, julgamento e desarmonia. EU SOU o amor, a compaixão e a gratidão manifestados em cada pensamento, palavra e atitude.',
-        hierarquiaLabel: 'Hierarquia & Portadores do Raio Rosa',
-        hierarquia: [
-          { nome: 'Elohim: Órion e Angélica', desc: 'Guardiões do amor cósmico e da atração magnética que sustenta a harmonia entre os mundos.' },
-          { nome: 'Arcanjo e Arquia: Chamuel e Caridade', desc: 'Mensageiros do conforto afetivo, da gratidão e da restauração dos vínculos de paz.' },
-          { nome: 'Chohan (Mestre): Rowena', desc: 'Mestra da beleza, da cultura, da criatividade elevada e da união fraterna.' },
-          { nome: 'Portadores Humanos: Bernardo de Claraval e Joana d’Arc (aspecto devocional)', desc: 'Almas cuja devoção e compaixão impulsionaram a fraternidade e o serviço desinteressado.' }
-        ]
-      },
-      {
-        id: 'raio-branco',
-        name: '4º Raio • Branco',
-        trono: 'Arte & Ascensão',
-        greeting: 'Eu Sou a Pureza e a Luz da Ressurreição.',
-        colorName: 'Branco Cristalino & Prata Luminescente',
-        bgColor: '#E2E8F0',
-        bgGradient: 'radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.96) 0%, rgba(226, 232, 240, 0.55) 52%, transparent 84%), linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 52%, #F1F5F9 100%)',
-        isLight: true,
-        svgType: 'raio-branco',
-        fundamento: 'O 4º Raio é a chama da Pureza, da disciplina espiritual, da beleza arquitetônica e da Ascensão. Atua como a ponte central entre os três primeiros raios (superiores) e os três últimos (de manifestação prática).',
-        caracteristicas: 'Integridade, simplicidade, ordem, inspiração artística, elevação estética e clareza de intenções. Transmuta a estagnação, a desordem mental, o desânimo e a impureza emocional.',
-        atuacao: 'Auxilia na purificação de hábitos e pensamentos, inspira arquitetos, músicos e criadores, traz disciplina leve para o cotidiano e prepara a consciência para saltos evolutivos.',
-        vibracoes: 'Dia: Quarta-feira • Chakra: Básico (A Base da Ascensão da Luz) • Cor: Branco Cristal • Símbolo: Pirâmide de Luz e Lírio Branco • Templo Etérico: Luxor (Egito)',
-        oracao: 'Em nome da Presença EU SOU, invoco o Mestre Seraphis Bey, o Arcanjo Gabriel e os Elohim Astrea e Pureza. Derramem a Chama Branco-Cristal da Ascensão sobre todo o meu ser. Purifiquem meus corpos físico, mental e emocional, elevando a minha vibração ao padrão da perfeição divina. EU SOU a pureza e a luz da ressurreição.',
-        hierarquiaLabel: 'Hierarquia & Portadores do Raio Branco',
-        hierarquia: [
-          { nome: 'Elohim: Claire e Astréa', desc: 'Sustentam a pureza original do plano divino e o círculo cósmico que dissolve densidades.' },
-          { nome: 'Arcanjo e Arquia: Gabriel e Esperança', desc: 'Anunciadores da renovação, da disciplina sagrada e da clareza do propósito da alma.' },
-          { nome: 'Chohan (Mestre): Serapis Bey', desc: 'Mestre da disciplina da Ascensão, da arquitetura sagrada e da firmeza luminosa.' },
-          { nome: 'Portadores Humanos: Leonardo da Vinci e Mozart', desc: 'Gênios que canalizaram a proporção, a beleza e a harmonia celestial na arte humana.' }
-        ]
-      },
-      {
-        id: 'raio-verde',
-        name: '5º Raio • Verde',
-        trono: 'Cura, Verdade & Ciência',
-        greeting: 'Eu Sou a Verdade e a Cura Perfeita em manifestação.',
-        colorName: 'Verde Esmeralda & Jade Luminoso',
-        bgColor: '#047857',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(52, 211, 153, 0.36) 0%, rgba(4, 120, 87, 0.28) 55%, transparent 85%), linear-gradient(135deg, #022C22 0%, #047857 52%, #10B981 100%)',
-        isLight: false,
-        svgType: 'raio-verde',
-        fundamento: 'O 5º Raio irradia a Verdade, a cura integral, a consagração, a ciência e a prosperidade equilibrada. É a chama que restaura a matriz original de saúde no corpo, na mente e nas emoções.',
-        caracteristicas: 'Objetividade científica aliada à espiritualidade, rigor ético, poder de concentração, franqueza e capacidade curadora. Transmuta a ilusão, a desonestidade, a doença e a escassez.',
-        atuacao: 'Apoia médicos, terapeutas e cientistas, ilumina diagnósticos e buscas pela verdade, equilibra a saúde energética e manifesta abundância com propósito.',
-        vibracoes: 'Dia: Quinta-feira • Chakra: Frontal (Visão da Verdade e Consagração) • Cor: Verde Esmeralda • Símbolo: Caduceu de Luz e Esmeralda • Templo Etérico: Ilha de Creta (Grécia)',
-        oracao: 'Amada Presença EU SOU, invoco a Chama Verde da Cura e da Verdade. Amado Mestre Hilarion e Arcanjo Rafael, envolvam cada célula, órgão e átomo do meu corpo físico com a luz verde-esmeralda. Que toda doença, dor ou ilusão seja dissolvida agora. EU SOU a saúde perfeita, a verdade e o equilíbrio divino.',
-        hierarquiaLabel: 'Hierarquia & Portadores do Raio Verde',
-        hierarquia: [
-          { nome: 'Elohim: Vista (Ciclope) e Cristal', desc: 'Soberanos da visão concentrada, da música das esferas e da verdade imaculada.' },
-          { nome: 'Arcanjo e Arquia: Rafael e Mãe Maria', desc: 'Grandes sustentadores da cura física e emocional, da consagração e do amparo maternal.' },
-          { nome: 'Chohan (Mestre): Hilarion', desc: 'Mestre da ciência sagrada, da cura holística e da busca sincera pela verdade.' },
-          { nome: 'Portadores Humanos: Hipócrates e Nicolau Copérnico', desc: 'Pioneiros que dedicaram suas vidas à cura ética e ao desvendar das leis da natureza.' }
-        ]
-      },
-      {
-        id: 'raio-rubi',
-        name: '6º Raio • Rubi-Dourado',
-        trono: 'Paz, Devoção & Serviço',
-        greeting: 'Eu Sou a Paz e o Serviço Amoroso em ação.',
-        colorName: 'Rubi, Púrpura Solar & Ouro',
-        bgColor: '#9A3412',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(251, 146, 60, 0.36) 0%, rgba(154, 52, 18, 0.30) 55%, transparent 85%), linear-gradient(135deg, #431407 0%, #9A3412 52%, #EA580C 100%)',
-        isLight: false,
-        svgType: 'raio-rubi',
-        fundamento: 'O 6º Raio manifesta a Paz interior, a graça, o serviço desinteressado (ministração) e a devoção sincera. É a chama que ensina a servir ao bem comum com humildade e constância.',
-        caracteristicas: 'Altruísmo, serenidade em meio ao caos, empatia prática, doação silenciosa e equilíbrio emocional. Transmuta a ansiedade, a agitação, o fanatismo religioso e o ressentimento.',
-        atuacao: 'Traz calma para situações de conflito, apoia trabalhadores sociais e cuidadores, dissolve tensões nervosas e ancora a paz verdadeira no cotidiano.',
-        vibracoes: 'Dia: Sexta-feira • Chakra: Plexo Solar (Paz Emocional e Serviço) • Cor: Rubi com Dourado • Símbolo: Pomba da Paz e Cálice Dourado • Templo Etérico: Monte das Oliveiras / Arábia',
-        oracao: 'Em nome do EU SOU O QUE EU SOU, invoco a Chama Rubi-Dourada da Paz e da Devoção. Amada Mestra Nada, Mestre Jesus e Arcanjo Uriel, preencham meu ser e meu lar com a serenidade suprema. Que eu seja um instrumento da paz, do perdão e do serviço desinteressado à humanidade.',
-        hierarquiaLabel: 'Hierarquia & Portadores do Raio Rubi-Dourado',
-        hierarquia: [
-          { nome: 'Elohim: Tranquilino e Pacífica', desc: 'Irradiam a serenidade cósmica que acalma tempestades emocionais e mentais.' },
-          { nome: 'Arcanjo e Arquia: Uriel e Aurora', desc: 'Guardiões da paz, do serviço fraterno e do amparo espiritual nas horas difíceis.' },
-          { nome: 'Chohan (Mestra): Nada', desc: 'Mestra da ministração, da paz interior e da escuta compassiva junto aos que sofrem.' },
-          { nome: 'Portadores Humanos: São Francisco de Assis e Madre Teresa', desc: 'Exemplos vivos de paz ativa, humildade e serviço amoroso à humanidade.' }
-        ]
-      },
-      {
-        id: 'raio-violeta',
-        name: '7º Raio • Violeta',
-        trono: 'Transmutação & Perdão',
-        greeting: 'Eu Sou um ser de Fogo Violeta, Eu Sou a pureza que Deus deseja.',
-        colorName: 'Violeta Ametista & Lavanda Real',
-        bgColor: '#6D28D9',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(196, 181, 253, 0.36) 0%, rgba(109, 40, 217, 0.28) 55%, transparent 85%), linear-gradient(135deg, #2E1065 0%, #6D28D9 52%, #9333EA 100%)',
-        isLight: false,
-        svgType: 'raio-violeta',
-        fundamento: 'O 7º Raio é a chama regente da Nova Era de Aquário: a energia alquímica da Transmutação, do perdão, da misericórdia e da liberdade espiritual. Dissolve registros cármicos densos sem dor, transformando-os em luz.',
-        caracteristicas: 'Renovação, elegância espiritual, desapego, senso de justiça restauradora, capacidade de perdoar e diplomacia. Transmuta ressentimentos antigos, culpa, rigidez e padrões repetitivos.',
-        atuacao: 'Limpa memórias emocionais dolorosas, acelera a liberação de carmas pesados, renova ambientes carregados e abre caminho para a liberdade de consciência.',
-        vibracoes: 'Dia: Sábado • Chakra: Sacro / Esplênico (Transmutação e Renovação) • Cor: Violeta Ametista • Símbolo: Cruz de Malta Violeta e Chama Transmutadora • Templo Etérico: Caverna dos Símbolos (EUA) e Transilvânia',
-        oracao: 'EU SOU um ser de Fogo Violeta, EU SOU a pureza que Deus deseja. Amado Mestre Saint Germain e Arcanjo Ezequiel, envolvam-me num pilar de Chama Violeta transmutadora. Consumam e dissolvam toda energia mal qualificada, carma negativo e limitação do passado, presente e futuro, transformando tudo em luz e liberdade.',
-        hierarquiaLabel: 'Hierarquia & Portadores do Raio Violeta',
-        hierarquia: [
-          { nome: 'Elohim: Arcturus e Vitória', desc: 'Arquitetos do ritmo cósmico, da inovação e da liberdade evolutiva.' },
-          { nome: 'Arcanjo e Arquia: Zadkiel e Ametista', desc: 'Senhores da invocação do Fogo Violeta, da misericórdia e do perdão liberador.' },
-          { nome: 'Chohan (Mestre): Saint Germain', desc: 'O grande alquimista da Nova Era, mestre da liberdade, da diplomacia e da transmutação.' },
-          { nome: 'Portadores Humanos: Francis Bacon e Cristóvão Colombo', desc: 'Nomes associados à expansão de horizontes, à filosofia renovadora e à abertura de novos ciclos.' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'nivel-3',
-    shortTitle: 'Conselho Cármico',
-    fullTitle: 'Conselho Cármico & Hierarquia Planetária',
-    description: 'Os grandes mentores e sustentadores da evolução planetária na Grande Fraternidade Branca.',
-    entities: [
-      {
-        id: 'sanat-kumara',
-        name: 'Sanat Kumara',
-        trono: 'Sustentação Planetária',
-        greeting: 'Salve a Chama da Vida que sustenta a Terra.',
-        colorName: 'Branco Dourado & Azul Cósmico',
-        bgColor: '#0F172A',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(253, 224, 71, 0.28) 0%, rgba(15, 23, 42, 0.35) 55%, transparent 85%), linear-gradient(135deg, #020617 0%, #0F172A 52%, #1E3A8A 100%)',
-        isLight: false,
-        svgType: 'sanat-kumara',
-        fundamento: 'Conhecido como o Ancião dos Dias, Sanat Kumara é o grande regente espiritual que manteve acesa a Chama Trina da Terra nos momentos mais densos da evolução humana, ancorando o plano divino em Shambala.',
-        caracteristicas: 'Compaixão planetária, paciência milenar, firmeza inabalável, visão panorâmica da evolução e sacrifício amoroso pelo despertar da humanidade.',
-        atuacao: 'Inspira os grandes ciclos de renovação coletiva, sustenta os conselhos de luz da Terra e coordena a atuação integrada dos Sete Raios.',
-        vibracoes: 'Dia: Todos os ciclos sagrados • Chakra: Estrela da Alma • Cor: Dourado e Branco Estelar • Símbolo: Sol Alado e Chama de Shambala • Templo Etérico: Shambala (Deserto de Gobi)',
-        oracao: 'Grande Ancião dos Dias, Sanat Kumara, sustentai a Chama da Vida na Terra e em meu coração. Que a luz de Shambala inspire sabedoria, coragem e amor em toda a humanidade neste ciclo de renovação. Assim é.',
-        hierarquiaLabel: 'Conselho & Sustentadores',
-        hierarquia: [
-          { nome: 'Sanat Kumara', desc: 'Regente primordial da Hierarquia Espiritual da Terra e guardião da Chama de Shambala.' },
-          { nome: 'Senhor Gautama (Buda)', desc: 'Atual Senhor do Mundo, irradiando o equilíbrio sereno do Caminho do Meio.' },
-          { nome: 'Mestre Maitreya e Mestre Jesus', desc: 'Instrutores Mundiais que sustentam a consciência crística e a fraternidade universal.' },
-          { nome: 'Kwan Yin e Pórtia', desc: 'Membros do Conselho Cármico ligados à Misericórdia e à Justiça Divina.' }
-        ]
-      },
-      {
-        id: 'senhores-carma',
-        name: 'Conselho Cármico',
-        trono: 'Misericórdia',
-        greeting: 'Que toda ação encontre equilíbrio, aprendizado e luz.',
-        colorName: 'Púrpura Profundo & Prata',
-        bgColor: '#3B0764',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(216, 180, 254, 0.28) 0%, rgba(59, 7, 100, 0.35) 55%, transparent 85%), linear-gradient(135deg, #1E1B4B 0%, #3B0764 52%, #581C87 100%)',
-        isLight: false,
-        svgType: 'carma',
-        fundamento: 'O Conselho Cármico é o tribunal de sabedoria e misericórdia que acompanha a lei de causa e efeito para a humanidade. Não atua para punir, mas para oferecer oportunidades justas de aprendizado e reequilíbrio.',
-        caracteristicas: 'Imparcialidade amorosa, lucidez cósmica, memória dos ciclos da alma e equidade absoluta entre rigor e compaixão.',
-        atuacao: 'Avalia os pedidos de dispensação espiritual, auxilia almas no planejamento de suas encarnações e harmoniza o saldo energético coletivo.',
-        vibracoes: 'Dia: Solstícios e ciclos anuais • Chakra: Frontal e Coronário • Cor: Púrpura, Dourado e Branco • Símbolo: Balança de Luz e Roda do Tempo • Templo Etérico: Royal Teton',
-        oracao: 'Amado Conselho Cármico, peço humildemente sabedoria e misericórdia para aprender com cada experiência da minha jornada. Que toda dívida ou desequilíbrio seja transmutado em consciência, paz e serviço ao bem comum. Assim é.',
-        hierarquiaLabel: 'Principais Representantes',
-        hierarquia: [
-          { nome: 'Pórtia (Deusa da Justiça)', desc: 'Sustenta a balança entre a lei cósmica e a oportunidade de redenção.' },
-          { nome: 'Kwan Yin (Deusa da Misericórdia)', desc: 'Irradia a compaixão infinita que suaviza o rigor da lei.' },
-          { nome: 'Nada e Pallas Atena', desc: 'Atuam respectivamente na verdade emocional e na verdade divina imparcial.' },
-          { nome: 'Grande Diretor Divino', desc: 'Zela pela pureza dos registros da alma e pela evolução das civilizações.' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'nivel-4',
-    shortTitle: 'Discernimento',
-    fullTitle: 'Nota de Discernimento • Vigilância Interior',
-    description: 'Alerta sobre o ego espiritual e a mistificação no caminho da luz.',
-    entities: [
-      {
-        id: 'ego-espiritual',
-        name: 'Ego Espiritual',
-        trono: 'Não é Hierarquia de Luz',
-        greeting: 'Vigilância, Humildade e Lucidez',
-        colorName: 'Vermelho Alerta, Cinza Chumbo & Preto',
-        bgColor: '#1C1917',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(220, 38, 38, 0.22) 0%, rgba(28, 25, 23, 0.45) 55%, transparent 85%), linear-gradient(135deg, #09090B 0%, #1C1917 52%, #450A0A 100%)',
-        isLight: false,
-        isWarningCard: true,
-        svgType: 'alerta',
-        fundamento: 'O ego espiritual não faz parte dos Sete Raios nem da Grande Fraternidade Branca. Trata-se da apropriação da linguagem sagrada pela vaidade, pelo desejo de poder ou pela necessidade de se sentir superior aos demais. Este card atua como nota de proteção e discernimento.',
-        caracteristicas: 'Costuma se manifestar através de promessas grandiosas, títulos autoimpostos, exclusividade espiritual, medo, dependência de gurus ou desprezo pela vida simples e prática.',
-        atuacao: 'A verdadeira atuação dos Mestres e dos Raios sempre promove simplicidade, responsabilidade pessoal, paz, senso crítico e liberdade de consciência. Diante de qualquer ensinamento que gere vaidade, medo ou isolamento, o caminho seguro é o recolhimento, o estudo sério e o retorno à humildade.',
-        vibracoes: '',
-        oracao: '',
-        hierarquiaLabel: '',
-        hierarquia: []
-      }
-    ]
+let PYRAMID_LEVELS = [];
+
+async function carregarDadosPiramide(urlJson) {
+  const resposta = await fetch(urlJson);
+  if (!resposta.ok) {
+    throw new Error(`Erro ao carregar ${urlJson}: HTTP ${resposta.status}`);
   }
-];
+  return resposta.json();
+}
+
+function renderErroCarregamentoFraternidade(erro) {
+  const verticalContainer = document.getElementById('pyramid-vertical');
+  if (!verticalContainer) return;
+
+  const detalhe = escapeHtml(erro && erro.message ? erro.message : 'Erro desconhecido');
+  verticalContainer.innerHTML = `
+    <div class="min-h-[60vh] flex items-center justify-center px-4">
+      <div class="max-w-md w-full rounded-3xl border p-6 text-center space-y-3" style="border-color: var(--surface-border); background: var(--surface-glass);">
+        <h1 class="font-display text-lg font-bold">Não foi possível carregar os dados da pirâmide</h1>
+        <p class="text-sm opacity-85">Verifique sua conexão, se o arquivo <code>fraternidade.json</code> existe em <code>${escapeHtml(FRATERNIDADE_JSON_URL)}</code> e se a página está sendo servida por HTTP.</p>
+        <p class="text-xs opacity-65 break-words">${detalhe}</p>
+        <button type="button" onclick="window.location.reload()" class="mt-2 px-4 py-2 rounded-full border text-sm font-semibold cursor-pointer">
+          Recarregar página
+        </button>
+      </div>
+    </div>
+  `;
+}
 
 function createSacredSVG(type) {
   const commonWrapperStart = `<svg class="sacred-symbol-svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">`;
@@ -476,8 +223,8 @@ function createSacredSVG(type) {
 
 const state = {
   activeLevelIndex: 0,
-  activeEntityIndexByLevel: PYRAMID_LEVELS.map(() => 0),
-  currentEntity: PYRAMID_LEVELS[0].entities[0],
+  activeEntityIndexByLevel: [],
+  currentEntity: null,
   lastAppliedEntityId: null,
   ambientEnabled: lerPreferenciaAmbiente(),
   narrationState: 'parado',
@@ -677,6 +424,8 @@ function setupObservers() {
 }
 
 function navigateTo(levelIdx, entityIdx, openModalAfter = false) {
+  if (!PYRAMID_LEVELS.length) return;
+
   const clampedLevel = Math.min(PYRAMID_LEVELS.length - 1, Math.max(0, levelIdx));
   const maxEntity = PYRAMID_LEVELS[clampedLevel].entities.length - 1;
   const clampedEntity = Math.min(maxEntity, Math.max(0, entityIdx));
@@ -748,10 +497,12 @@ function navigateTo(levelIdx, entityIdx, openModalAfter = false) {
 }
 
 function applyActiveEntity(levelIdx, entityIdx) {
+  const level = PYRAMID_LEVELS[levelIdx];
+  const entity = level?.entities?.[entityIdx];
+  if (!level || !entity) return;
+
   state.activeLevelIndex = levelIdx;
   state.activeEntityIndexByLevel[levelIdx] = entityIdx;
-
-  const entity = PYRAMID_LEVELS[levelIdx].entities[entityIdx];
   state.currentEntity = entity;
 
   document.documentElement.style.setProperty('--bg-color', entity.bgColor);
@@ -814,12 +565,13 @@ function applyActiveEntity(levelIdx, entityIdx) {
 }
 
 function renderMinimap() {
-  if (!minimapEl) return;
+  if (!minimapEl || !PYRAMID_LEVELS.length) return;
 
   const activeLevelIdx = state.activeLevelIndex;
   const activeEntityIdx = state.activeEntityIndexByLevel[activeLevelIdx] || 0;
   const activeLevel = PYRAMID_LEVELS[activeLevelIdx];
-  const activeEntity = activeLevel.entities[activeEntityIdx];
+  const activeEntity = activeLevel?.entities?.[activeEntityIdx];
+  if (!activeLevel || !activeEntity) return;
 
   minimapEl.innerHTML = '';
 
@@ -835,7 +587,7 @@ function renderMinimap() {
       dot.type = 'button';
       dot.draggable = false;
       dot.title = `${level.shortTitle}: ${entity.name}`;
-	  dot.setAttribute('role', 'tab');
+      dot.setAttribute('role', 'tab');
       dot.setAttribute('aria-label', `${level.shortTitle}: ${entity.name}`);
       dot.setAttribute('aria-selected', String(isCurrent));
       dot.className = `rounded-full transition-all duration-200 cursor-pointer ${
@@ -1726,17 +1478,34 @@ function bindEvents() {
   });
 }
 
-function initAppFraternidade() {
+async function initAppFraternidade() {
   if (appFraternidadeInitialized) return;
   appFraternidadeInitialized = true;
 
-  renderPyramid();
-  setupObservers();
-  applyActiveEntity(0, 0);
-  initAmbientParticles();
   updateAmbientToggleUI();
-  startAmbientAnimation();
   bindEvents();
+
+  try {
+    const dados = await carregarDadosPiramide(FRATERNIDADE_JSON_URL);
+    if (!Array.isArray(dados) || dados.length === 0 || !dados[0].entities?.length) {
+      throw new Error('JSON da pirâmide vazio ou inválido.');
+    }
+
+    PYRAMID_LEVELS = dados;
+    state.activeLevelIndex = 0;
+    state.activeEntityIndexByLevel = PYRAMID_LEVELS.map(() => 0);
+    state.currentEntity = PYRAMID_LEVELS[0].entities[0];
+
+    renderPyramid();
+    setupObservers();
+    applyActiveEntity(0, 0);
+    initAmbientParticles();
+    startAmbientAnimation();
+  } catch (erro) {
+    console.error('Falha ao carregar dados da Fraternidade Branca:', erro);
+    appFraternidadeInitialized = false;
+    renderErroCarregamentoFraternidade(erro);
+  }
 }
 
 if (document.readyState === 'loading') {

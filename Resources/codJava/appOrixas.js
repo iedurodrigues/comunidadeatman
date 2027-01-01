@@ -5,6 +5,7 @@ let openModalTimer = null;
 let appOrixasInitialized = false;
 
 const STORAGE_KEY_AMBIENT = 'atman_ambient_enabled';
+const ORIXAS_JSON_URL = 'Resources/codJson/piramSite/orixas.json';
 
 const DICIONARIO_FONETICO_ORIXAS = {
   'Orixás Funfuns e a Mãe Divina': 'Orixás Fumfúns e a Mãe Divina',
@@ -154,6 +155,8 @@ const DICIONARIO_FONETICO_ORIXAS = {
   'Onúris': 'Onúris'
 };
 
+let PYRAMID_LEVELS = [];
+
 function escapeHtml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -196,910 +199,42 @@ function atualizarCorNavegador(corHex) {
   meta.setAttribute('content', corHex);
 }
 
-const PYRAMID_LEVELS = [
-  {
-    id: 'nivel-1',
-    shortTitle: 'Ápice',
-    fullTitle: 'Ápice da Pirâmide • Irradiação Branca',
-    description: 'A fonte primordial da Criação, onde habitam os Orixás Funfuns e a Mãe Divina.',
-    entities: [
-      {
-        id: 'funfuns-mae-divina',
-        name: 'Orixás Funfuns e a Mãe Divina',
-        trono: 'Criação e Ancestralidade',
-        greeting: 'Exê Babá / Saravá a Criação',
-        colorName: 'Branco Cristalino & Luz Dourada Pálida',
-        bgColor: '#F8FAFC',
-        bgGradient: 'radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.96) 0%, rgba(254, 249, 195, 0.32) 48%, transparent 82%), linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 52%, #FEF3C7 100%)',
-        isLight: true,
-        svgType: 'apex-crown',
-        fundamento: 'No ápice da pirâmide sagrada reside a fonte primordial de Olorum (Olodumare, Deus Supremo), cuja primeira emanação se manifesta através dos Orixás Funfuns (senhores do branco e da criação, como Obatalá, Oxalufã e Odudua) em união eterna com a Mãe Divina, o princípio gerador e acolhedor de toda a existência.',
-        caracteristicas: 'Representam a paz absoluta, a pureza espiritual, a concepção da vida, o silêncio criador e o equilíbrio original antes de qualquer divisão. São a síntese de todas as cores e vibrações que se desdobram nos níveis inferiores da pirâmide.',
-        atuacao: 'Irradiam serenidade, harmonia cósmica, amparo maternal e paternal divino, sustentando toda a estrutura espiritual dos espaços e elevando a consciência humana rumo à luz e à caridade.',
-        elementos: 'Dia: Sexta-feira • Chakras: Coronário (luz primordial) e Estrela da Alma (unidade) • Cor: Branco Puro • Vela: Branca • Ponto de força: O infinito dos céus e o altar • Elemento: Éter / Luz Primordial',
-        mitologiaEgipcia: 'Ptah e Nut',
-        mitologiaGrega: 'Urano e Gaia',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Mãe Divina', desc: 'O útero cósmico universal, princípio feminino acolhedor que dá forma à criação.' },
-          { nome: 'Obatalá / Oxalá', desc: 'Grande pai da criação da forma humana, da paz e da pureza espiritual.' },
-          { nome: 'Odudua', desc: 'Divindade primordial ligada à criação da terra, da ancestralidade e do equilíbrio cósmico.' },
-          { nome: 'Olorum (Olodumare)', desc: 'A fonte suprema e incriada de toda a existência, de onde emanam os Orixás Funfuns.' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'nivel-2',
-    shortTitle: 'Orixás Universais',
-    fullTitle: 'Orixás Universais • Irradiação e Expansão',
-    description: 'Os Tronos da Criação que irradiam e expandem as qualidades divinas no cosmos.',
-    entities: [
-      {
-        id: 'oxala',
-        name: 'Oxalá',
-        trono: 'Sabedoria',
-        greeting: 'Exê Babá',
-        colorName: 'Branco Perolado & Celeste Suave',
-        bgColor: '#F1F5F9',
-        bgGradient: 'radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.95) 0%, rgba(224, 242, 254, 0.45) 55%, transparent 85%), linear-gradient(135deg, #FFFFFF 0%, #F1F5F9 48%, #BAE6FD 100%)',
-        isLight: true,
-        svgType: 'oxala',
-        fundamento: 'Oxalá é o Trono Masculino da Fé, o grande pai da humanidade e regente da religiosidade, da paz e da congregação espiritual. Sua irradiação cristalina sustenta a crença no Criador e desperta a espiritualidade em todos os seres.',
-        caracteristicas: 'Serenidade, paciência, sabedoria ancestral, misericórdia, pureza de intenções e firmeza silenciosa. Manifesta-se tanto na jovialidade luminosa de Oxaguiã quanto na sabedoria pausada de Oxalufã.',
-        atuacao: 'Acalma mentes aflitas, fortalece a fé vacilante, promove a reconciliação, limpa energias densas com sua luz branca e guia os passos na senda do bem e da retidão.',
-        elementos: 'Dia: Sexta-feira • Chakras: Coronário (fé e conexão divina) • Cor: Branco • Vela: Branca • Ponto de força: Campos abertos e montes elevados • Ervas: Boldo (Tapete de Oxalá), manjericão branco, alecrim',
-        mitologiaEgipcia: 'Atum-Rá',
-        mitologiaGrega: 'Zeus (Soberania)',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Itê', desc: 'Manifestação ligada à firmeza do culto, aos fundamentos sagrados e à elevação da fé.' },
-          { nome: 'Olocum / Oromilá', desc: 'Qualidades ligadas à contemplação, à visão espiritual e à serenidade dos céus.' },
-          { nome: 'Oxaguiã', desc: 'Aspecto jovem e guerreiro, portador do pilão, traz impulso renovador, coragem e retidão.' },
-          { nome: 'Oxalufã', desc: 'Aspecto idoso e sereno de Oxalá, ligado à paciência, à sabedoria ancestral e à paz profunda.' }
-        ]
-      },
-      {
-        id: 'oxum',
-        name: 'Oxum',
-        trono: 'Amor',
-        greeting: 'Ora Iê Iê',
-        colorName: 'Rosa Pastel & Dourado Rosé',
-        bgColor: '#FBCFE8',
-        bgGradient: 'radial-gradient(circle at 50% 35%, rgba(254, 240, 138, 0.45) 0%, rgba(251, 207, 232, 0.4) 55%, transparent 85%), linear-gradient(135deg, #FCE7F3 0%, #F9A8D4 52%, #FDE68A 100%)',
-        isLight: true,
-        svgType: 'oxum',
-        fundamento: 'Mamãe Oxum rege o Trono Feminino do Amor Divino, da união, da sensibilidade e da fertilidade espiritual e material. É a senhora das águas doces que nutrem a vida.',
-        caracteristicas: 'Doçura, acolhimento, beleza interior, diplomacia, intuição aguçada, prosperidade afetiva e delicadeza que dissolve durezas sem precisar de violência.',
-        atuacao: 'Harmoniza relacionamentos e famílias, cura feridas emocionais profundas, desperta o amor-próprio, abençoa a gestação de projetos e vidas e traz abundância.',
-        elementos: 'Dia: Sábado • Chakras: Cardíaco (afeto) • Cor: Rosa / Dourado • Vela: Rosa, Amarela ou Branca • Ponto de força: Cachoeiras e rios de água doce • Ervas: Erva-doce, camomila, calêndula, pétalas de rosa',
-        mitologiaEgipcia: 'Hathor (Amor)',
-        mitologiaGrega: 'Afrodite (Amor)',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Abalô', desc: 'Aspecto mais velho e sábio, senhora da paciência, da cura afetiva profunda e dos conselhos serenos.' },
-          { nome: 'Apará / Opará', desc: 'A mais jovem e guerreira, carrega o abebê e a espada; atua na defesa do amor e na coragem emocional.' },
-          { nome: 'Care / Karê', desc: 'Manifestação ligada à firmeza maternal, à fecundidade e à sustentação dos projetos de vida.' },
-          { nome: 'Ipondá', desc: 'Regente da intuição aguçada, da beleza radiante e dos caminhos de prosperidade e abundância.' },
-          { nome: 'Pandá', desc: 'Ligada à diplomacia, à doçura acolhedora e à harmonia nos lares e relacionamentos.' }
-        ]
-      },
-      {
-        id: 'oxossi',
-        name: 'Oxóssi',
-        trono: 'Conhecimento',
-        greeting: 'Okê Arô',
-        colorName: 'Verde Mata & Esmeralda',
-        bgColor: '#15803D',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(74, 222, 128, 0.32) 0%, rgba(21, 128, 61, 0.25) 55%, transparent 85%), linear-gradient(135deg, #064E3B 0%, #15803D 52%, #10B981 100%)',
-        isLight: false,
-        svgType: 'oxossi',
-        fundamento: 'Pai Oxóssi é o Trono Masculino do Conhecimento, o caçador de uma flecha só que busca a verdade, o aprendizado, a expansão da consciência e o sustento da vida.',
-        caracteristicas: 'Foco, precisão, curiosidade intelectual, agilidade, fartura, conexão profunda com a natureza e respeito às ervas sagradas.',
-        atuacao: 'Abre caminhos para os estudos, inspira pesquisadores e buscadores da verdade, traz fartura para o lar e ensina o poder curativo das folhas e matas.',
-        elementos: 'Dia: Quinta-feira • Chakras: Frontal (foco e discernimento) • Cor: Verde • Vela: Verde • Ponto de força: Matas e florestas virgens • Ervas: Jurema, samambaia, guiné, eucalipto, abre-caminho',
-        mitologiaEgipcia: 'Neith (Caça) e Thoth (Conhecimento)',
-        mitologiaGrega: 'Ártemis e Apolo',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Odé Daná-Daná', desc: 'Ligado ao discernimento ágil, à clareza mental e à precisão nos objetivos.' },
-          { nome: 'Odé Ibualama', desc: 'Aspecto ligado à força ancestral das matas fechadas e à profundidade do conhecimento espiritual.' },
-          { nome: 'Odé Inlé / Erinlé', desc: 'Caçador e pescador sagrado, une a força das florestas à fluidez das águas e à cura.' },
-          { nome: 'Odé Mutalambo', desc: 'Manifestação de tradição banta associada à caça, à fartura e à guarda das matas.' },
-          { nome: 'Odé Otin', desc: 'Associado à fartura, à prosperidade do sustento e à proteção dos buscadores da verdade.' }
-        ]
-      },
-      {
-        id: 'logun-ede',
-        name: 'Logun-Edé',
-        trono: 'Abundância',
-        greeting: 'Logun Ô! / Locirê Logun!',
-        colorName: 'Azul Turquesa & Dourado Esmeralda',
-        bgColor: '#0D9488',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(253, 224, 71, 0.34) 0%, rgba(13, 148, 136, 0.28) 55%, transparent 85%), linear-gradient(135deg, #064E3B 0%, #0D9488 52%, #0284C7 100%)',
-        isLight: false,
-        svgType: 'logun-ede',
-        fundamento: 'Logun-Edé é o Orixá jovem e encantador, filho de Oxóssi e Oxum, que reúne em si a força do Conhecimento das matas e a doçura do Amor das águas doces. Representa a harmonia entre razão e sensibilidade, caça e pesca, expansão intelectual e prosperidade afetiva.',
-        caracteristicas: 'Beleza radiante, jovialidade, inteligência estratégica, diplomacia natural, abundância, destreza e equilíbrio entre polaridades complementares.',
-        atuacao: 'Desperta a criatividade e o encantamento pela vida, harmoniza escolhas difíceis entre razão e emoção, atrai prosperidade fluida e fortalece o aprendizado com leveza.',
-        elementos: 'Dia: Quinta-feira / Sábado • Chakras: Cardíaco (afeto e encanto) e Frontal (foco) • Cor: Azul Turquesa e Amarelo Ouro • Vela: Azul Turquesa, Verde ou Dourada • Ponto de força: Cachoeiras cercadas de mata • Ervas: Alfazema, erva-doce, samambaia, calêndula, louro',
-        mitologiaEgipcia: 'Hórus Jovem e Hathor',
-        mitologiaGrega: 'Apolo e Ártemis',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Edé da Mata', desc: 'Aspecto mais ligado ao pai Oxóssi, voltado à caça sagrada, ao foco e ao conhecimento.' },
-          { nome: 'Edé das Águas', desc: 'Aspecto mais ligado à mãe Oxum, voltado ao encanto, à sensibilidade, à beleza e à fartura.' }
-        ]
-      },
-      {
-        id: 'xango',
-        name: 'Xangô',
-        trono: 'Justiça',
-        greeting: 'Kaô Kabecilê',
-        colorName: 'Marrom Terra, Cobre & Âmbar',
-        bgColor: '#78350F',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(245, 158, 11, 0.32) 0%, rgba(146, 64, 14, 0.25) 55%, transparent 85%), linear-gradient(135deg, #451A03 0%, #78350F 52%, #B45309 100%)',
-        isLight: false,
-        svgType: 'xango',
-        fundamento: 'Pai Xangô é o Trono Masculino da Justiça Divina, da razão, do equilíbrio cármico e da retidão moral. Com seu machado de dois gumes (Oxê), pesa cada ato com imparcialidade.',
-        caracteristicas: 'Nobreza, liderança justa, discernimento, senso de responsabilidade, coragem diante da verdade e estabilidade inabalável como as pedreiras.',
-        atuacao: 'Equilibra situações injustas, traz clareza para decisões difíceis, cobra responsabilidade espiritual e sustenta quem age com honestidade e honra.',
-        elementos: 'Dia: Quarta-feira • Chakras: Cardíaco (firmeza) • Cor: Marrom • Vela: Marrom ou Branca • Ponto de força: Pedreiras e montanhas • Ervas: Levante, quebra-pedra, folha da fortuna, manjericão roxo',
-        mitologiaEgipcia: 'Maat e Osíris (Julgamento)',
-        mitologiaGrega: 'Zeus (Ordem) e Têmis',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Afonjá', desc: 'Rei de Oyó, símbolo da nobreza, da liderança moral e da retidão inegociável.' },
-          { nome: 'Aganju', desc: 'Aspecto ligado à firmeza da terra, aos vulcões e à força inabalável da justiça ancestral.' },
-          { nome: 'Airá', desc: 'Qualidade ligada ao branco e à paz, atua na mediação justa e na sabedoria serena.' },
-          { nome: 'Baru', desc: 'Mais dinâmico e guerreiro, age com rapidez diante de injustiças e demandas urgentes.' },
-          { nome: 'Kaô', desc: 'Falange muito evocada na Umbanda para equilíbrio cármico, clareza e julgamento justo.' }
-        ]
-      },
-      {
-        id: 'ogum',
-        name: 'Ogum',
-        trono: 'Lei',
-        greeting: 'Ogunhê',
-        colorName: 'Azul Royal & Índigo',
-        bgColor: '#1D4ED8',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(96, 165, 250, 0.34) 0%, rgba(29, 78, 216, 0.25) 55%, transparent 85%), linear-gradient(135deg, #1E1B4B 0%, #1D4ED8 52%, #2563EB 100%)',
-        isLight: false,
-        svgType: 'ogum',
-        fundamento: 'Pai Ogum é o Trono Masculino da Lei Divina, o comandante das milícias celestes que ordena os caminhos, protege os justos e corta as demandas contrárias à ordem cósmica.',
-        caracteristicas: 'Determinação, coragem, retidão, espírito desbravador, disciplina, lealdade e iniciativa para vencer obstáculos.',
-        atuacao: 'Abre estradas fechadas, defende contra ataques espirituais, impulsiona o trabalho e a conquista de objetivos e mantém a ordem dentro e fora dos espaços.',
-        elementos: 'Dia: Terça-feira • Chakras: Plexo Solar (ação e vontade) • Cor: Azul Royal / Vermelho • Vela: Azul Escuro ou Vermelha • Ponto de força: Estradas, caminhos e campos abertos • Ervas: Espada-de-São-Jorge, aroeira, vence-demanda, carqueja',
-        mitologiaEgipcia: 'Hórus',
-        mitologiaGrega: 'Ares e Atena (Estratégia)',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Beira-Mar', desc: 'Guardião das praias e do encontro entre a terra e as águas, protege contra ataques e traz firmeza.' },
-          { nome: 'Iara', desc: 'União da força da Lei com a doçura das águas doces, abrindo caminhos com equilíbrio emocional.' },
-          { nome: 'Lei / Ronda', desc: 'Sustenta a ordem espiritual nos terreiros, nos lares e nas estradas de quem caminha na retidão.' },
-          { nome: 'Megê', desc: 'Ligado às almas e ao campo santo, atua no ordenamento espiritual e na proteção contra obsessores.' },
-          { nome: 'Rompe-Mato', desc: 'Desbravador das florestas e estradas fechadas, abre rumos profissionais e espirituais.' },
-          { nome: 'Sete Espadas', desc: 'Guerreiro de defesa e corte energético, atua nos sete sentidos da vida contra bloqueios.' },
-          { nome: 'Xoroquê', desc: 'Atua na fronteira entre a Lei e a Esquerda (encontro com Exu), cortando demandas densas.' }
-        ]
-      },
-      {
-        id: 'obaluae',
-        name: 'Obaluaê',
-        trono: 'Evolução',
-        greeting: 'Atotô',
-        colorName: 'Violeta & Ametista Profundo',
-        bgColor: '#7C3AED',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(192, 132, 252, 0.34) 0%, rgba(109, 40, 217, 0.25) 55%, transparent 85%), linear-gradient(135deg, #2E1065 0%, #6D28D9 52%, #8B5CF6 100%)',
-        isLight: false,
-        svgType: 'obaluae',
-        fundamento: 'Pai Obaluaê é o Trono Masculino da Evolução e da Transmutação, o senhor da passagem entre planos, da cura profunda do corpo e do espírito e do amadurecimento da alma.',
-        caracteristicas: 'Sabedoria silenciosa, compaixão pelo sofrimento humano, resiliência, profundidade espiritual e poder de transformar dor em aprendizado.',
-        atuacao: 'Auxilia na cura de enfermidades físicas e espirituais, transmuta cargas densas, ampara os espíritos em transição e guia o crescimento evolutivo.',
-        elementos: 'Dia: Segunda-feira • Chakras: Básico (cura celular e vitalidade) • Cor: Violeta / Branco e Preto • Vela: Violeta ou Bicolor Branca e Preta • Ponto de força: Cruzeiro das almas e terra úmida • Ervas: Sabugueiro, erva-de-bicho, velame, barbatimão',
-        mitologiaEgipcia: 'Anúbis e Imhotep',
-        mitologiaGrega: 'Asclépio',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Jagun / Ajagun', desc: 'Aspecto mais guerreiro e vigilante, ligado à proteção contra pestes espirituais e desequilíbrios.' },
-          { nome: 'Sapatá', desc: 'Tradição Jeje associada à soberania sobre a terra, ao amadurecimento e à renovação da vida.' },
-          { nome: 'Xapanã', desc: 'Senhor da cura, da transformação e da transmutação de enfermidades físicas e espirituais.' }
-        ]
-      },
-      {
-        id: 'iemanja',
-        name: 'Iemanjá',
-        trono: 'Geração',
-        greeting: 'Adoci Yabá',
-        colorName: 'Azul Bebê & Água-Marinha Claro',
-        bgColor: '#7DD3FC',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.72) 0%, rgba(165, 243, 252, 0.45) 55%, transparent 85%), linear-gradient(135deg, #E0F2FE 0%, #7DD3FC 52%, #67E8F9 100%)',
-        isLight: true,
-        svgType: 'iemanja',
-        fundamento: 'Mãe Iemanjá é o Trono Feminino da Geração da Vida e da Criatividade Divina. Rainha do mar, simboliza o útero universal onde todas as formas de existência são geradas e acalentadas.',
-        caracteristicas: 'Maternidade universal, generosidade, amplitude emocional, proteção familiar, criatividade fecunda e movimento constante como as ondas do oceano.',
-        atuacao: 'Protege os lares e as famílias, estimula a criatividade e a geração de novos ciclos, lava as angústias emocionais e fortalece a autoestima.',
-        elementos: 'Dia: Sábado • Chakras: Sacro (gestação e criatividade) • Cor: Azul Bebê / Cristal • Vela: Azul Clara ou Branca • Ponto de força: Praias e águas do mar • Ervas: Alfazema, pata-de-vaca, lágrima-de-Nossa-Senhora, rosas brancas',
-        mitologiaEgipcia: 'Ísis',
-        mitologiaGrega: 'Tétis e Anfitrite',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Asesú', desc: 'Ligada às fontes e à transição das águas, traz paciência, escuta e renovação emocional.' },
-          { nome: 'Ogunté', desc: 'Aspecto guerreiro e firme, ligada à proteção destemida da família e ao encontro com Ogum.' },
-          { nome: 'Sessu', desc: 'Mensageira das águas, associada à serenidade das ondas, à criatividade e à harmonia do lar.' },
-          { nome: 'Sobá', desc: 'A mais velha e sábia, atua no acolhimento maternal profundo e na cura de angústias antigas.' }
-        ]
-      },
-      {
-        id: 'olookun',
-        name: 'Olookun',
-        trono: 'Mistério',
-        greeting: 'Ìbà Olookun!',
-        colorName: 'Branco Perolado, Azul Profundo & Prata Abissal',
-        bgColor: '#0A192F',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(56, 189, 248, 0.24) 0%, rgba(30, 58, 138, 0.32) 55%, transparent 85%), linear-gradient(135deg, #020617 0%, #0A192F 52%, #1E3A8A 100%)',
-        isLight: false,
-        svgType: 'olookun',
-        fundamento: 'Olookun é a divindade primordial das profundezas abissais dos oceanos, representando o mistério insondável da Criação, a origem oculta da vida nas águas e a riqueza infinita guardada no fundo do mar.',
-        caracteristicas: 'Profundidade incomensurável, sabedoria ancestral silenciosa, prosperidade oculta, mistério, serenidade sóbria e sustentação invisível de toda a superfície oceânica.',
-        atuacao: 'Acolhe e dissolve dores ocultas no inconsciente profundo, desperta a sabedoria interior, traz prosperidade estrutural e sustenta o equilíbrio das marés emocionais e espirituais.',
-        elementos: 'Dia: Sábado / Segunda-feira • Chakras: Sacro (profundidade emocional) e Estrela da Terra (ancoragem abissal) • Cor: Branco / Azul Profundo • Vela: Branca ou Azul Marinho • Ponto de força: Alto-mar e fossas oceânicas • Ervas: Algas marinhas, alfazema, colônia, folha-da-costa',
-        mitologiaEgipcia: 'Nun (Oceano Primordial)',
-        mitologiaGrega: 'Oceano e Ponto',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Do Abismo', desc: 'Sustentação invisível e acolhimento das dores profundas guardadas no inconsciente.' },
-          { nome: 'Da Riqueza Oculta', desc: 'Regência sobre a prosperidade estrutural, os tesouros profundos e a estabilidade de longo prazo.' }
-        ]
-      },
-      {
-        id: 'iroko',
-        name: 'Iroko',
-        trono: 'Tempo Vivo',
-        greeting: 'Iroko Issô!',
-        colorName: 'Branco Marfim, Verde Musgo & Dourado Terra',
-        bgColor: '#3F4F3C',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(254, 243, 199, 0.28) 0%, rgba(63, 79, 60, 0.32) 55%, transparent 85%), linear-gradient(135deg, #1C261A 0%, #3F4F3C 52%, #78716C 100%)',
-        isLight: false,
-        svgType: 'iroko',
-        fundamento: 'Iroko é o Orixá da árvore sagrada (a gameleira branca), o eixo do mundo (axis mundi) que liga o Céu (Orun) à Terra (Aiyê). Em espelhamento expansor com Logunan nos Orixás Cósmicos, Iroko irradia a ancestralidade viva e o amadurecimento da vida através das gerações.',
-        caracteristicas: 'Longevidade, solidez inabalável, paciência milenar, enraizamento profundo, memória ancestral e serenidade diante da passagem dos tempos.',
-        atuacao: 'Fortalece raízes familiares e espirituais, traz estabilidade em longas jornadas, ensina o respeito aos ciclos naturais da vida e amplia a visão de longo prazo.',
-        elementos: 'Dia: Terça-feira / Quinta-feira • Chakras: Básico (enraizamento) e Coronário (ligação Céu-Terra) • Cor: Branco, Verde Musgo e Dourado • Vela: Branca ou Verde • Ponto de força: Árvores centenárias e gameleiras brancas • Ervas: Folha de gameleira, folha-da-costa, cipreste, alecrim',
-        mitologiaEgipcia: 'Djed (Pilar de Osíris)',
-        mitologiaGrega: 'Cronos (Tempo Vivo) e Dríades',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Do Tempo', desc: 'Na tradição Jeje-Nagô e Angola, é o próprio eixo temporal que sustenta os ciclos da existência.' },
-          { nome: 'Gameleira', desc: 'Portal vivo entre gerações, ponto de ancoragem da memória ancestral e da proteção familiar.' }
-        ]
-      },
-      {
-        id: 'danko',
-        name: 'Danko',
-        trono: 'Luz Primordial',
-        greeting: 'Danko!',
-        colorName: 'Branco Marfim, Prata Antiga & Ouro Pálido',
-        bgColor: '#E2E8F0',
-        bgGradient: 'radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.94) 0%, rgba(226, 232, 240, 0.55) 52%, transparent 84%), linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 52%, #FEF3C7 100%)',
-        isLight: true,
-        svgType: 'danko',
-        fundamento: 'Danko é uma divindade ancestral ligada à tradição Jeje e aos cultos do tronco primordial, associado à firmeza dos espíritos antigos, à memória sagrada da criação e à árvore/portal que sustenta a ponte entre os vivos e os antepassados.',
-        caracteristicas: 'Sobriedade sagrada, antiguidade espiritual, silêncio reverente, firmeza moral, proteção das linhagens e serenidade diante da passagem das gerações.',
-        atuacao: 'Fortalece a conexão com os ancestrais elevados, sustenta a memória espiritual das famílias, traz estabilidade em ritos de passagem e irradia luz branca de amparo e discernimento.',
-        elementos: 'Dia: Segunda-feira / Sexta-feira • Chakras: Coronário (conexão ancestral) e Básico (raiz da linhagem) • Cor: Branco / Prata • Vela: Branca • Ponto de força: Árvores antigas, campos abertos e locais de culto ancestral • Ervas: Folha-da-costa, alecrim, boldo, alfazema',
-        mitologiaEgipcia: 'Ptah e os Ancestrais de Heliópolis',
-        mitologiaGrega: 'Éter e os Espíritos Dourados',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Da Luz Antiga', desc: 'Sustenta a firmeza dos cultos ancestrais e a pureza da memória espiritual.' },
-          { nome: 'Do Portal Ancestral', desc: 'Atua na ponte reverente entre o Orun e o Aiyê, amparando linhagens e tradições.' }
-        ]
-      },
-      {
-        id: 'exu-orixa',
-        name: 'Exu (Orixá)',
-        trono: 'Movimento',
-        greeting: 'Laroyê Exu! Exu é Mojubá!',
-        colorName: 'Vermelho Escarlate, Preto Obsidiana & Dourado',
-        bgColor: '#7F1D1D',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(245, 158, 11, 0.28) 0%, rgba(185, 28, 28, 0.34) 55%, transparent 85%), linear-gradient(135deg, #180606 0%, #7F1D1D 52%, #B91C1C 100%)',
-        isLight: false,
-        svgType: 'exu-orixa',
-        fundamento: 'Diferente dos Exus de trabalho (guardiões desencarnados que atuam na linha de esquerda da Umbanda), Exu Orixá (Bará, Elegbara) é uma divindade primordial da criação: o princípio dinâmico que movimenta o Axé, abre as encruzilhadas e leva a palavra e a oferenda dos humanos até Olorum e os demais Orixás.',
-        caracteristicas: 'Dinamismo absoluto, comunicação, inteligência prática, vitalidade, irreverência sagrada, honestidade direta e poder de transformação sobre o que está estagnado.',
-        atuacao: 'Desbloqueia caminhos, estimula o movimento da vida, garante a comunicação clara entre o plano físico e o espiritual e atua como o grande catalisador das mudanças e escolhas humanas.',
-        elementos: 'Dia: Segunda-feira • Chakras: Básico (vitalidade e impulso) e Laríngeo (palavra e comunicação) • Cor: Vermelho e Preto • Vela: Vermelha, Preta ou Bicolor • Ponto de força: Encruzilhadas, caminhos e porteiras • Ervas: Pimenta-da-costa, aroeira, folha-de-fogo, abre-caminho',
-        mitologiaEgipcia: 'Thoth (Mensageiro) e Seth (Dinamismo)',
-        mitologiaGrega: 'Hermes (Mensageiro dos Deuses)',
-        qualidadesLabel: 'Principais Aspectos',
-        qualidades: [
-          { nome: 'Elegbara / Elegbá', desc: 'Senhor do poder vital e da escolha, rege os caminhos e a capacidade humana de decidir.' },
-          { nome: 'Enugbarijó', desc: 'A boca coletiva dos Orixás, mensageiro que leva e traz o Axé entre o Aiyê e o Orun.' },
-          { nome: 'Bará', desc: 'O senhor do corpo e do movimento interno, força que desperta a ação e a vitalidade.' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'nivel-3',
-    shortTitle: 'Orixás Cósmicos',
-    fullTitle: 'Orixás Cósmicos • Absorção e Equilíbrio',
-    description: 'As forças cósmicas que absorvem excessos, equilibram polaridades e regulam os ciclos.',
-    entities: [
-      {
-        id: 'logunan',
-        name: 'Logunan',
-        trono: 'Fé',
-        greeting: 'Olha o Tempo, Minha Mãe!',
-        colorName: 'Prata Noturno & Grafite Cristalino',
-        bgColor: '#1B2129',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(203, 213, 225, 0.24) 0%, rgba(71, 85, 105, 0.22) 55%, transparent 85%), linear-gradient(135deg, #0D1117 0%, #1B2129 52%, #334155 100%)',
-        isLight: false,
-        svgType: 'logunan',
-        fundamento: 'Mãe Logunan, também reverenciada como Oiá-Tempo, atua no polo cósmico da Fé. É a senhora do tempo espiritual, dos ciclos cronológicos e do espaço infinito onde tudo se reorganiza.',
-        caracteristicas: 'Imparcialidade cósmica, fluidez temporal, capacidade de acelerar ou desacelerar processos espirituais e dissolver fanatismos ou estagnações na fé.',
-        atuacao: 'Coloca cada acontecimento em seu devido tempo, recolhe energias desequilibradas do campo mental e renova o sentido espiritual da existência. A nível de comparação, Logunan opera na faixa negra da Mãe Divina, sendo a mesma faixa de Kali (também conhecida como Shakti, ou Kundalini Armada). Adeptos com maturidade o suficiente para despertar Kundalini em prol de renúncia de desejos operam diretamente com essa Falange.',
-        elementos: 'Dia: Sexta-feira • Chakras: Coronário (transcendência temporal) • Cor: Prata / Branco Cristal • Vela: Branca ou Prateada • Ponto de força: Campos abertos sob o céu e o vento do tempo • Ervas: Cipó-mil-homens, eucalipto prateado, sálvia',
-        mitologiaEgipcia: 'Néftis',
-        mitologiaGrega: 'Cronos e Nix',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Cósmica', desc: 'Recolhe excessos mentais e reorganiza o campo espiritual na medida exata do tempo divino.' },
-          { nome: 'Oiá-Tempo', desc: 'Regula a velocidade dos ciclos espirituais, dissolvendo estagnações e fanatismos na fé.' }
-        ]
-      },
-      {
-        id: 'oxumare',
-        name: 'Oxumaré',
-        trono: 'Conciliação',
-        greeting: 'Arroboboi',
-        colorName: 'Azul Celeste & Turquesa Irisado',
-        bgColor: '#0284C7',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(103, 232, 249, 0.42) 0%, rgba(14, 165, 233, 0.25) 55%, transparent 85%), linear-gradient(135deg, #0369A1 0%, #0EA5E9 52%, #14B8A6 100%)',
-        isLight: false,
-        svgType: 'oxumare',
-        fundamento: 'Pai Oxumaré atua no polo cósmico do Amor e da Renovação Contínua. Simbolizado pelo arco-íris e pela serpente sagrada, liga o céu à terra e promove a fluidez constante da vida.',
-        caracteristicas: 'Dinamismo, transformação constante, alegria renovadora, prosperidade circulante, flexibilidade diante das mudanças e harmonia entre opostos.',
-        atuacao: 'Dilui bloqueios afetivos e emocionais, renova energias estagnadas, favorece mudanças positivas e traz movimento próspero para a vida.',
-        elementos: 'Dia: Terça-feira / Sábado • Chakras: Cardíaco (renovação afetiva) e Kundalini (fluxo vital) • Cor: Azul Celeste / Arco-Íris • Vela: Azul Celeste ou Sete Cores • Ponto de força: Encontro das águas com o céu e cachoeiras • Ervas: Erva-de-Santa-Luzia, folha-da-costa, girassol',
-        mitologiaEgipcia: 'Mehen e Hapi (Fluidez)',
-        mitologiaGrega: 'Íris',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Do Arco-Íris', desc: 'Simboliza a ponte entre o Céu e a Terra, renovando emoções e trazendo prosperidade circulante.' },
-          { nome: 'Bessém / Dan', desc: 'Aspectos ligados à serpente sagrada, à continuidade vital, à cura e à transmutação de ciclos.' }
-        ]
-      },
-      {
-        id: 'oba',
-        name: 'Obá',
-        trono: 'Assimilação',
-        greeting: 'Akirô Obá Iê',
-        colorName: 'Magenta & Fúcsia Vibrante',
-        bgColor: '#C026D3',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(244, 114, 182, 0.36) 0%, rgba(192, 38, 211, 0.25) 55%, transparent 85%), linear-gradient(135deg, #701A75 0%, #C026D3 52%, #EC4899 100%)',
-        isLight: false,
-        svgType: 'oba',
-        fundamento: 'Mãe Obá é o Trono Feminino Cósmico do Conhecimento, a senhora da terra firme, da concentração mental e do saber que fixa, estrutura e consolida o aprendizado.',
-        caracteristicas: 'Firmeza de propósito, determinação guerreira, foco absoluto, lealdade, senso prático e capacidade de transformar teoria em realização concreta.',
-        atuacao: 'Combate a dispersão mental, fortalece a concentração nos estudos e no trabalho, estabiliza emoções turbulentas e ensina o valor do esforço digno.',
-        elementos: 'Dia: Quarta-feira • Chakras: Frontal (assimilação e concentração) • Cor: Magenta / Terracota • Vela: Magenta, Rosa Escuro ou Terracota • Ponto de força: Matas fechadas e terra firme • Ervas: Folha de manga, catinga-de-mulata, manjerona',
-        mitologiaEgipcia: 'Seshat',
-        mitologiaGrega: 'Atena (Sabedoria)',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Guerreira', desc: 'Força concentrada que defende o foco, a lealdade e a perseverança diante de obstáculos.' },
-          { nome: 'Terra Firme', desc: 'Estabiliza a mente dispersa e ajuda a transformar conhecimento em realizações concretas.' }
-        ]
-      },
-      {
-        id: 'ossain',
-        name: 'Ossain',
-        trono: 'Alquimia Vegetal',
-        greeting: 'Ewê Ô! / Ewé Assá!',
-        colorName: 'Verde Sálvia, Musgo & Âmbar Botânico',
-        bgColor: '#14532D',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(163, 230, 53, 0.26) 0%, rgba(20, 83, 45, 0.30) 55%, transparent 85%), linear-gradient(135deg, #052E16 0%, #14532D 52%, #3F6212 100%)',
-        isLight: false,
-        svgType: 'ossain',
-        fundamento: 'Pai Ossain é o Orixá das folhas sagradas, das ervas medicinais e da alquimia vegetal (“Kosi ewé, kosi Orixá” — sem folha não há Orixá). No polo cósmico, atua como o grande absorvedor e transmutador natural que extrai energias densas e restaura o equilíbrio do corpo e do espírito.',
-        caracteristicas: 'Sabedoria botânica profunda, discrição, precisão curadora, calma observadora, poder mágico sobre os elementos da flora e respeito rigoroso aos ciclos da natureza.',
-        atuacao: 'Absorve miasmas e cargas negativas por meio do poder sagrado das folhas, potencializa banhos, chás e defumações, fecha portais energéticos nocivos e sustenta a cura física e sutil.',
-        elementos: 'Dia: Quinta-feira • Chakras: Cardíaco (cura natural) e Plexo Solar (alquimia energética) • Cor: Verde Sálvia e Branco • Vela: Verde ou Branca • Ponto de força: Matas virgens e jardins medicinais • Ervas: Guiné, arruda, alecrim, erva-baleeira, folhas de cura',
-        mitologiaEgipcia: 'Imhotep e Nefertum',
-        mitologiaGrega: 'Quíron e Asclépio',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Agué / Katendê', desc: 'Correspondências Jeje e Angola ligadas à soberania sobre as plantas sagradas da floresta.' },
-          { nome: 'Da Cura', desc: 'Regente das propriedades medicinais das ervas que restauram a saúde física e energética.' },
-          { nome: 'Magia Vegetal', desc: 'Guardião dos segredos litúrgicos das folhas que despertam e equilibram o Axé.' }
-        ]
-      },
-      {
-        id: 'egunita',
-        name: 'Egunitá',
-        trono: 'Ponderação',
-        greeting: 'Kaliê',
-        colorName: 'Laranja Fogo & Terracota Solar',
-        bgColor: '#EA580C',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(253, 186, 116, 0.38) 0%, rgba(234, 88, 12, 0.25) 55%, transparent 85%), linear-gradient(135deg, #7C2D12 0%, #EA580C 52%, #F59E0B 100%)',
-        isLight: false,
-        svgType: 'egunita',
-        fundamento: 'Mãe Egunitá é o Trono Feminino Cósmico da Justiça, senhora do fogo purificador cósmico que consome os desequilíbrios, o orgulho e as injustiças ocultas.',
-        caracteristicas: 'Intensidade luminosa, coragem purificadora, clareza moral, ardor pela verdade e força transformadora que não admite meias-verdades.',
-        atuacao: 'Purifica ambientes e campos áuricos carregados, desfaz injustiças ocultas, reequilibra excessos emocionais e desperta a dignidade espiritual.',
-        elementos: 'Dia: Quarta-feira • Chakras: Plexo Solar (purificação) • Cor: Laranja / Dourado Flamejante • Vela: Laranja • Ponto de força: Pedreiras sob o sol e fogueiras sagradas • Ervas: Pitangueira, calêndula, casca de laranja, cravo',
-        mitologiaEgipcia: 'Sekhmet (Fogo Purificador)',
-        mitologiaGrega: 'Héstia (Fogo Sagrado) e Nêmesis',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Do Fogo Cósmico', desc: 'Consome energias estagnadas, orgulho e desequilíbrios mentais com sua chama purificadora.' },
-          { nome: 'Da Justiça Oculta', desc: 'Atua onde a injustiça é silenciosa, restaurando a ponderação e a clareza moral.' }
-        ]
-      },
-      {
-        id: 'iansa',
-        name: 'Iansã',
-        trono: 'Direção',
-        greeting: 'Eparrey',
-        colorName: 'Amarelo Solar & Ouro Luminoso',
-        bgColor: '#FACC15',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(254, 249, 195, 0.85) 0%, rgba(253, 224, 71, 0.45) 55%, transparent 85%), linear-gradient(135deg, #FEF08A 0%, #FACC15 52%, #F59E0B 100%)',
-        isLight: true,
-        svgType: 'iansa',
-        fundamento: 'Mãe Iansã (Oyá) é o Trono Feminino Cósmico da Lei, senhora dos ventos, dos raios e das tempestades que movimentam o ar parado e direcionam os espíritos na lei divina.',
-        caracteristicas: 'Coragem destemida, autenticidade, agilidade mental, independência, paixão pela liberdade e poder de varrer qualquer estagnação.',
-        atuacao: 'Direciona espíritos desorientados para a luz, dissipa miasmas e energias pesadas com seus ventos, traz coragem para decisões rápidas e protege os caminhos.',
-        elementos: 'Dia: Quarta-feira • Chakras: Laríngeo (direção e expressão) • Cor: Amarelo Ouro / Coral • Vela: Amarela ou Vermelha • Ponto de força: Campos abertos, ventanias e bambuzais • Ervas: Espada-de-Santa-Bárbara, bambu, para-raio, folha de louro',
-        mitologiaEgipcia: 'Tefnut',
-        mitologiaGrega: 'Éolo e Belona',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Oyá Balé', desc: 'Ligada ao domínio sobre os eguns e ao encaminhamento seguro dos espíritos para a luz.' },
-          { nome: 'Oyá Mesan / do Tempo', desc: 'Regência sobre os ventos transformadores que varrem a estagnação e mudam rumos.' },
-          { nome: 'Oyá Padê / Onira', desc: 'Aspectos dinâmicos e guerreiros, trazem coragem, proteção rápida e movimento.' },
-          { nome: 'Oyá Topé', desc: 'Força dos raios e da clareza repentina que ilumina decisões difíceis.' }
-        ]
-      },
-      {
-        id: 'nana',
-        name: 'Nanã',
-        trono: 'Decantação',
-        greeting: 'Saluba Nanã',
-        colorName: 'Lilás & Lavanda Mística',
-        bgColor: '#9333EA',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(233, 213, 255, 0.36) 0%, rgba(168, 85, 247, 0.25) 55%, transparent 85%), linear-gradient(135deg, #4C1D95 0%, #9333EA 52%, #C084FC 100%)',
-        isLight: false,
-        svgType: 'nana',
-        fundamento: 'Mãe Nanã Buruquê é o Trono Feminino Cósmico da Evolução, a mais antiga das Yabás, senhora da lama primordial de onde se molda a vida e das águas paradas da sabedoria.',
-        caracteristicas: 'Paciência milenar, serenidade profunda, maturidade emocional, acolhimento ancestral, decantação de mágoas e sabedoria que transcende o tempo.',
-        atuacao: 'Decanta traumas e dores antigas da alma, prepara o espírito para novos renascimentos e ciclos evolutivos e traz paz aos idosos e aos que buscam sabedoria.',
-        elementos: 'Dia: Segunda-feira / Sábado • Chakras: Frontal (sabedoria ancestral e decantação) • Cor: Lilás • Vela: Lilás • Ponto de força: Lagos serenos, mangues e encontros da água com a terra • Ervas: Quaresmeira, alfazema, cipreste, erva-cidreira',
-        mitologiaEgipcia: 'Nunet e Neith (Águas Primordiais)',
-        mitologiaGrega: 'Reia e Deméter',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Buruquê', desc: 'A mais antiga das Yabás, decanta dores antigas e molda o renascimento espiritual.' },
-          { nome: 'Do Mangue', desc: 'Ligada ao encontro das águas doces, salgadas e da lama primordial onde a vida se transforma.' }
-        ]
-      },
-      {
-        id: 'omolu',
-        name: 'Omolu',
-        trono: 'Transformação',
-        greeting: 'Atotô',
-        colorName: 'Roxo Profundo & Obsidiana Violeta',
-        bgColor: '#581C87',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(168, 85, 247, 0.30) 0%, rgba(88, 28, 135, 0.25) 55%, transparent 85%), linear-gradient(135deg, #1E1035 0%, #4C1D95 52%, #6B21A8 100%)',
-        isLight: false,
-        svgType: 'omolu',
-        fundamento: 'Pai Omolu atua no polo cósmico da Geração e da Sustentação da Vida. Senhor da terra profunda e do mistério da morte e do renascimento, guarda o portal entre o plano físico e o espiritual.',
-        caracteristicas: 'Seriedade sagrada, rigor amoroso, proteção contra pestes espirituais, estabilidade telúrica e profundo respeito pelas leis da encarnação e desencarnação.',
-        atuacao: 'Protege o corpo físico e o perispírito, estabiliza a saúde energética, guarda os campos santos e sustenta a passagem digna das almas.',
-        elementos: 'Dia: Segunda-feira • Chakras: Básico (transmutação telúrica e sustentação) • Cor: Roxo / Preto e Branco • Vela: Roxa ou Preta e Branca • Ponto de força: Terra profunda e calunga • Ervas: Mamona, canela-de-velho, picão-preto, manjericão roxo',
-        mitologiaEgipcia: 'Osíris (Renascimento)',
-        mitologiaGrega: 'Hades',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Da Calunga', desc: 'Guardião do portal entre o plano físico e o espiritual, assegura a passagem digna das almas.' },
-          { nome: 'Da Terra Profunda', desc: 'Sustenta a vitalidade do corpo físico e paralisa processos degenerativos energéticos.' }
-        ]
-      },
-      {
-        id: 'eua',
-        name: 'Euá (Yewá)',
-        trono: 'Mistério e Visão',
-        greeting: 'Rirrô Euá!',
-        colorName: 'Coral Crepúsculo & Violeta Noturno',
-        bgColor: '#9D174D',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(251, 146, 60, 0.28) 0%, rgba(157, 23, 77, 0.30) 55%, transparent 85%), linear-gradient(135deg, #2E1065 0%, #831843 52%, #C2410C 100%)',
-        isLight: false,
-        svgType: 'eua',
-        fundamento: 'Mãe Euá é a Orixá do horizonte, do crepúsculo, das fontes ocultas e da visão além do véu físico. Irmã de Oxumaré e muito ligada a Nanã e Obaluaê/Omolu, atua no polo cósmico recolhendo ilusões e revelando o que está escondido.',
-        caracteristicas: 'Intuição cristalina, pudor sagrado, introspecção luminosa, firmeza silenciosa, percepção aguçada do invisível e serenidade diante dos mistérios da vida e da morte.',
-        atuacao: 'Desperta a visão espiritual e o discernimento intuitivo, protege contra enganos e ilusões, acolhe transições delicadas e sustenta a transformação interior silenciosa.',
-        elementos: 'Dia: Sábado / Terça-feira • Chakras: Frontal (visão interior) e Coronário (mistério) • Cor: Rosa Queimado, Coral e Violeta • Vela: Rosa Escuro, Coral ou Lilás • Ponto de força: Fontes escondidas, neblinas e o horizonte ao pôr do sol • Ervas: Artemísia, alfazema, pétalas de rosa, manjericão roxo',
-        mitologiaEgipcia: 'Ísis Velada e Néftis',
-        mitologiaGrega: 'Hécate e Selene',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Das Fontes Ocultas', desc: 'Protetora do que ainda não foi revelado, dissolve ilusões e fortalece o recolhimento sagrado.' },
-          { nome: 'Do Horizonte', desc: 'Regente do crepúsculo e das passagens sutis, traz clareza intuitiva diante do desconhecido.' }
-        ]
-      },
-      {
-        id: 'iku',
-        name: 'Iku',
-        trono: 'Recolhimento',
-        greeting: 'Ìbà Iku! (Respeito ao Mistério)',
-        colorName: 'Obsidiana, Cinza Chumbo & Prata Sombria',
-        bgColor: '#0F172A',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(148, 163, 184, 0.22) 0%, rgba(15, 23, 42, 0.35) 55%, transparent 85%), linear-gradient(135deg, #020617 0%, #0F172A 52%, #334155 100%)',
-        isLight: false,
-        svgType: 'iku',
-        fundamento: 'Iku é a divindade primordial que representa a morte biológica, o encerramento inevitável dos ciclos materiais e a lei cósmica de recolhimento do sopro vital. Não é um espírito desencarnado nem uma força do mal, mas o próprio executor sereno e imparcial do retorno ao Orun.',
-        caracteristicas: 'Imparcialidade absoluta, silêncio profundo, rigor cósmico, ausência de vaidade ou apego, respeito supremo às leis do tempo e da finitude.',
-        atuacao: 'No campo espiritual, atua no encerramento digno de ciclos, na dissolução de apegos materiais que impedem a evolução e no recolhimento ordenado das almas quando chega a hora determinada por Olorum.',
-        elementos: 'Dia: Segunda-feira • Chakras: Estrela da Terra (dissolução) e Coronário (retorno à fonte) • Cor: Preto, Cinza e Branco • Vela: Branca ou Bicolor Preta e Branca (em ritos de respeito e afastamento) • Ponto de força: Calunga e silêncio da noite • Ervas: Cipreste, folhas secas, mamona, arruda',
-        mitologiaEgipcia: 'Anúbis (Passagem)',
-        mitologiaGrega: 'Tânatos',
-        qualidadesLabel: 'Principais Aspectos',
-        qualidades: [
-          { nome: 'Do Recolhimento', desc: 'Atua na separação serena entre o corpo físico e o sopro espiritual no fim da jornada.' },
-          { nome: 'Da Lei da Finitude', desc: 'Ensina o desapego, a humildade diante do tempo e o valor sagrado de cada ciclo vivido.' }
-        ]
-      },
-      {
-        id: 'orunmila',
-        name: 'Orunmilá / Ifá',
-        trono: 'Destino e Oráculo',
-        greeting: 'Eleripin! / Ibòrú, Ibòyè, Ibòsísẹ́!',
-        colorName: 'Verde Folha, Âmbar Dourado & Marfim',
-        bgColor: '#365314',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(250, 204, 21, 0.26) 0%, rgba(54, 83, 20, 0.34) 55%, transparent 85%), linear-gradient(135deg, #1A2E05 0%, #365314 52%, #A16207 100%)',
-        isLight: false,
-        svgType: 'orunmila',
-        fundamento: 'Orunmilá é a divindade primordial da sabedoria, do destino e da testemunha da criação (Eleripin). Presente no momento em que cada espírito escolhe o seu Ori antes de encarnar, revelou à humanidade o sistema oracular de Ifá como mapa de orientação e equilíbrio.',
-        caracteristicas: 'Lucidez superior, serenidade analítica, paciência, memória cósmica, ética rigorosa e capacidade de enxergar as causas e consequências de cada escolha.',
-        atuacao: 'Orienta o alinhamento do Ori (consciência e destino pessoal), dissolve confusões mentais, esclarece encruzilhadas de vida e ensina a corrigir rotas com sabedoria antes que o desequilíbrio se instale.',
-        elementos: 'Dia: Domingo / Quinta-feira • Chakras: Frontal (visão e discernimento) e Coronário (sabedoria) • Cor: Verde e Amarelo / Marrom • Vela: Branca, Verde ou Amarela • Ponto de força: Palmeiras (Ikin), altares de estudo e locais de silêncio • Ervas: Folha-da-costa, akokô, alecrim, alfazema',
-        mitologiaEgipcia: 'Thoth (Sabedoria Escrita e Oráculo)',
-        mitologiaGrega: 'Apolo (Oráculo de Delfos)',
-        qualidadesLabel: 'Principais Aspectos',
-        qualidades: [
-          { nome: 'Eleripin', desc: 'A testemunha da criação, que conhece o pacto original e o caminho de cada Ori.' },
-          { nome: 'Ifá (Oráculo)', desc: 'A sabedoria codificada nos Odùs para guiar decisões justas e restaurar a harmonia.' }
-        ]
-      },
-      {
-        id: 'onile',
-        name: 'Onilé',
-        trono: 'Sustentação da Terra',
-        greeting: 'Ìbà Onilé! / Mojubá Ilê!',
-        colorName: 'Terracota, Barro Escuro & Verde Musgo',
-        bgColor: '#431407',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(217, 119, 6, 0.24) 0%, rgba(67, 20, 7, 0.38) 55%, transparent 85%), linear-gradient(135deg, #1C0A05 0%, #431407 52%, #78350F 100%)',
-        isLight: false,
-        svgType: 'onile',
-        fundamento: 'Onilé é a divindade primordial da própria Terra seca e fecunda (Ilê), a dona do solo sobre o qual caminhamos, plantamos e construímos. Em contraponto ao movimento incessante de Exu Orixá, Onilé representa a firmeza imóvel, a acolhida telúrica e a base material de toda a existência.',
-        caracteristicas: 'Estabilidade absoluta, gravidade, silêncio acolhedor, generosidade que sustenta todos os seres sem distinção e respeito aos limites naturais.',
-        atuacao: 'Aterra energias dispersas, fortalece o vínculo com o corpo e com a realidade material, abençoa a moradia e o sustento e absorve excessos psíquicos e emocionais para o seio da terra.',
-        elementos: 'Dia: Segunda-feira / Quinta-feira • Chakras: Básico e Estrela da Terra (ancoragem total) • Cor: Terracota, Marrom e Preto • Vela: Marrom ou Branca • Ponto de força: Solo virgem, campos e terra seca • Ervas: Folha-da-costa, boldo, manjericão, erva-baleeira',
-        mitologiaEgipcia: 'Geb (A Terra)',
-        mitologiaGrega: 'Gaia (Terra Primordial)',
-        qualidadesLabel: 'Principais Aspectos',
-        qualidades: [
-          { nome: 'Aiyê / Ilê', desc: 'A própria superfície viva da Terra que acolhe, sustenta e recebe de volta toda forma material.' },
-          { nome: 'Da Ancoragem', desc: 'Atua na estabilização do campo energético, trazendo presença, equilíbrio e firmeza prática.' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'nivel-4',
-    shortTitle: 'Linhas e Guardiões',
-    fullTitle: 'Base da Pirâmide • Linhas de Trabalho e Guardiões',
-    description: 'Os guias espirituais e guardiões que atuam diretamente na caridade, no aconselhamento e na proteção.',
-    entities: [
-      {
-        id: 'caboclos',
-        name: 'Caboclos',
-        trono: 'Matas',
-        greeting: 'Okê Caboclo!',
-        colorName: 'Verde Folha & Musgo',
-        bgColor: '#15803D',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(134, 239, 172, 0.30) 0%, rgba(22, 101, 52, 0.25) 55%, transparent 85%), linear-gradient(135deg, #052E16 0%, #166534 52%, #22C55E 100%)',
-        isLight: false,
-        svgType: 'caboclo',
-        fundamento: 'Os Caboclos são espíritos de elevada luz ligados à irradiação de Oxóssi e Ogum, trazendo a sabedoria ancestral dos povos originários das matas e a força pura da natureza.',
-        caracteristicas: 'Altivez, franqueza, simplicidade, conexão com os elementos naturais, firmeza moral e profundo domínio sobre o poder medicinal e energético das ervas.',
-        atuacao: 'Realizam passes de limpeza profunda, receitam banhos e chás de ervas, orientam com palavras diretas e elevam o padrão vibratório dos consulentes.',
-        elementos: 'Dia: Quinta-feira • Chakras: Cardíaco (cura natural) e Frontal (sabedoria das matas) • Cor: Verde Mata • Vela: Verde • Ponto de força: Matas e cachoeiras • Ervas: Jurema, samambaia, guiné, eucalipto • Elementos: Penas, arco e flecha, água de fonte',
-        mitologiaEgipcia: 'Onúris',
-        mitologiaGrega: 'Quíron e Pã',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Cobra Coral', desc: 'Profundo conhecedor da magia das matas, ervas curativas e transmutação de venenos energéticos.' },
-          { nome: 'Jussara / Jurema', desc: 'Forças femininas das matas ligadas ao acolhimento, à cura emocional e à sabedoria vegetal.' },
-          { nome: 'Pena Branca', desc: 'Atua sob a irradiação de Oxalá, trazendo paz, equilíbrio espiritual e cura serena.' },
-          { nome: 'Sete Encruzilhadas', desc: 'Um dos grandes mentores da Umbanda, ligado à abertura de caminhos, fé e caridade universal.' },
-          { nome: 'Sete Flechas', desc: 'Trabalha com firmeza e precisão na limpeza energética, na saúde e na proteção.' },
-          { nome: 'Tupinambá', desc: 'Chefe de falange ligado à coragem, à retidão e à defesa contra demandas.' }
-        ]
-      },
-      {
-        id: 'pretos-velhos',
-        name: 'Pretos-Velhos',
-        trono: 'Humildade',
-        greeting: 'Adorei as Almas!',
-        colorName: 'Marrom Café & Branco Névoa',
-        bgColor: '#334155',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(226, 232, 240, 0.26) 0%, rgba(71, 85, 105, 0.25) 55%, transparent 85%), linear-gradient(135deg, #1E293B 0%, #3E2723 52%, #64748B 100%)',
-        isLight: false,
-        svgType: 'pretos-velhos',
-        fundamento: 'Os Pretos-Velhos e Pretas-Velhas manifestam-se sob a irradiação de Obaluaê, Nanã e Oxalá, representando o triunfo do amor, do perdão e da fé sobre qualquer dor do passado.',
-        caracteristicas: 'Humildade genuína, paciência infinita, escuta acolhedora, sabedoria prática de vida, mansidão e força silenciosa na oração.',
-        atuacao: 'Aconselham corações aflitos, desmancham demandas com benzimentos, arruda e guiné, trazem consolo familiar e ensinam a resiliência espiritual.',
-        elementos: 'Dia: Segunda-feira • Chakras: Coronário (humildade) e Cardíaco (acolhimento) • Cor: Preto e Branco / Cinza • Vela: Branca ou Bicolor Preta e Branca • Ponto de força: Cruzeiro das almas e banquinho de trabalho • Ervas: Arruda, guiné, alecrim, alfazema • Elementos: Terço, cachimbo, café sem açúcar',
-        mitologiaEgipcia: 'Ptah-Hotep',
-        mitologiaGrega: 'Nestor e Héstia (Acolhimento)',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Pai Benedito / Pai José', desc: 'Trabalham com paciência, escuta e benzimentos poderosos para alívio de angústias.' },
-          { nome: 'Pai Joaquim de Angola', desc: 'Grande conselheiro de serenidade profunda, desmancha demandas com orações e humildade.' },
-          { nome: 'Pretos-Velhos das Almas / da Calunga', desc: 'Atuam na linha de Obaluaê e Omolu, transmutando cargas densas e amparando espíritos.' },
-          { nome: 'Vovó Maria Conga', desc: 'Símbolo de acolhimento maternal, cura familiar e firmeza na fé.' }
-        ]
-      },
-      {
-        id: 'criancas-eres',
-        name: 'Crianças (Erês / Ibejada)',
-        trono: 'Inocência',
-        greeting: 'Oni Beijada!',
-        colorName: 'Rosa Doce & Azul Céu Suave',
-        bgColor: '#F9A8D4',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(255, 255, 255, 0.80) 0%, rgba(244, 114, 182, 0.35) 55%, transparent 85%), linear-gradient(135deg, #FCE7F3 0%, #F9A8D4 50%, #BAE6FD 100%)',
-        isLight: true,
-        svgType: 'eres',
-        fundamento: 'A Linha das Crianças (Ibejada e Erês) vibra na irradiação da pureza de Oxalá, Oxum e Iemanjá, trazendo a alegria inocente que renova e desarma as defesas do ego.',
-        caracteristicas: 'Espontaneidade, verdade sincera, alegria contagiante, leveza de espírito, criatividade e ausência de rancor.',
-        atuacao: 'Limpam tristezas profundas e depressões espirituais, renovam a esperança, protegem a infância e restauram a leveza dentro dos lares.',
-        elementos: 'Dia: Sábado / Domingo • Chakras: Sacro (alegria) e Cardíaco (pureza) • Cor: Rosa e Azul Claro • Vela: Rosa, Azul Clara ou Branca • Ponto de força: Jardins, praças e beira de rios • Ervas: Erva-doce, camomila, alfazema, pétalas de rosas • Elementos: Flores, frutas doces, água cristalina, fitas coloridas',
-        mitologiaEgipcia: 'Harpócrates (Inocência)',
-        mitologiaGrega: 'Castor e Pólux',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Cosme, Damião e Doum', desc: 'Os gêmeos sagrados e seu irmão, símbolos de proteção da infância, saúde e alegria pura.' },
-          { nome: 'Marizinha / Rosinha', desc: 'Erês ligados à doçura, ao consolo emocional e à renovação da esperança.' },
-          { nome: 'Pedrinho / Joãozinho da Praia', desc: 'Vibração de leveza, coragem inocente e limpeza das tristezas no lar.' }
-        ]
-      },
-      {
-        id: 'boiadeiros',
-        name: 'Boiadeiros',
-        trono: 'Contenção',
-        greeting: 'Xetruá!',
-        colorName: 'Couro & Ocre Dourado',
-        bgColor: '#92400E',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(251, 191, 36, 0.32) 0%, rgba(146, 64, 14, 0.25) 55%, transparent 85%), linear-gradient(135deg, #451A03 0%, #92400E 52%, #D97706 100%)',
-        isLight: false,
-        svgType: 'boiadeiros',
-        fundamento: 'Os Boiadeiros trabalham na irradiação de Ogum, Xangô e Iansã, simbolizando os trabalhadores incansáveis do sertão que conduzem e organizam as energias dispersas.',
-        caracteristicas: 'Determinação, coragem, bom humor rústico, senso de dever, lealdade e força para tocar adiante quem está paralisado.',
-        atuacao: 'Fazem grandes descarregos energéticos com seu laço, recolhem espíritos perdidos, rompem bloqueios materiais e trazem ânimo para o trabalho.',
-        elementos: 'Dia: Terça-feira / Quinta-feira • Chakras: Plexo Solar (força de condução) e Básico (firmeza telúrica) • Cor: Ocre / Couro • Vela: Marrom, Amarela ou Branca • Ponto de força: Campos abertos e estradas de terra • Ervas: Ervas do cerrado, aroeira, carqueja, guiné • Elementos: Chapéu de couro, laço, pemba',
-        mitologiaEgipcia: 'Min e Ápis',
-        mitologiaGrega: 'Héracles',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'João Boiadeiro / Bento Boiadeiro', desc: 'Trazem ânimo, coragem prática e organização para quem enfrenta fases difíceis.' },
-          { nome: 'Navizala / Chapéu de Couro', desc: 'Conduz descarregos profundos e abre caminhos para o trabalho e a prosperidade.' },
-          { nome: 'De Oxumaré', desc: 'Une à fluidez renovadora de Oxumaré, destravando ciclos estagnados e trazendo movimento e prosperidade.' },
-          { nome: 'Zé do Laço', desc: 'Atua no recolhimento de energias dispersas e espíritos desequilibrados com firmeza.' }
-        ]
-      },
-      {
-        id: 'baianos',
-        name: 'Baianos',
-        trono: 'Reverência',
-        greeting: 'Salve a Bahia!',
-        colorName: 'Amarelo Ouro & Terracota',
-        bgColor: '#D97706',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(253, 224, 71, 0.38) 0%, rgba(217, 119, 6, 0.25) 55%, transparent 85%), linear-gradient(135deg, #78350F 0%, #D97706 52%, #F59E0B 100%)',
-        isLight: false,
-        svgType: 'baianos',
-        fundamento: 'O Povo Baiano atua sob a vibração de Iansã, Xangô e Oxalá, trazendo a sabedoria popular, a fé inabalável e a alegria vibrante que quebra qualquer negatividade.',
-        caracteristicas: 'Otimismo contagiante, jogo de cintura diante das adversidades, franqueza bem-humorada, hospitalidade e firmeza espiritual.',
-        atuacao: 'Desfazem trabalhos negativos e inveja com rapidez, levantam o astral de pessoas desanimadas, abrem caminhos profissionais e harmonizam ambientes.',
-        elementos: 'Dia: Quarta-feira / Sexta-feira • Chakras: Plexo Solar (vitalidade) e Laríngeo (franqueza) • Cor: Amarelo Ouro / Branco • Vela: Amarela ou Branca • Ponto de força: Encruzilhadas abertas e praças • Ervas: Manjericão, folha de louro, arruda, levante • Elementos: Coco, água de coco, fitas do Bonfim, pimenta-da-costa',
-        mitologiaEgipcia: 'Bes',
-        mitologiaGrega: 'Dioniso',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Maria do Balaio / Baiana Severina', desc: 'Aconselhamento franco, acolhimento caloroso e harmonização de ambientes e famílias.' },
-          { nome: 'Zé Baiano / Severino', desc: 'Atuam com jogo de cintura espiritual, abrindo caminhos profissionais e quebrando demandas.' },
-          { nome: 'Zé do Coco', desc: 'Desmancha inveja e cargas negativas com rapidez, trazendo vitalidade e proteção.' }
-        ]
-      },
-      {
-        id: 'marinheiros',
-        name: 'Marinheiros',
-        trono: 'Equilíbrio',
-        greeting: 'Salve a Marujada!',
-        colorName: 'Azul Marinho & Turquesa Oceano',
-        bgColor: '#1E3A8A',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(56, 189, 248, 0.34) 0%, rgba(30, 58, 138, 0.25) 55%, transparent 85%), linear-gradient(135deg, #0F172A 0%, #1E3A8A 52%, #0284C7 100%)',
-        isLight: false,
-        svgType: 'marinheiros',
-        fundamento: 'Os Marinheiros trabalham sob a irradiação de Iemanjá e Oxum, simbolizando aqueles que atravessaram tempestades nos mares da vida e aprenderam a manter o rumo firme.',
-        caracteristicas: 'Equilíbrio emocional em meio às ondas da vida, camaradagem, simplicidade, sinceridade e capacidade de navegar por situações turbulentas.',
-        atuacao: 'Acalmam tempestades emocionais e familiares, levam embora cargas negativas para o fundo do mar e orientam quem se sente sem bússola na vida.',
-        elementos: 'Dia: Sábado • Chakras: Sacro (fluidez emocional) e Cardíaco (equilíbrio) • Cor: Azul Marinho e Branco • Vela: Azul ou Branca • Ponto de força: Praias, cais e ondas do mar • Ervas: Alfazema, alecrim, rosas brancas • Elementos: Âncora, água do mar, conchas',
-        mitologiaEgipcia: 'Hapi (Águas)',
-        mitologiaGrega: 'Poseidon e Odisseu',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Da Calunga Grande', desc: 'Atuam em alto-mar espiritual descarregando miasmas e renovando o equilíbrio emocional.' },
-          { nome: 'Seu Martim Pescador', desc: 'Orienta quem se sente perdido, trazendo direção, simplicidade e calma nas tempestades.' },
-          { nome: 'Seu Zé do Mar / Marujo João', desc: 'Lava cargas emocionais pesadas e fortalece a estabilidade interior.' }
-        ]
-      },
-      {
-        id: 'ciganos',
-        name: 'Ciganos',
-        trono: 'Prosperidade',
-        greeting: 'Optchá!',
-        colorName: 'Carmesim, Dourado & Violeta',
-        bgColor: '#B91C1C',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(251, 191, 36, 0.34) 0%, rgba(185, 28, 28, 0.25) 55%, transparent 85%), linear-gradient(135deg, #4C1D95 0%, #B91C1C 52%, #D97706 100%)',
-        isLight: false,
-        svgType: 'ciganos',
-        fundamento: 'O Povo Cigano vibra na liberdade dos ventos de Iansã, na abundância de Oxum e no movimento de Oxumaré, celebrando a vida, a arte, a intuição e a fraternidade universal.',
-        caracteristicas: 'Liberdade de espírito, intuição aguçada, alegria celebrativa, desapego do supérfluo, generosidade e respeito à natureza.',
-        atuacao: 'Destravam caminhos financeiros e profissionais, despertam a intuição e a alegria de viver, harmonizam o amor e ensinam a prosperar com gratidão.',
-        elementos: 'Dia: Quarta-feira / Sábado • Chakras: Frontal (intuição) e Sacro (prosperidade e alegria) • Cor: Multicolorido / Rubi e Dourado • Vela: Colorida, Dourada ou Amarela • Ponto de força: Estradas abertas, campos e fogueiras • Ervas: Canela, cravo, girassol, louro, pétalas de rosa • Elementos: Taça com água, frutas, moedas, incensos, lenços',
-        mitologiaEgipcia: 'Bastet',
-        mitologiaGrega: 'Hermes (Caminhos) e Tique',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Carmencita', desc: 'Força de alegria, autoestima e movimento próspero para projetos e relacionamentos.' },
-          { nome: 'Esmeralda', desc: 'Atua na intuição, na prosperidade afetiva e na abertura de caminhos com leveza.' },
-          { nome: 'Wladimir / Ramirez', desc: 'Destravam caminhos financeiros, protegem viagens e trazem clareza estratégica.' }
-        ]
-      },
-      {
-        id: 'malandros',
-        name: 'Malandros',
-        trono: 'Diplomacia',
-        greeting: 'Salve a Malandragem!',
-        colorName: 'Vermelho Rubi, Branco & Preto Suave',
-        bgColor: '#991B1B',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(248, 250, 252, 0.24) 0%, rgba(153, 27, 27, 0.25) 55%, transparent 85%), linear-gradient(135deg, #18181B 0%, #991B1B 54%, #DC2626 100%)',
-        isLight: false,
-        svgType: 'malandros',
-        fundamento: 'Liderados por Seu Zé Pelintra, os Malandros atuam na transição entre a direita e a esquerda da Umbanda, conhecendo profundamente a alma humana, as ruas e os desafios sociais.',
-        caracteristicas: 'Diplomacia, inteligência estratégica, elegância, compaixão pelos marginalizados, sagacidade contra armadilhas e senso de justiça prática.',
-        atuacao: 'Protegem nas ruas e viagens, livram de ciladas, golpes e más companhias, ajudam em causas difíceis e ensinam a caminhar com sabedoria e respeito.',
-        elementos: 'Dia: Terça-feira / Sexta-feira • Chakras: Laríngeo (diplomacia) e Plexo Solar (estratégia) • Cor: Branco e Vermelho • Vela: Bicolor Branca e Vermelha • Ponto de força: Encruzilhadas, subidas de morro e ruas • Ervas: Abre-caminho, cravo branco, manjericão, arruda • Elementos: Chapéu panamá, terno branco, gravata vermelha',
-        mitologiaEgipcia: 'Thoth (Astúcia)',
-        mitologiaGrega: 'Hermes (Diplomacia)',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Maria Navalha', desc: 'Força feminina de coragem, respeito e corte de injustiças e ciladas.' },
-          { nome: 'Seu Zé Pelintra', desc: 'Grande líder da linha, mestre da diplomacia, proteção nas ruas e justiça prática.' },
-          { nome: 'Seu Zé Pretinho / Camisa Listrada', desc: 'Atuam com sagacidade, livrando de golpes, falsidades e más influências.' }
-        ]
-      },
-      {
-        id: 'exus',
-        name: 'Exus',
-        trono: 'Consolidação',
-        greeting: 'Laroyê Exu! Exu é Mojubá!',
-        colorName: 'Preto Carvão & Vermelho Escarlate',
-        bgColor: '#7F1D1D',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(239, 68, 68, 0.30) 0%, rgba(127, 29, 29, 0.25) 55%, transparent 85%), linear-gradient(135deg, #09090B 0%, #450A0A 48%, #991B1B 100%)',
-        isLight: false,
-        svgType: 'exus',
-        fundamento: 'Na Umbanda, os Exus são guardiões executores da Lei Divina sob o comando de Ogum e Xangô. Atuam nas zonas mais densas para proteger os espaços e manter a ordem cósmica.',
-        caracteristicas: 'Vigilância incansável, objetividade, lealdade, coragem diante das trevas, dinamismo comunicador e rigor na aplicação da lei de causa e efeito.',
-        atuacao: 'Guardam as porteiras espirituais, desmancham magias negativas e demandas, abrem caminhos obstruídos e protegem os trabalhadores do bem. Sua guarnição vai desde as dimensões sutis até a própria matéria, onde Exu garante que seu tutelado nunca se esqueça de honrar o corpo físico que habita.',
-        elementos: 'Dia: Segunda-feira / Sexta-feira • Chakras: Básico (aterramento e proteção) e Laríngeo (comunicação) • Cor: Vermelho e Preto • Vela: Bicolor Vermelha e Preta • Ponto de força: Encruzilhadas em cruz e porteiras • Ervas: Aroeira, mamona, picão-preto, comigo-ninguém-pode • Elementos: Tridente masculino, pemba, marafo ritualístico',
-        mitologiaEgipcia: 'Seth e Upuaut',
-        mitologiaGrega: 'Hermes (Mensageiro) e Hécate',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Caveira', desc: 'Atua na calunga (cemitério) e na transmutação de cargas pesadas ligadas ao fim de ciclos.' },
-          { nome: 'Cobra Caveira', desc: 'Guardião da calunga que une a sabedoria transmutadora da serpente ao rigor de Caveira, desfazendo magias ocultas e encerrando ciclos negativos.' },
-          { nome: 'Marabô', desc: 'Guardião estrategista, ligado à diplomacia espiritual e à proteção dos caminhos profissionais.' },
-          { nome: 'Sete Encruzilhadas', desc: 'Chefe de falange ligado à abertura de rumos, decisões e equilíbrio entre os quatro cantos do mundo.' },
-          { nome: 'Tiriri', desc: 'Força de movimento, clareza e desmanche rápido de injustiças e feitiços.' },
-          { nome: 'Tranca Rua', desc: 'Guardião das porteiras, desobstrui caminhos e protege contra demandas nas encruzilhadas.' },
-          { nome: 'Sapo', desc: 'Atua nas águas paradas, mangues e áreas alagadas, absorvendo e transmutando cargas densas, miasmas e demandas pesadas.' },
-          { nome: 'Veludo', desc: 'Atua no refinamento energético, na proteção contra ataques sutis e no equilíbrio emocional.' }
-        ]
-      },
-      {
-        id: 'pombagiras',
-        name: 'Pombagiras',
-        trono: 'Amor Próprio',
-        greeting: 'Laroyê Pombagira!',
-        colorName: 'Carmesim, Rosa Escuro & Dourado',
-        bgColor: '#881337',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(251, 113, 133, 0.32) 0%, rgba(136, 19, 55, 0.25) 55%, transparent 85%), linear-gradient(135deg, #1F0710 0%, #881337 52%, #BE123C 100%)',
-        isLight: false,
-        svgType: 'pombagiras',
-        fundamento: 'As Pombagiras são guardiãs femininas da Lei e da Transmutação emocional, atuando na irradiação cósmica para dissolver paixões destrutivas, carências e amarras afetivas.',
-        caracteristicas: 'Força feminina, autenticidade, magnetismo, empoderamento consciente, clareza emocional e coragem para romper ciclos tóxicos.',
-        atuacao: 'Trabalham diretamente no Chakra Plexo Solar, restaurando a autoestima e o amor-próprio, cortando demandas afetivas e obsessões emocionais, protegendo o feminino e ensinando o equilíbrio nos relacionamentos.',
-        elementos: 'Dia: Sexta-feira • Chakras: Plexo Solar (amor-próprio e magnetismo) e Sacro (desejo e vitalidade) • Cor: Vermelho Carmim / Preto e Dourado • Vela: Vermelha ou Bicolor Vermelha e Preta • Ponto de força: Encruzilhadas em T e jardins noturnos • Ervas: Rosa vermelha, hibisco, canela, artemísia • Elementos: Taça, tridente curvo, perfume',
-        mitologiaEgipcia: 'Hathor (Magnetismo) e Sekhmet (Transmutação)',
-        mitologiaGrega: 'Perséfone e Afrodite (Magnetismo)',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Cigana', desc: 'Une a força da esquerda à prosperidade, intuição e liberdade dos caminhos afetivos e materiais.' },
-          { nome: 'Dama da Noite', desc: 'Guardiã sutil dos mistérios noturnos, proteção espiritual e discernimento do que está oculto.' },
-          { nome: 'Maria Mulambo', desc: 'Atuação acolhedora e transformadora, ajuda a transmutar dores emocionais, carências e perdas.' },
-          { nome: 'Maria Padilha', desc: 'Regente de falange ligada ao magnetismo, liderança feminina, amor-próprio e abertura de caminhos.' },
-          { nome: 'Da Praia', desc: 'Atua nas areias e no encontro do mar com a terra, limpando dores emocionais, fortalecendo o amor-próprio e abrindo caminhos com fluidez.' },
-          { nome: 'Rosa Caveira', desc: 'Força da calunga que corta laços tóxicos, obsessões e demandas ocultas com rigor e clareza.' },
-          { nome: 'Sete Saias', desc: 'Vibração dinâmica de renovação, autoestima, movimento e alegria de viver.' }
-        ]
-      },
-      {
-        id: 'exus-mirins',
-        name: 'Exus Mirins',
-        trono: 'Sagacidade',
-        greeting: 'Laroyê Exu Mirim!',
-        colorName: 'Preto, Roxo Elétrico & Vermelho',
-        bgColor: '#3B0764',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(168, 85, 247, 0.34) 0%, rgba(59, 7, 100, 0.25) 55%, transparent 85%), linear-gradient(135deg, #09090B 0%, #3B0764 52%, #7F1D1D 100%)',
-        isLight: false,
-        svgType: 'exus-mirins',
-        fundamento: 'Os Exus Mirins são guardiões sutis e ágeis da esquerda umbandista que atuam nas camadas mais ocultas e inconscientes, desfazendo nós energéticos escondidos.',
-        caracteristicas: 'Rapidez impressionante, perspicácia, irreverência bem-intencionada, capacidade de enxergar o que está oculto e leveza transformadora.',
-        atuacao: 'Cortam larvas astrais, pensamentos obsessivos, medos ocultos e armadilhas sutis que passam despercebidas, trazendo alívio imediato e proteção.',
-        elementos: 'Dia: Segunda-feira / Sexta-feira • Chakras: Frontal (perspicácia oculta) e Básico (agilidade) • Cor: Roxo / Preto e Vermelho • Vela: Bicolor Preta e Vermelha ou Roxa • Ponto de força: Encruzilhadas, becos e trilhas • Ervas: Picão-preto, arruda, guiné, casca de alho • Elementos: Pião, pembas coloridas',
-        mitologiaEgipcia: 'Harpócrates (Oculto)',
-        mitologiaGrega: 'Hermes (Sagacidade)',
-        qualidadesLabel: 'Principais Falanges',
-        qualidades: [
-          { nome: 'Faisquinha', desc: 'Desfaz nós energéticos escondidos com agilidade e leveza.' },
-          { nome: 'Sete Porteirinhas', desc: 'Guardião sutil de passagens e becos energéticos, protegendo contra armadilhas ocultas.' },
-          { nome: 'Toquinho', desc: 'Atua na limpeza rápida de larvas astrais e pensamentos obsessivos.' }
-        ]
-      }
-    ]
-  },
-  {
-    id: 'nivel-5',
-    shortTitle: 'Advertência',
-    fullTitle: 'Espiritualidade Inferior',
-    description: 'Aviso sobre espíritos desencarnados (Eguns) que podem se passar por Orixás.',
-    entities: [
-      {
-        id: 'egum',
-        name: 'Egum',
-        trono: 'Não é Orixá',
-        greeting: 'Cuidado e Discernimento',
-        colorName: 'Vermelho Alerta, Cinza Fumaça & Preto',
-        bgColor: '#1C1917',
-        bgGradient: 'radial-gradient(circle at 50% 32%, rgba(220, 38, 38, 0.22) 0%, rgba(28, 25, 23, 0.45) 55%, transparent 85%), linear-gradient(135deg, #09090B 0%, #1C1917 52%, #450A0A 100%)',
-        isLight: false,
-        isWarningCard: true,
-        svgType: 'egum',
-        fundamento: 'Egum não é um Orixá, nem uma divindade da natureza. Trata-se de um espírito desencarnado - frequentemente desorientado, preso a paixões materiais, mágoas ou desequilíbrios. Este card foi inserido em oposição direta aos Orixás Funfuns e à Mãe Divina exclusivamente como uma nota de advertência e proteção espiritual.',
-        caracteristicas: 'Em ambientes ou práticas sem fundamento, estudo e vigilância, Eguns e espíritos mistificadores podem se passar por Orixás, guias ou guardiões para obter atenção, alimento energético ou controle sobre o médium e os consulentes. Costumam incentivar vaidade, medo, divisão, dependência emocional ou atitudes contrárias à caridade.',
-        atuacao: 'A verdadeira atuação espiritual de um Orixá ou guia de luz sempre promove equilíbrio, lucidez, humildade e liberdade de consciência. Diante de qualquer manifestação que gere ameaça, ego inflamado, confusão mental ou promessas ilusórias, o recomendado é o recolhimento, a oração, o estudo sério e o afastamento da prática até que haja discernimento.',
-        elementos: '',
-        mitologiaEgipcia: '',
-        mitologiaGrega: '',
-        qualidadesLabel: '',
-        qualidades: []
-      }
-    ]
+async function carregarDadosOrixas() {
+  if (Array.isArray(window.PYRAMID_LEVELS) && window.PYRAMID_LEVELS.length > 0) {
+    return window.PYRAMID_LEVELS;
   }
-];
+
+  const response = await fetch(ORIXAS_JSON_URL, { cache: 'no-store' });
+  if (!response.ok) {
+    throw new Error(`Falha ao buscar ${ORIXAS_JSON_URL}: HTTP ${response.status}`);
+  }
+
+  const data = await response.json();
+  if (!Array.isArray(data) || data.length === 0) {
+    throw new Error('Estrutura inválida em orixas.json: esperado array não vazio.');
+  }
+
+  return data;
+}
+
+function renderErroCarregamentoOrixas(erro) {
+  const verticalContainer = document.getElementById('pyramid-vertical');
+  if (!verticalContainer) return;
+
+  const detalhe = escapeHtml(erro && erro.message ? erro.message : 'Erro desconhecido');
+  verticalContainer.innerHTML = `
+    <div class="min-h-[60vh] flex items-center justify-center px-4">
+      <div class="max-w-md w-full rounded-3xl border p-6 text-center space-y-3" style="border-color: var(--surface-border); background: var(--surface-glass);">
+        <h1 class="font-display text-lg font-bold">Não foi possível carregar os dados da pirâmide</h1>
+        <p class="text-sm opacity-85">Verifique sua conexão, se o arquivo <code>orixas.json</code> existe em <code>${escapeHtml(ORIXAS_JSON_URL)}</code> e se a página está sendo servida por HTTP.</p>
+        <p class="text-xs opacity-65 break-words">${detalhe}</p>
+        <button type="button" onclick="window.location.reload()" class="mt-2 px-4 py-2 rounded-full border text-sm font-semibold cursor-pointer">
+          Recarregar página
+        </button>
+      </div>
+    </div>
+  `;
+}
 
 function createSacredSVG(type) {
   const commonWrapperStart = `<svg class="sacred-symbol-svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" xmlns="http://www.w3.org/2000/svg">`;
@@ -1397,11 +532,12 @@ function createSacredSVG(type) {
 
   return commonWrapperStart + (shapes[type] || shapes['apex-crown']) + commonWrapperEnd;
 }
+
 const savedAmbient = readLocalStorage(STORAGE_KEY_AMBIENT);
 const state = {
   activeLevelIndex: 0,
-  activeEntityIndexByLevel: PYRAMID_LEVELS.map(() => 0),
-  currentEntity: PYRAMID_LEVELS[0].entities[0],
+  activeEntityIndexByLevel: [],
+  currentEntity: null,
   lastAppliedEntityId: null,
   ambientEnabled: savedAmbient !== null
     ? savedAmbient === 'true'
@@ -1755,7 +891,7 @@ function applyActiveEntity(levelIdx, entityIdx) {
 }
 
 function renderMinimap() {
-  if (!minimapEl) return;
+  if (!minimapEl || !PYRAMID_LEVELS.length) return;
 
   const activeLevelIdx = state.activeLevelIndex;
   const activeEntityIdx = state.activeEntityIndexByLevel[activeLevelIdx] || 0;
@@ -2815,17 +1951,27 @@ function bindEvents() {
   });
 }
 
-function initAppOrixas() {
+async function initAppOrixas() {
   if (appOrixasInitialized) return;
   appOrixasInitialized = true;
 
-  renderPyramid();
-  setupObservers();
-  applyActiveEntity(0, 0);
   initAmbientParticles();
   updateAmbientToggleUI();
   startAmbientAnimation();
   bindEvents();
+
+  try {
+    PYRAMID_LEVELS = await carregarDadosOrixas();
+    state.activeEntityIndexByLevel = PYRAMID_LEVELS.map(() => 0);
+    state.currentEntity = PYRAMID_LEVELS[0].entities[0];
+
+    renderPyramid();
+    setupObservers();
+    applyActiveEntity(0, 0);
+  } catch (erro) {
+    console.error('Erro ao inicializar appOrixas:', erro);
+    renderErroCarregamentoOrixas(erro);
+  }
 }
 
 if (document.readyState === 'loading') {

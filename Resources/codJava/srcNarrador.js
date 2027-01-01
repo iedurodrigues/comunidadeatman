@@ -113,30 +113,97 @@
     }
   }
 
-  function ajustarPronuncia(textoOriginal, dicionarioExtra) {
-    let texto = String(textoOriginal || '').normalize('NFC');
-    const dicionario = dicionarioExtra
-      ? { ...DICIONARIO_FONETICO_PADRAO, ...dicionarioExtra }
-      : DICIONARIO_FONETICO_PADRAO;
+  const SUPORTE_LOOKBEHIND = (() => {
+    try {
+      new RegExp('(?<!\\p{L})a(?!\\p{L})', 'u');
+      return true;
+    } catch (_) {
+      return false;
+    }
+  })();
 
-    const entradas = Object.entries(dicionario).sort((a, b) => b[0].length - a[0].length);
+  const cacheRegrasFoneticas = new WeakMap();
+  let decodificadorHtml = null;
 
-    for (const [termo, pronuncia] of entradas) {
-      const termoEscapado = termo
-        .normalize('NFC')
-        .replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-      const regex = new RegExp(`(?<!\\p{L})${termoEscapado}(?!\\p{L})`, 'giu');
-      texto = texto.replace(regex, pronuncia);
+  const REGEX_DIACRITICOS_ESPECIAIS = /[ṣṢẹẸọỌ\u0323\u0300]/g;
+  const MAPA_DIACRITICOS_ESPECIAIS = {
+    'ṣ': 'x',
+    'Ṣ': 'X',
+    'ẹ': 'e',
+    'Ẹ': 'E',
+    'ọ': 'o',
+    'Ọ': 'O'
+  };
+
+  function escaparRegex(texto) {
+    return String(texto).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+
+  function compilarRegrasFoneticas(dicionario) {
+    const entradas = Object.entries(dicionario)
+      .filter(([termo, pronuncia]) => Boolean(termo) && typeof pronuncia === 'string')
+      .map(([termo, pronuncia]) => [termo.normalize('NFC'), pronuncia])
+      .sort((a, b) => b[0].length - a[0].length);
+
+    if (entradas.length === 0) {
+      return { mapa: new Map(), regex: null };
     }
 
-    return texto
-      .replace(/ṣ/g, 'x')
-      .replace(/Ṣ/g, 'X')
-      .replace(/ẹ/g, 'e')
-      .replace(/Ẹ/g, 'E')
-      .replace(/ọ/g, 'o')
-      .replace(/Ọ/g, 'O')
-      .replace(/[\u0323\u0300]/g, '');
+    const mapa = new Map();
+    const padroes = [];
+
+    for (const [termo, pronuncia] of entradas) {
+      const chave = termo.toLowerCase();
+      if (!mapa.has(chave)) {
+        mapa.set(chave, pronuncia);
+      }
+
+      const escapado = escaparRegex(termo);
+      if (SUPORTE_LOOKBEHIND) {
+        const prefixo = /^\p{L}/u.test(termo) ? '(?<!\\p{L})' : '';
+        const sufixo = /\p{L}$/u.test(termo) ? '(?!\\p{L})' : '';
+        padroes.push(`${prefixo}${escapado}${sufixo}`);
+      } else {
+        const asciiPalavra = /^[A-Za-z0-9_]+$/.test(termo);
+        padroes.push(asciiPalavra ? `\\b${escapado}\\b` : escapado);
+      }
+    }
+
+    return {
+      mapa,
+      regex: new RegExp(padroes.join('|'), 'giu')
+    };
+  }
+
+  const regrasPadraoCompiladas = compilarRegrasFoneticas(DICIONARIO_FONETICO_PADRAO);
+
+  function obterRegrasFoneticas(dicionarioExtra) {
+    if (!dicionarioExtra) {
+      return regrasPadraoCompiladas;
+    }
+
+    if (cacheRegrasFoneticas.has(dicionarioExtra)) {
+      return cacheRegrasFoneticas.get(dicionarioExtra);
+    }
+
+    const dicionarioMesclado = { ...DICIONARIO_FONETICO_PADRAO, ...dicionarioExtra };
+    const compilado = compilarRegrasFoneticas(dicionarioMesclado);
+    cacheRegrasFoneticas.set(dicionarioExtra, compilado);
+    return compilado;
+  }
+
+  function ajustarPronuncia(textoOriginal, dicionarioExtra) {
+    const texto = String(textoOriginal || '').normalize('NFC');
+    const compilado = obterRegrasFoneticas(dicionarioExtra);
+
+    const ajustado = compilado && compilado.regex
+      ? texto.replace(compilado.regex, (match) => compilado.mapa.get(match.toLowerCase()) ?? match)
+      : texto;
+
+    return ajustado.replace(
+      REGEX_DIACRITICOS_ESPECIAIS,
+      (ch) => MAPA_DIACRITICOS_ESPECIAIS[ch] ?? ''
+    );
   }
 
   function limparTexto(textoHtml, dicionarioExtra) {
@@ -144,10 +211,12 @@
       .replace(/<br\s*\/?>/gi, '. ')
       .replace(/<[^>]*>/g, ' ');
 
-    const decodificador = document.createElement('textarea');
-    decodificador.innerHTML = semTags;
+    if (!decodificadorHtml) {
+      decodificadorHtml = document.createElement('textarea');
+    }
+    decodificadorHtml.innerHTML = semTags;
 
-    const textoLimpo = decodificador.value
+    const textoLimpo = decodificadorHtml.value
       .replace(/\s*•\s*/g, '. ')
       .replace(/["“”«»]/g, '')
       .replace(/\(\s*/g, ', ')
