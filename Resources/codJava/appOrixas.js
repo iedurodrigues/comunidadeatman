@@ -129,6 +129,10 @@ const DICIONARIO_FONETICO_ORIXAS = {
   'Doum': 'Doum',
   'Eguns': 'Egúns',
   'Egum': 'Egúm',
+  'Quiumbas': 'Quiúmbas',
+  'Quiumba': 'Quiúmba',
+  'Kiumbas': 'Quiúmbas',
+  'Kiumba': 'Quiúmba',
   'Kundalini': 'Cundalini',
   'Shakti': 'Chácti',
   'Kali': 'Cáli',
@@ -522,14 +526,23 @@ function createSacredSVG(type) {
       <line x1="140" y1="60" x2="60" y2="140" stroke-width="1.6" opacity="0.75"/>
       <circle cx="100" cy="100" r="14" stroke-width="1.6"/>
     `,
-    'egum': `
+	'egum': `
       <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="4 6" opacity="0.45"/>
-      <g class="svg-pulse">
-        <polygon points="100,56 142,130 58,130" stroke-width="2.2" stroke-linejoin="round"/>
-        <line x1="100" y1="80" x2="100" y2="106" stroke-width="2.6" stroke-linecap="round"/>
-        <circle cx="100" cy="118" r="3" fill="currentColor"/>
+          <g class="svg-pulse">
+          <polygon points="100,56 142,130 58,130" stroke-width="2.2" stroke-linejoin="round"/>
+          <line x1="100" y1="80" x2="100" y2="106" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="100" cy="118" r="3" fill="currentColor"/>
       </g>
-    `
+	`,
+	'quiumba': `
+      <circle cx="100" cy="100" r="78" stroke-width="1.2" stroke-dasharray="2 6" opacity="0.45"/>
+      <g class="svg-pulse">
+          <polygon points="100,144 142,70 58,70" stroke-width="2.2" stroke-linejoin="round"/>
+          <line x1="100" y1="90" x2="100" y2="114" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="100" cy="124" r="3" fill="currentColor"/>
+          <line x1="74" y1="54" x2="126" y2="54" stroke-width="1.6" stroke-linecap="round" opacity="0.7"/>
+      </g>
+	`
   };
 
   return commonWrapperStart + (shapes[type] || shapes['apex-crown']) + commonWrapperEnd;
