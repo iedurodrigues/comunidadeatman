@@ -37,8 +37,7 @@
     "Orógbó": "Orogbô",
     "Àdín": "Adim",
     "Orí": "Orí",
-    "Ogó": "Ogô",
-    "Ogo": "Ogô"
+    "Ogó": "Ogô"
   };
 
   const OPCOES_PADRAO = {
