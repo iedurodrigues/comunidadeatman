@@ -496,3 +496,12 @@ body.is-overlay-open .level-track {
     display: none;
   }
 }
+
+.entity-slide.is-unmounted .entity-card--placeholder {
+  min-height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}

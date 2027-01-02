@@ -6,6 +6,8 @@ let programmaticScrollToken = 0;
 let openModalTimer = null;
 let appFraternidadeInitialized = false;
 
+const SLIDE_WINDOW_RADIUS = 1;
+
 function lerPreferenciaAmbiente() {
   try {
     const salvo = localStorage.getItem('atman_ambient_enabled');
@@ -241,6 +243,14 @@ const minimapEl = document.getElementById('pyramid-minimap');
 const minimapLevelNameEl = document.getElementById('minimap-level-name');
 const minimapPositionEl = document.getElementById('minimap-position');
 
+let pyramidWrapperEl = null;
+const trackRefs = [];
+const slideRefs = []; // [levelIdx][entityIdx] -> article
+const slideMountedState = []; // [levelIdx][entityIdx] -> boolean
+const minimapDotRefs = []; // [levelIdx][entityIdx] -> button
+let currentActiveSlideEl = null;
+let resizeRafId = null;
+
 function isAnyOverlayOpen() {
   return (
     !detailModal.classList.contains('hidden') ||
@@ -252,10 +262,116 @@ function syncOverlayLockState() {
   document.body.classList.toggle('is-overlay-open', isAnyOverlayOpen());
 }
 
+function buildEntityCardHTML(level, entity) {
+  const safeLevelTitle = escapeHtml(level.shortTitle);
+  const safeTrono = escapeHtml(entity.trono);
+  const safeName = escapeHtml(entity.name);
+  const safeGreeting = escapeHtml(entity.greeting);
+  const safeId = escapeHtml(entity.id);
+
+  return `
+    <div class="entity-card">
+      <div class="w-full flex items-center justify-center mb-1">
+        <span class="card-badge-pill opacity-90 truncate max-w-full">
+          ${safeLevelTitle} • ${safeTrono}
+        </span>
+      </div>
+
+      <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-tight mt-1 mb-1">
+        ${safeName}
+      </h1>
+
+      <div class="my-1 sm:my-2 flex items-center justify-center">
+        ${createSacredSVG(entity.svgType)}
+      </div>
+
+      <div class="mt-1 mb-4 flex flex-col items-center px-2">
+        <p class="text-sm sm:text-[15px] italic opacity-90 leading-relaxed">
+          “${safeGreeting}”
+        </p>
+      </div>
+
+      <button
+        type="button"
+        data-read-entity="${safeId}"
+        class="card-read-btn w-full sm:w-auto cursor-pointer active:scale-[0.98] shrink-0"
+      >
+        leia sobre <span class="underline underline-offset-4 font-semibold">${safeName}</span> aqui
+      </button>
+    </div>
+  `;
+}
+
+function buildSlidePlaceholderHTML(level, entity) {
+  const safeName = escapeHtml(entity.name);
+  const safeTrono = escapeHtml(entity.trono);
+  return `
+    <div class="entity-card entity-card--placeholder" aria-hidden="true">
+      <span class="card-badge-pill opacity-70 truncate max-w-full">${escapeHtml(level.shortTitle)} • ${safeTrono}</span>
+      <div class="font-display text-xl font-bold opacity-80 mt-2">${safeName}</div>
+    </div>
+  `;
+}
+
+function mountSlide(levelIdx, entityIdx) {
+  const slide = slideRefs[levelIdx]?.[entityIdx];
+  if (!slide || slideMountedState[levelIdx]?.[entityIdx]) return;
+  const level = PYRAMID_LEVELS[levelIdx];
+  const entity = level?.entities?.[entityIdx];
+  if (!level || !entity) return;
+
+  slide.innerHTML = buildEntityCardHTML(level, entity);
+  slide.classList.remove('is-unmounted');
+  slideMountedState[levelIdx][entityIdx] = true;
+}
+
+function unmountSlide(levelIdx, entityIdx) {
+  const slide = slideRefs[levelIdx]?.[entityIdx];
+  if (!slide || !slideMountedState[levelIdx]?.[entityIdx]) return;
+  if (slide === currentActiveSlideEl) return;
+  const level = PYRAMID_LEVELS[levelIdx];
+  const entity = level?.entities?.[entityIdx];
+  if (!level || !entity) return;
+
+  slide.classList.remove('is-active');
+  slide.classList.add('is-unmounted');
+  slide.innerHTML = buildSlidePlaceholderHTML(level, entity);
+  slideMountedState[levelIdx][entityIdx] = false;
+}
+
+function syncSlideWindow(activeLevelIdx, activeEntityIdx) {
+  for (let lIdx = 0; lIdx < PYRAMID_LEVELS.length; lIdx++) {
+    const level = PYRAMID_LEVELS[lIdx];
+    const levelDist = Math.abs(lIdx - activeLevelIdx);
+    const savedEntityIdx = state.activeEntityIndexByLevel[lIdx] || 0;
+
+    for (let eIdx = 0; eIdx < level.entities.length; eIdx++) {
+      let shouldMount = false;
+
+      if (levelDist === 0) {
+        shouldMount = Math.abs(eIdx - activeEntityIdx) <= SLIDE_WINDOW_RADIUS;
+      } else if (levelDist === 1) {
+        shouldMount = Math.abs(eIdx - savedEntityIdx) <= 1;
+      }
+
+      if (shouldMount) {
+        mountSlide(lIdx, eIdx);
+      } else {
+        unmountSlide(lIdx, eIdx);
+      }
+    }
+  }
+}
+
 function renderPyramid() {
   verticalContainer.innerHTML = '';
+  trackRefs.length = 0;
+  slideRefs.length = 0;
+  slideMountedState.length = 0;
+
   const wrapper = document.createElement('div');
   wrapper.id = 'pyramid-levels-wrapper';
+  pyramidWrapperEl = wrapper;
 
   PYRAMID_LEVELS.forEach((level, levelIdx) => {
     const section = document.createElement('section');
@@ -266,55 +382,20 @@ function renderPyramid() {
     const track = document.createElement('div');
     track.className = 'level-track';
     track.dataset.levelIndex = String(levelIdx);
+    trackRefs[levelIdx] = track;
+    slideRefs[levelIdx] = [];
+    slideMountedState[levelIdx] = [];
 
     level.entities.forEach((entity, entityIdx) => {
       const slide = document.createElement('article');
-      slide.className = 'entity-slide';
-      if (levelIdx === 0 && entityIdx === 0) {
-        slide.classList.add('is-active');
-      }
+      slide.className = 'entity-slide is-unmounted';
       slide.dataset.levelIndex = String(levelIdx);
       slide.dataset.entityIndex = String(entityIdx);
       slide.dataset.entityId = entity.id;
+      slide.innerHTML = buildSlidePlaceholderHTML(level, entity);
 
-      const safeLevelTitle = escapeHtml(level.shortTitle);
-      const safeTrono = escapeHtml(entity.trono);
-      const safeName = escapeHtml(entity.name);
-      const safeGreeting = escapeHtml(entity.greeting);
-      const safeId = escapeHtml(entity.id);
-
-      slide.innerHTML = `
-        <div class="entity-card">
-          <div class="w-full flex items-center justify-center mb-1">
-            <span class="card-badge-pill opacity-90 truncate max-w-full">
-              ${safeLevelTitle} • ${safeTrono}
-            </span>
-          </div>
-
-          <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-tight leading-tight mt-1 mb-1">
-            ${safeName}
-          </h1>
-
-          <div class="my-1 sm:my-2 flex items-center justify-center">
-            ${createSacredSVG(entity.svgType)}
-          </div>
-
-          <div class="mt-1 mb-4 flex flex-col items-center px-2">
-            <p class="text-sm sm:text-[15px] italic opacity-90 leading-relaxed">
-              “${safeGreeting}”
-            </p>
-          </div>
-
-          <button
-            type="button"
-            data-read-entity="${safeId}"
-            class="card-read-btn w-full sm:w-auto cursor-pointer active:scale-[0.98] shrink-0"
-          >
-            leia sobre <span class="underline underline-offset-4 font-semibold">${safeName}</span> aqui
-          </button>
-        </div>
-      `;
-
+      slideRefs[levelIdx][entityIdx] = slide;
+      slideMountedState[levelIdx][entityIdx] = false;
       track.appendChild(slide);
     });
 
@@ -323,6 +404,7 @@ function renderPyramid() {
   });
 
   verticalContainer.appendChild(wrapper);
+  syncSlideWindow(0, 0);
 }
 
 function setupObservers() {
@@ -383,40 +465,47 @@ function setupObservers() {
     }
   }, { passive: true });
 
-  document.querySelectorAll('.level-track').forEach((track) => {
-    const levelIdx = Number(track.dataset.levelIndex);
+  trackRefs.forEach((track, levelIdx) => {
+    if (!track) return;
+    let scrollRafId = null;
 
     track.addEventListener(
       'scroll',
       () => {
         if (isAnyOverlayOpen()) {
           const lockedIdx = state.activeEntityIndexByLevel[levelIdx] || 0;
-          const lockedSlide = track.querySelector(`.entity-slide[data-entity-index="${lockedIdx}"]`);
+          const lockedSlide = slideRefs[levelIdx]?.[lockedIdx];
           if (lockedSlide && track.scrollLeft !== lockedSlide.offsetLeft) {
             track.scrollLeft = lockedSlide.offsetLeft;
           }
           return;
         }
 
-        if (isProgrammaticScroll) return;
+        if (isProgrammaticScroll || scrollRafId !== null) return;
 
-        const slideWidth = track.clientWidth || window.innerWidth;
-        if (slideWidth <= 0) return;
+        scrollRafId = window.requestAnimationFrame(() => {
+          scrollRafId = null;
+          if (isProgrammaticScroll || isAnyOverlayOpen()) return;
 
-        const maxIdx = PYRAMID_LEVELS[levelIdx].entities.length - 1;
-        const newEntityIdx = Math.min(
-          maxIdx,
-          Math.max(0, Math.round(track.scrollLeft / slideWidth))
-        );
+          const slideWidth = track.clientWidth || window.innerWidth;
+          if (slideWidth <= 0) return;
 
-        if (state.activeEntityIndexByLevel[levelIdx] !== newEntityIdx) {
-          state.activeEntityIndexByLevel[levelIdx] = newEntityIdx;
-          if (state.activeLevelIndex === levelIdx) {
-            applyActiveEntity(levelIdx, newEntityIdx);
-          } else {
-            renderMinimap();
+          const maxIdx = PYRAMID_LEVELS[levelIdx].entities.length - 1;
+          const newEntityIdx = Math.min(
+            maxIdx,
+            Math.max(0, Math.round(track.scrollLeft / slideWidth))
+          );
+
+          if (state.activeEntityIndexByLevel[levelIdx] !== newEntityIdx) {
+            state.activeEntityIndexByLevel[levelIdx] = newEntityIdx;
+            if (state.activeLevelIndex === levelIdx) {
+              applyActiveEntity(levelIdx, newEntityIdx);
+            } else {
+              syncSlideWindow(state.activeLevelIndex, state.activeEntityIndexByLevel[state.activeLevelIndex] || 0);
+              updateMinimapState();
+            }
           }
-        }
+        });
       },
       { passive: true }
     );
@@ -435,53 +524,51 @@ function navigateTo(levelIdx, entityIdx, openModalAfter = false) {
     openModalTimer = null;
   }
 
-  const wrapper = document.getElementById('pyramid-levels-wrapper');
-  if (wrapper) {
-    wrapper.style.transform = `translate3d(0, -${clampedLevel * 100}%, 0)`;
+  mountSlide(clampedLevel, clampedEntity);
+
+  if (pyramidWrapperEl) {
+    pyramidWrapperEl.style.transform = `translate3d(0, -${clampedLevel * 100}%, 0)`;
   }
 
-  const levelSection = verticalContainer.querySelector(`.pyramid-level[data-level-index="${clampedLevel}"]`);
-  const track = levelSection ? levelSection.querySelector('.level-track') : null;
+  const track = trackRefs[clampedLevel];
+  const targetSlide = slideRefs[clampedLevel]?.[clampedEntity];
 
-  if (track) {
-    const targetSlide = track.querySelector(`.entity-slide[data-entity-index="${clampedEntity}"]`);
-    if (targetSlide) {
-      clearTimeout(track._snapTimer);
-      const currentIdx = state.activeEntityIndexByLevel[clampedLevel] || 0;
-      const distance = Math.abs(clampedEntity - currentIdx);
+  if (track && targetSlide) {
+    clearTimeout(track._snapTimer);
+    const currentIdx = state.activeEntityIndexByLevel[clampedLevel] || 0;
+    const distance = Math.abs(clampedEntity - currentIdx);
 
-      if (distance > 0 || track.scrollLeft !== targetSlide.offsetLeft) {
-        const shouldJump = openModalAfter || distance > 2;
-        const myToken = ++programmaticScrollToken;
+    if (distance > 0 || track.scrollLeft !== targetSlide.offsetLeft) {
+      const shouldJump = openModalAfter || distance > 2;
+      const myToken = ++programmaticScrollToken;
 
-        isProgrammaticScroll = true;
-        track.style.scrollSnapType = 'none';
+      isProgrammaticScroll = true;
+      track.style.scrollSnapType = 'none';
 
-        if (shouldJump) {
-          track.style.scrollBehavior = 'auto';
+      if (shouldJump) {
+        track.style.scrollBehavior = 'auto';
+        track.scrollLeft = targetSlide.offsetLeft;
+        requestAnimationFrame(() => {
+          if (myToken !== programmaticScrollToken) return;
           track.scrollLeft = targetSlide.offsetLeft;
-          requestAnimationFrame(() => {
-            if (myToken !== programmaticScrollToken) return;
-            track.scrollLeft = targetSlide.offsetLeft;
-            track.style.scrollBehavior = '';
-            track.style.scrollSnapType = '';
-            isProgrammaticScroll = false;
-          });
-        } else {
-          track.scrollTo({
-            left: targetSlide.offsetLeft,
-            behavior: 'smooth'
-          });
-          track._snapTimer = setTimeout(() => {
-            if (myToken !== programmaticScrollToken) return;
-            track.style.scrollSnapType = '';
-            isProgrammaticScroll = false;
-          }, 450);
-        }
+          track.style.scrollBehavior = '';
+          track.style.scrollSnapType = '';
+          isProgrammaticScroll = false;
+        });
       } else {
-        track.style.scrollSnapType = '';
-        isProgrammaticScroll = false;
+        track.scrollTo({
+          left: targetSlide.offsetLeft,
+          behavior: 'smooth'
+        });
+        track._snapTimer = setTimeout(() => {
+          if (myToken !== programmaticScrollToken) return;
+          track.style.scrollSnapType = '';
+          isProgrammaticScroll = false;
+        }, 450);
       }
+    } else {
+      track.style.scrollSnapType = '';
+      isProgrammaticScroll = false;
     }
   }
 
@@ -543,52 +630,38 @@ function applyActiveEntity(levelIdx, entityIdx) {
     state.lastAppliedEntityId = entity.id;
   }
 
-  document.querySelectorAll('.entity-slide').forEach((slide) => {
-    const sLevel = Number(slide.dataset.levelIndex);
-    const sEntity = Number(slide.dataset.entityIndex);
-    if (sLevel === levelIdx && sEntity === entityIdx) {
-      slide.classList.add('is-active');
-    } else {
-      slide.classList.remove('is-active');
-    }
-  });
+  const nextSlide = slideRefs[levelIdx]?.[entityIdx] || null;
+  if (currentActiveSlideEl && currentActiveSlideEl !== nextSlide) {
+    currentActiveSlideEl.classList.remove('is-active');
+  }
+  if (nextSlide) {
+    mountSlide(levelIdx, entityIdx);
+    nextSlide.classList.add('is-active');
+    currentActiveSlideEl = nextSlide;
+  }
 
-  renderMinimap();
+  syncSlideWindow(levelIdx, entityIdx);
+  updateMinimapState();
 }
 
-function renderMinimap() {
+function buildMinimap() {
   if (!minimapEl || !PYRAMID_LEVELS.length) return;
 
-  const activeLevelIdx = state.activeLevelIndex;
-  const activeEntityIdx = state.activeEntityIndexByLevel[activeLevelIdx] || 0;
-  const activeLevel = PYRAMID_LEVELS[activeLevelIdx];
-  const activeEntity = activeLevel?.entities?.[activeEntityIdx];
-  if (!activeLevel || !activeEntity) return;
-
   minimapEl.innerHTML = '';
+  minimapDotRefs.length = 0;
 
   PYRAMID_LEVELS.forEach((level, lIdx) => {
     const row = document.createElement('div');
     row.className = 'flex items-center justify-center gap-1';
+    minimapDotRefs[lIdx] = [];
 
     level.entities.forEach((entity, eIdx) => {
-      const isCurrent = lIdx === activeLevelIdx && eIdx === activeEntityIdx;
-      const isLevelSaved = lIdx !== activeLevelIdx && state.activeEntityIndexByLevel[lIdx] === eIdx;
-
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.draggable = false;
       dot.title = `${level.shortTitle}: ${entity.name}`;
       dot.setAttribute('role', 'tab');
       dot.setAttribute('aria-label', `${level.shortTitle}: ${entity.name}`);
-      dot.setAttribute('aria-selected', String(isCurrent));
-      dot.className = `rounded-full transition-all duration-200 cursor-pointer ${
-        isCurrent
-          ? 'w-3.5 h-1.5 sm:w-4 sm:h-1.5 opacity-100 scale-110'
-          : isLevelSaved
-            ? 'w-2 h-1.5 opacity-60 hover:opacity-95'
-            : 'w-1.5 h-1.5 opacity-30 hover:opacity-80'
-      }`;
       dot.style.backgroundColor = 'currentColor';
       dot.addEventListener('dragstart', (e) => e.preventDefault());
       dot.addEventListener('click', (e) => {
@@ -597,11 +670,42 @@ function renderMinimap() {
         navigateTo(lIdx, eIdx);
       });
 
+      minimapDotRefs[lIdx][eIdx] = dot;
       row.appendChild(dot);
     });
 
     minimapEl.appendChild(row);
   });
+}
+
+function updateMinimapState() {
+  if (!minimapEl || !PYRAMID_LEVELS.length) return;
+
+  const activeLevelIdx = state.activeLevelIndex;
+  const activeEntityIdx = state.activeEntityIndexByLevel[activeLevelIdx] || 0;
+  const activeLevel = PYRAMID_LEVELS[activeLevelIdx];
+  const activeEntity = activeLevel?.entities?.[activeEntityIdx];
+  if (!activeLevel || !activeEntity) return;
+
+  for (let lIdx = 0; lIdx < PYRAMID_LEVELS.length; lIdx++) {
+    const rowDots = minimapDotRefs[lIdx] || [];
+    const savedIdx = state.activeEntityIndexByLevel[lIdx] || 0;
+
+    for (let eIdx = 0; eIdx < rowDots.length; eIdx++) {
+      const dot = rowDots[eIdx];
+      const isCurrent = lIdx === activeLevelIdx && eIdx === activeEntityIdx;
+      const isLevelSaved = lIdx !== activeLevelIdx && savedIdx === eIdx;
+
+      dot.setAttribute('aria-selected', String(isCurrent));
+      dot.className = `rounded-full transition-all duration-200 cursor-pointer ${
+        isCurrent
+          ? 'w-3.5 h-1.5 sm:w-4 sm:h-1.5 opacity-100 scale-110'
+          : isLevelSaved
+          ? 'w-2 h-1.5 opacity-60 hover:opacity-95'
+          : 'w-1.5 h-1.5 opacity-30 hover:opacity-80'
+      }`;
+    }
+  }
 
   if (minimapLevelNameEl) {
     minimapLevelNameEl.textContent = activeLevel.shortTitle;
@@ -630,7 +734,7 @@ function renderMinimap() {
 }
 
 const ambientCanvas = document.getElementById('ambient-canvas');
-const ambientCtx = ambientCanvas.getContext('2d');
+const ambientCtx = ambientCanvas ? ambientCanvas.getContext('2d') : null;
 const SYMBOL_TYPES = ['orb', 'orb', 'orb', 'star', 'crescent', 'triangle', 'cross-dot'];
 let particles = [];
 let ambientRafId = null;
@@ -638,6 +742,7 @@ let canvasWidth = 0;
 let canvasHeight = 0;
 
 function resizeAmbientCanvas() {
+  if (!ambientCanvas || !ambientCtx) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   canvasWidth = window.innerWidth;
   canvasHeight = Math.max(window.innerHeight, ambientCanvas.offsetHeight || window.innerHeight + 80);
@@ -665,6 +770,7 @@ function createParticle(randomY = true) {
 }
 
 function initAmbientParticles() {
+  if (!ambientCtx) return;
   resizeAmbientCanvas();
   const count = window.innerWidth < 640 ? 22 : 32;
   particles = Array.from({ length: count }, () => createParticle(true));
@@ -741,7 +847,7 @@ function drawAmbientSymbol(ctx, p) {
 }
 
 function animateAmbient() {
-  if (!state.ambientEnabled || document.hidden) {
+  if (!ambientCtx || !state.ambientEnabled || document.hidden) {
     ambientRafId = null;
     return;
   }
@@ -762,14 +868,14 @@ function animateAmbient() {
     if (p.x < -28) p.x = canvasWidth + 24;
     if (p.x > canvasWidth + 28) p.x = -24;
 
-    drawAmbientSymbol(ambientCtx, p, isLightTheme);
+    drawAmbientSymbol(ambientCtx, p);
   }
 
   ambientRafId = window.requestAnimationFrame(animateAmbient);
 }
 
 function startAmbientAnimation() {
-  if (!state.ambientEnabled || document.hidden) return;
+  if (!ambientCtx || !state.ambientEnabled || document.hidden) return;
   if (!ambientRafId) {
     ambientRafId = window.requestAnimationFrame(animateAmbient);
   }
@@ -836,8 +942,8 @@ function updateNarrationButtonUI(estado) {
   } else if (estado === 'pausado') {
     btn.setAttribute('aria-pressed', 'true');
     btn.setAttribute('aria-label', 'Retomar leitura');
-    if (playIcon) playIcon.classList.remove('hidden');
-    if (pauseIcon) pauseIcon.classList.add('hidden');
+    if (playIcon) playIcon.classList.add('hidden');
+    if (pauseIcon) pauseIcon.classList.remove('hidden');
     if (stopBtn) stopBtn.classList.remove('hidden');
     label.textContent = 'Retomar';
   } else {
@@ -968,8 +1074,8 @@ function openEntityModal(entityOrId) {
   const data = typeof entityOrId === 'string'
     ? findEntityById(entityOrId)
     : entityOrId && entityOrId.id
-      ? findEntityById(entityOrId.id)
-      : null;
+    ? findEntityById(entityOrId.id)
+    : null;
   if (!data) return;
 
   const { level, entity } = data;
@@ -1310,7 +1416,7 @@ function bindEvents() {
       startAmbientAnimation();
     } else {
       stopAmbientAnimation();
-      ambientCtx.clearRect(0, 0, canvasWidth, canvasHeight);
+      if (ambientCtx) ambientCtx.clearRect(0, 0, canvasWidth, canvasHeight);
     }
   });
 
@@ -1319,7 +1425,14 @@ function bindEvents() {
     else startAmbientAnimation();
   });
 
-  window.addEventListener('resize', resizeAmbientCanvas, { passive: true });
+  window.addEventListener('resize', () => {
+    if (resizeRafId !== null) return;
+    resizeRafId = window.requestAnimationFrame(() => {
+      resizeRafId = null;
+      resizeAmbientCanvas();
+    });
+  }, { passive: true });
+
   document.getElementById('btn-open-search-header').addEventListener('click', openSearchOverlay);
   document.getElementById('btn-close-search').addEventListener('click', closeSearchOverlay);
 
@@ -1478,6 +1591,7 @@ async function initAppFraternidade() {
     state.currentEntity = PYRAMID_LEVELS[0].entities[0];
 
     renderPyramid();
+    buildMinimap();
     setupObservers();
     applyActiveEntity(0, 0);
     initAmbientParticles();

@@ -3,6 +3,8 @@ let isProgrammaticScroll = false;
 let programmaticScrollToken = 0;
 let openModalTimer = null;
 let appOrixasInitialized = false;
+let lastActiveSlide = null;
+let minimapButtons = [];
 
 const STORAGE_KEY_AMBIENT = 'atman_ambient_enabled';
 const ORIXAS_JSON_URL = 'Resources/codJson/piramSite/orixas.json';
@@ -575,9 +577,80 @@ function syncOverlayLockState() {
   }
 }
 
+function buildSlideInnerHtml(level, entity) {
+  const safeLevelTitle = escapeHtml(level.shortTitle);
+  const safeTrono = escapeHtml(entity.trono);
+  const safeName = escapeHtml(entity.name);
+  const safeGreeting = escapeHtml(entity.greeting);
+  const safeId = escapeHtml(entity.id);
+
+  return `
+    <div class="entity-card">
+      <div class="w-full flex items-center justify-center mb-1">
+        <span class="card-badge-pill opacity-90 truncate max-w-full">
+          ${safeLevelTitle} • ${safeTrono}
+        </span>
+      </div>
+
+      <h1 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight mt-1 mb-1">
+        ${safeName}
+      </h1>
+
+      <div class="my-1 sm:my-2 flex items-center justify-center">
+        ${createSacredSVG(entity.svgType)}
+      </div>
+
+      <div class="mt-1 mb-4 flex flex-col items-center px-2">
+        <span class="text-[11px] sm:text-xs uppercase tracking-widest font-semibold opacity-75 mb-0.5">
+          Saudação:
+        </span>
+        <p class="text-sm sm:text-base md:text-lg italic opacity-95 leading-relaxed">
+          “${safeGreeting}”
+        </p>
+      </div>
+
+      <button
+        type="button"
+        data-read-entity="${safeId}"
+        class="card-read-btn w-full sm:w-auto cursor-pointer active:scale-[0.98] shrink-0"
+      >
+        leia sobre <span class="underline underline-offset-4 font-semibold">${safeName}</span> aqui
+      </button>
+    </div>
+  `;
+}
+
+function updateVirtualizedSlides(activeLevelIdx, activeEntityIdx) {
+  if (!verticalContainer) return;
+
+  const slides = verticalContainer.querySelectorAll('.entity-slide');
+  slides.forEach((slide) => {
+    const sLevel = Number(slide.dataset.levelIndex);
+    const sEntity = Number(slide.dataset.entityIndex);
+
+    const sameLevelNeighbor =
+      sLevel === activeLevelIdx && Math.abs(sEntity - activeEntityIdx) <= 1;
+
+    const adjacentLevelActive =
+      Math.abs(sLevel - activeLevelIdx) === 1 &&
+      sEntity === (state.activeEntityIndexByLevel[sLevel] || 0);
+
+    const shouldBeMounted = sameLevelNeighbor || adjacentLevelActive;
+
+    if (shouldBeMounted && !slide.hasChildNodes()) {
+      const level = PYRAMID_LEVELS[sLevel];
+      const entity = level.entities[sEntity];
+      slide.innerHTML = buildSlideInnerHtml(level, entity);
+    } else if (!shouldBeMounted && slide.hasChildNodes()) {
+      slide.innerHTML = '';
+    }
+  });
+}
+
 function renderPyramid() {
   if (!verticalContainer) return;
   verticalContainer.innerHTML = '';
+  lastActiveSlide = null;
 
   const wrapper = document.createElement('div');
   wrapper.id = 'pyramid-levels-wrapper';
@@ -595,54 +668,9 @@ function renderPyramid() {
     level.entities.forEach((entity, entityIdx) => {
       const slide = document.createElement('article');
       slide.className = 'entity-slide';
-      if (levelIdx === 0 && entityIdx === 0) {
-        slide.classList.add('is-active');
-      }
       slide.dataset.levelIndex = String(levelIdx);
       slide.dataset.entityIndex = String(entityIdx);
       slide.dataset.entityId = entity.id;
-
-      const safeLevelTitle = escapeHtml(level.shortTitle);
-      const safeTrono = escapeHtml(entity.trono);
-      const safeName = escapeHtml(entity.name);
-      const safeGreeting = escapeHtml(entity.greeting);
-      const safeId = escapeHtml(entity.id);
-
-      slide.innerHTML = `
-        <div class="entity-card">
-          <div class="w-full flex items-center justify-center mb-1">
-            <span class="card-badge-pill opacity-90 truncate max-w-full">
-              ${safeLevelTitle} • ${safeTrono}
-            </span>
-          </div>
-
-          <h1 class="font-display text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight mt-1 mb-1">
-            ${safeName}
-          </h1>
-
-          <div class="my-1 sm:my-2 flex items-center justify-center">
-            ${createSacredSVG(entity.svgType)}
-          </div>
-
-          <div class="mt-1 mb-4 flex flex-col items-center px-2">
-            <span class="text-[11px] sm:text-xs uppercase tracking-widest font-semibold opacity-75 mb-0.5">
-              Saudação:
-            </span>
-            <p class="text-sm sm:text-base md:text-lg italic opacity-95 leading-relaxed">
-              “${safeGreeting}”
-            </p>
-          </div>
-
-          <button
-            type="button"
-            data-read-entity="${safeId}"
-            class="card-read-btn w-full sm:w-auto cursor-pointer active:scale-[0.98] shrink-0"
-          >
-            leia sobre <span class="underline underline-offset-4 font-semibold">${safeName}</span> aqui
-          </button>
-        </div>
-      `;
-
       track.appendChild(slide);
     });
 
@@ -742,7 +770,7 @@ function setupObservers() {
           if (state.activeLevelIndex === levelIdx) {
             applyActiveEntity(levelIdx, newEntityIdx);
           } else {
-            renderMinimap();
+            updateMinimapUI();
           }
         }
       },
@@ -871,47 +899,45 @@ function applyActiveEntity(levelIdx, entityIdx) {
     state.lastAppliedEntityId = entity.id;
   }
 
-  document.querySelectorAll('.entity-slide').forEach((slide) => {
-    const sLevel = Number(slide.dataset.levelIndex);
-    const sEntity = Number(slide.dataset.entityIndex);
-    slide.classList.toggle('is-active', sLevel === levelIdx && sEntity === entityIdx);
-  });
+  updateVirtualizedSlides(levelIdx, entityIdx);
 
-  renderMinimap();
+  if (verticalContainer) {
+    const nextActiveSlide = verticalContainer.querySelector(
+      `.entity-slide[data-level-index="${levelIdx}"][data-entity-index="${entityIdx}"]`
+    );
+    if (lastActiveSlide && lastActiveSlide !== nextActiveSlide) {
+      lastActiveSlide.classList.remove('is-active');
+    }
+    if (nextActiveSlide) {
+      nextActiveSlide.classList.add('is-active');
+      lastActiveSlide = nextActiveSlide;
+    }
+  }
+
+  updateMinimapUI();
 }
 
-function renderMinimap() {
+function initMinimap() {
   if (!minimapEl || !PYRAMID_LEVELS.length) return;
 
-  const activeLevelIdx = state.activeLevelIndex;
-  const activeEntityIdx = state.activeEntityIndexByLevel[activeLevelIdx] || 0;
-  const activeLevel = PYRAMID_LEVELS[activeLevelIdx];
-  const activeEntity = activeLevel.entities[activeEntityIdx];
-
   minimapEl.innerHTML = '';
+  minimapButtons = [];
 
   PYRAMID_LEVELS.forEach((level, lIdx) => {
     const row = document.createElement('div');
     row.className = 'flex items-center justify-center gap-1';
 
     level.entities.forEach((entity, eIdx) => {
-      const isCurrent = lIdx === activeLevelIdx && eIdx === activeEntityIdx;
-      const isLevelSaved = lIdx !== activeLevelIdx && state.activeEntityIndexByLevel[lIdx] === eIdx;
-
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.draggable = false;
       dot.title = `${level.shortTitle}: ${entity.name}`;
       dot.setAttribute('role', 'tab');
       dot.setAttribute('aria-label', `${level.shortTitle}: ${entity.name}`);
-      dot.setAttribute('aria-selected', String(isCurrent));
-      dot.className = `rounded-full transition-all duration-200 cursor-pointer ${
-        isCurrent
-          ? 'w-3.5 h-1.5 sm:w-4 sm:h-1.5 opacity-100 scale-110'
-          : isLevelSaved
-            ? 'w-2 h-1.5 opacity-60 hover:opacity-95'
-            : 'w-1.5 h-1.5 opacity-30 hover:opacity-80'
-      }`;
+      dot.setAttribute('aria-selected', 'false');
+      dot.dataset.levelIndex = String(lIdx);
+      dot.dataset.entityIndex = String(eIdx);
+      dot.className = 'rounded-full transition-all duration-200 cursor-pointer w-1.5 h-1.5 opacity-30 hover:opacity-80';
       dot.style.backgroundColor = 'currentColor';
       dot.addEventListener('dragstart', (e) => e.preventDefault());
       dot.addEventListener('click', (e) => {
@@ -921,10 +947,37 @@ function renderMinimap() {
       });
 
       row.appendChild(dot);
+      minimapButtons.push(dot);
     });
 
     minimapEl.appendChild(row);
   });
+}
+
+function updateMinimapUI() {
+  if (!minimapEl || !PYRAMID_LEVELS.length) return;
+
+  const activeLevelIdx = state.activeLevelIndex;
+  const activeEntityIdx = state.activeEntityIndexByLevel[activeLevelIdx] || 0;
+  const activeLevel = PYRAMID_LEVELS[activeLevelIdx];
+  const activeEntity = activeLevel.entities[activeEntityIdx];
+
+  for (let i = 0; i < minimapButtons.length; i++) {
+    const dot = minimapButtons[i];
+    const lIdx = Number(dot.dataset.levelIndex);
+    const eIdx = Number(dot.dataset.entityIndex);
+    const isCurrent = lIdx === activeLevelIdx && eIdx === activeEntityIdx;
+    const isLevelSaved = lIdx !== activeLevelIdx && state.activeEntityIndexByLevel[lIdx] === eIdx;
+
+    dot.setAttribute('aria-selected', String(isCurrent));
+    dot.className = `rounded-full transition-all duration-200 cursor-pointer ${
+      isCurrent
+        ? 'w-3.5 h-1.5 sm:w-4 sm:h-1.5 opacity-100 scale-110'
+        : isLevelSaved
+          ? 'w-2 h-1.5 opacity-60 hover:opacity-95'
+          : 'w-1.5 h-1.5 opacity-30 hover:opacity-80'
+    }`;
+  }
 
   if (minimapLevelNameEl) {
     minimapLevelNameEl.textContent = activeLevel.shortTitle;
@@ -1105,7 +1158,7 @@ function animateAmbient() {
     if (p.x < -28) p.x = canvasWidth + 24;
     if (p.x > canvasWidth + 28) p.x = -24;
 
-    drawAmbientSymbol(ambientCtx, p, isLightTheme);
+    drawAmbientSymbol(ambientCtx, p);
   }
 
   ambientRafId = window.requestAnimationFrame(animateAmbient);
@@ -1945,6 +1998,7 @@ async function initAppOrixas() {
     state.currentEntity = PYRAMID_LEVELS[0].entities[0];
 
     renderPyramid();
+    initMinimap();
     setupObservers();
     applyActiveEntity(0, 0);
   } catch (erro) {
